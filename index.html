@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Xero Studio Solutions — Recepcionista IA que nunca pierde una llamada</title>
-<meta name="description" content="Agente de voz con IA que contesta tu teléfono 24/7 en español e inglés: reservas, pedidos y citas automáticos. Instalación gratis, sin pago inicial. Escucha la demo: +1 (781) 650-7411.">
+<meta name="description" content="Agente de voz con IA que contesta tu teléfono 24/7 en español e inglés: reservas, pedidos y citas automáticos, desde $197/mes, mes a mes sin contrato forzoso. Prueba gratis 14 días. Escucha la demo: +1 (781) 650-7411.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -252,6 +252,26 @@ nav.scrolled{background:rgba(7,7,34,.9);backdrop-filter:blur(14px);box-shadow:0 
 .plan .btn{margin-top:auto;position:relative}
 .plan.hot .btn{background:#fff;color:var(--violet)}
 @media(max-width:940px){.pricing{grid-template-columns:1fr;max-width:480px;margin-inline:auto}.plan.hot{transform:none}.plan.hot:hover{transform:translateY(-8px)}}
+/* MÓDULOS */
+.modules{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.9rem;align-items:stretch;margin-bottom:1.4rem}
+.module{background:#fff;border:1px solid #e9e2ff;border-radius:22px;padding:1.35rem 1.25rem;box-shadow:0 16px 42px -20px rgba(76,29,149,.35);display:flex;flex-direction:column;transition:transform .3s}
+.module:hover{transform:translateY(-6px)}
+.module .m-tag{align-self:flex-start;background:var(--lav2);color:var(--violet);font-weight:800;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;padding:.32rem .8rem;border-radius:999px}
+.module h3{font-size:1.1rem;margin:.75rem 0 .45rem}
+.module p{color:var(--mut);font-size:.95rem}
+.module .m-price{font-family:Sora,sans-serif;font-size:1.95rem;font-weight:800;line-height:1;margin-top:auto;padding-top:1rem}
+.module .m-price small{font-size:.95rem;font-weight:700;color:var(--mut)}
+.module .m-note{font-weight:800;color:var(--violet2);font-size:.9rem;margin-top:.45rem}
+.mod-plus{align-self:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--grad-btn);color:#fff;display:grid;place-content:center;font-family:Sora,sans-serif;font-weight:800;font-size:1.3rem;box-shadow:0 12px 28px -8px rgba(192,38,211,.7)}
+.eq-bar{background:linear-gradient(120deg,#141452,#4c1d95 60%,#7c3aed);color:#fff;border-radius:20px;padding:1.15rem 1.4rem;margin-bottom:2.2rem;text-align:center;font-family:Sora,sans-serif;font-size:clamp(1rem,2.4vw,1.25rem);font-weight:700;box-shadow:0 24px 50px -20px rgba(76,29,149,.65)}
+.eq-bar strong{color:#f0abfc}
+.eq-bar .eq-free{color:#86efac;font-weight:800}
+.terms{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:1.7rem}
+.terms span{background:#fff;border:1.5px solid #e2d9ff;padding:.6rem 1.1rem;border-radius:999px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:.45rem}
+.terms svg{width:16px;height:16px;color:#16a34a;flex:none}
+.solo-note{text-align:center;margin-top:1.15rem;color:var(--mut);font-weight:600}
+.solo-note a{color:var(--violet2);font-weight:800;padding:.3rem 0}
+@media(max-width:940px){.modules{grid-template-columns:1fr;max-width:480px;margin-inline:auto;margin-bottom:1.4rem}.mod-plus{margin:-.15rem auto}}
 /* EXTRAS */
 .extras{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;max-width:1080px;margin:0 auto}
 .extras span{background:#fff;border:1.5px solid #e2d9ff;padding:.65rem 1.15rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:all .25s}
@@ -332,7 +352,7 @@ footer small{color:#7d7da8}
 <nav id="nav"><div class="wrap nav-in">
   <a class="brand" href="#inicio"><span>Xero Studio<small>Solutions</small></span></a>
   <div class="nav-links" id="navLinks">
-    <a href="#problema">El problema</a><a href="#que-hace">Qué hace</a><a href="#negocios">Negocios</a><a href="#como-funciona">Cómo funciona</a><a href="#paquetes">Paquetes</a><a href="#preguntas">Preguntas</a><a class="nav-demo" href="tel:+17816507411">Escuchar la demo</a>
+    <a href="#problema">El problema</a><a href="#que-hace">Qué hace</a><a href="#negocios">Negocios</a><a href="#como-funciona">Cómo funciona</a><a href="#paquetes">Precios</a><a href="#preguntas">Preguntas</a><a class="nav-demo" href="tel:+17816507411">Escuchar la demo</a>
   </div>
   <div class="lang-wrap" data-no-i18n>
     <button class="lang-btn" id="langBtn" aria-label="Cambiar idioma" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langCurrent">ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -360,8 +380,8 @@ footer small{color:#7d7da8}
       </div>
       <p class="hero-note">Llama ahora al <a href="tel:+17816507411">+1 (781) 650-7411</a> y habla con la recepcionista IA como lo haría tu cliente. Sin compromiso.</p>
       <div class="trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instalación gratis</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sin pago inicial</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Desde $197/mes</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prueba gratis 14 días</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Español e inglés</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Día, noche y feriados</span>
       </div>
@@ -400,7 +420,7 @@ footer small{color:#7d7da8}
     <div class="stats">
       <div class="stat rv"><b class="grad-text">24/7</b><p>Contesta siempre, sin buzón de voz</p></div>
       <div class="stat stat-lang rv d1"><b class="grad-text">Múltiples idiomas</b><p>Es multilingüe: puede hablar cualquier idioma en la misma llamada</p></div>
-      <div class="stat rv d2"><b class="grad-text">$0</b><p>Instalación y puesta en marcha</p></div>
+      <div class="stat rv d2"><b class="grad-text">14 días</b><p>De prueba gratis, sin contrato forzoso</p></div>
       <div class="stat rv d3"><b class="grad-text">1 sistema</b><p>Voz, chat, CRM y SMS conectados</p></div>
     </div>
   </div>
@@ -606,7 +626,7 @@ footer small{color:#7d7da8}
       <article class="tl-item rv">
         <div class="step">Paso 2 · Lo hacemos por ti</div>
         <h3>La entrenamos con tu negocio</h3>
-        <p>Cargamos tu menú o servicios, tus horarios, mesas, zonas y reglas. La IA aprende tu negocio, saluda con tu nombre comercial y sigue tus políticas. Instalación gratis y sin pago inicial.</p>
+        <p>Cargamos tu menú o servicios, tus horarios, mesas, zonas y reglas. La IA aprende tu negocio, saluda con tu nombre comercial y sigue tus políticas. Prueba gratis de 14 días e instalación gratis con el paquete Completo.</p>
       </article>
       <article class="tl-item rv">
         <div class="step">Paso 3 · A vender</div>
@@ -641,59 +661,98 @@ footer small{color:#7d7da8}
 <section id="paquetes">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="pill pill-violet">Paquetes</span>
-      <h2>Un sistema completo, <span class="grad-text">no solo un contestador</span></h2>
-      <p>Todos incluyen instalación gratis y puesta en marcha sin pago inicial. Empiezas pagando solo la mensualidad del paquete que elijas.</p>
+      <span class="pill pill-violet">Módulos y precios</span>
+      <h2>Empieza desde $197 y <span class="grad-text">suma solo lo que necesitas</span></h2>
+      <p>Sin paquetes inflados: pagas por los módulos que tu negocio usa, mes a mes y sin contrato forzoso. Prueba gratis 14 días.</p>
     </div>
+
+    <div class="modules">
+      <article class="module rv">
+        <span class="m-tag">La base</span>
+        <h3>Agente de voz recepcionista</h3>
+        <p>Contesta 24/7 en múltiples idiomas, da la información de tu negocio, atiende por chat y WhatsApp y transfiere a tu equipo cuando hace falta.</p>
+        <div class="m-price">$197<small> / mes</small></div>
+        <div class="m-note">500 minutos incluidos</div>
+      </article>
+      <div class="mod-plus" aria-hidden="true">+</div>
+      <article class="module rv d1">
+        <span class="m-tag">Suma a la base</span>
+        <h3>Módulo Reservaciones</h3>
+        <p>Disponibilidad real de mesas, junta mesas para grupos grandes y confirma cada reserva por SMS.</p>
+        <div class="m-price">+$100<small> / mes</small></div>
+        <div class="m-note">O solo, sin la base: $197/mes</div>
+      </article>
+      <div class="mod-plus" aria-hidden="true">+</div>
+      <article class="module rv d2">
+        <span class="m-tag">Suma a la base</span>
+        <h3>Módulo Órdenes conectado al POS</h3>
+        <p>Toma la orden por voz, la registra directamente en tu POS y envía el enlace de pago al cliente por SMS.</p>
+        <div class="m-price">+$200<small> / mes</small></div>
+        <div class="m-note">Aviso de orden lista por SMS</div>
+      </article>
+    </div>
+
+    <div class="eq-bar rv"><span>$197 + $100 + $200 =</span> <strong>Paquete Completo $497/mes</strong> <span class="eq-free">· Instalación gratis</span></div>
+
     <div class="pricing">
       <article class="plan rv">
-        <h3>Esencial</h3>
-        <p class="desc">Para organizar tu negocio: clientes, citas y seguimiento en un solo sistema.</p>
-        <div class="price">$497<small> / mes</small></div>
-        <div class="free">Instalación gratis · Sin pago inicial</div>
+        <h3>Recepcionista</h3>
+        <p class="desc">La base para no perder ni una llamada: tu recepcionista IA atendiendo día y noche.</p>
+        <div class="price">$197<small> / mes</small></div>
+        <div class="free">Prueba gratis 14 días · Mes a mes</div>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CRM completo para tus clientes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Agenda y citas en línea</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>App para gestionar todo desde el celular</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Seguimiento de clientes y oportunidades</li>
-          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Sin agente de voz IA</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Agente de voz IA 24/7, multilingüe</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Información, horarios, menú y precios</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Chat y WhatsApp con el mismo asistente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reconoce a tus clientes por su número</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Transfiere a tu equipo cuando hace falta</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>500 minutos incluidos · extra $0.30/min</li>
         </ul>
-        <a class="btn btn-dark" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial%20de%20%24497%2Fmes" target="_blank" rel="noopener">Quiero el Esencial</a>
+        <a class="btn btn-dark" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20Agente%20de%20voz%20recepcionista%20de%20%24197%2Fmes" target="_blank" rel="noopener">Quiero la Recepcionista</a>
       </article>
 
       <article class="plan hot rv d1">
         <span class="badge">★ El recomendado</span>
         <h3>Completo</h3>
-        <p class="desc">El sistema Esencial + tu recepcionista IA contestando, reservando y vendiendo 24/7.</p>
-        <div class="price">$697<small> / mes</small></div>
-        <div class="free">Instalación gratis · Sin pago inicial</div>
+        <p class="desc">Recepcionista + Reservaciones + Órdenes conectado a tu POS. Todo el teléfono de tu negocio, resuelto.</p>
+        <div class="price">$497<small> / mes</small></div>
+        <div class="free">Instalación gratis · Prueba gratis 14 días</div>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo del paquete Esencial</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Agente de voz IA 24/7 en español e inglés</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Agente de chat para web y mensajes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reservas, pedidos y citas automáticos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo de la Recepcionista</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Módulo Reservaciones: disponibilidad real y mesas que se juntan para grupos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Módulo Órdenes: la orden entra directo a tu POS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enlace de pago y aviso de orden lista por SMS</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Confirmaciones y recordatorios por SMS</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reconoce a tus clientes por su número</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>500 minutos incluidos · extra $0.30/min</li>
         </ul>
-        <a class="btn" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Completo%20de%20%24697%2Fmes%20con%20la%20recepcionista%20IA" target="_blank" rel="noopener">Quiero el Completo</a>
+        <a class="btn" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Completo%20de%20%24497%2Fmes%20con%20la%20recepcionista%20IA" target="_blank" rel="noopener">Quiero el Completo</a>
       </article>
 
       <article class="plan rv d2">
-        <h3>Premium</h3>
-        <p class="desc">Para negocios que quieren crecer: marketing gestionado y clientes que regresan solos.</p>
-        <div class="price">$997<small> / mes</small></div>
-        <div class="free">Instalación gratis · Sin pago inicial</div>
+        <h3>Completo + Tienda y Marketing</h3>
+        <p class="desc">El paquete Completo, más tu tienda online y marketing para que los clientes regresen solos.</p>
+        <div class="price">$697<small> / mes</small></div>
+        <div class="free">Instalación gratis · Prueba gratis 14 días</div>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo del paquete Completo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tienda online con tu marca y tus productos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pedidos directos, sin pagar 25–30% a apps de delivery</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Marketing gestionado por nosotros</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Programa de lealtad para clientes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mayor volumen de llamadas de voz</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Campañas de recuperación y reseñas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Campañas por SMS y WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reseñas de Google automáticas</li>
         </ul>
-        <a class="btn btn-dark" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Premium%20de%20%24997%2Fmes" target="_blank" rel="noopener">Quiero el Premium</a>
+        <a class="btn btn-dark" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Completo%20con%20tienda%20online%20y%20marketing%20de%20%24697%2Fmes" target="_blank" rel="noopener">Quiero el Completo + Tienda</a>
       </article>
     </div>
 
+    <div class="terms rv">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prueba gratis 14 días</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mes a mes, sin contrato forzoso</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>500 minutos incluidos</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Minuto extra: $0.30</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instalación gratis con el Completo</span>
+    </div>
+    <p class="solo-note rv">¿Solo necesitas reservaciones? El Módulo Reservaciones solo cuesta $197/mes. <a href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20M%C3%B3dulo%20Reservaciones%20solo%2C%20de%20%24197%2Fmes" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></p>
     <div class="sec-head rv" style="margin:3rem auto 1.6rem">
       <span class="pill pill-violet">Y esto es solo el inicio</span>
       <h2>Xero Studio hace <span class="grad-text">mucho más por tu negocio</span></h2>
@@ -733,7 +792,8 @@ footer small{color:#7d7da8}
     <div class="rv d1" id="faqList">
       <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Tengo que cambiar mi número de teléfono?<span class="plus">+</span></button><div class="faq-a"><p>No necesariamente. Configuramos el servicio para que tus llamadas lleguen a la recepcionista IA con tu número de siempre, o te asignamos uno nuevo si lo prefieres. Lo definimos contigo en la instalación, sin costo.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Y si la IA no sabe responder algo?<span class="plus">+</span></button><div class="faq-a"><p>Está entrenada con la información de tu negocio y confirma los datos importantes antes de guardarlos. Si un cliente pide algo fuera de su alcance o se molesta, la llamada se transfiere a tu equipo o se toma el mensaje con todos los datos para que le devuelvas la llamada.</p></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">¿De verdad no hay pago inicial?<span class="plus">+</span></button><div class="faq-a"><p>Así es: la instalación y la puesta en marcha son gratis y no pagas nada por adelantado. Empiezas con la mensualidad de tu paquete: Esencial $497, Completo $697 o Premium $997 al mes.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Cuánto cuesta y hay contrato forzoso?<span class="plus">+</span></button><div class="faq-a"><p>Empiezas desde $197/mes con la recepcionista de voz. Sumas Reservaciones por +$100/mes (o solo, por $197/mes) y Órdenes conectado a tu POS por +$200/mes; el paquete Completo queda en $497/mes, y con tienda online y marketing, $697/mes. Todo mes a mes, sin contrato forzoso, con prueba gratis de 14 días e instalación gratis con el Completo.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Cuántos minutos incluye?<span class="plus">+</span></button><div class="faq-a"><p>Incluye 500 minutos de llamadas al mes. Si tu negocio recibe más, cada minuto extra cuesta $0.30, sin sorpresas ni cortes: la recepcionista sigue contestando.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Funciona en español y en inglés?<span class="plus">+</span></button><div class="faq-a"><p>Sí. Atiende en ambos idiomas y se mantiene en el idioma de la conversación, aunque el cliente dicte un nombre, un correo o una dirección en el otro idioma.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Cómo escucho la demo?<span class="plus">+</span></button><div class="faq-a"><p>Llama ahora mismo al +1 (781) 650-7411. Te contesta la recepcionista IA en vivo: pídele una mesa, un pedido o información, como lo haría cualquiera de tus clientes. Está disponible a cualquier hora — como lo estaría en tu negocio.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Sirve para mi tipo de negocio?<span class="plus">+</span></button><div class="faq-a"><p>Si tu negocio recibe llamadas para reservar, agendar, pedir o preguntar, sirve. Ya está pensada para restaurantes, talleres de autos, panaderías, cafés, clínicas, salones y negocios de servicios. Escríbenos por WhatsApp y te decimos con honestidad cómo se adaptaría al tuyo.</p></div></div>
@@ -744,7 +804,7 @@ footer small{color:#7d7da8}
 <section class="dark-band" style="text-align:center">
   <div class="wrap rv">
     <h2 style="font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;max-width:52rem;margin:0 auto 1rem">La próxima llamada de tu negocio puede ser <span class="grad-text">una venta, no una pérdida.</span></h2>
-    <p style="color:var(--mut-d);max-width:38rem;margin:0 auto 2rem;font-size:1.08rem">Escucha la demo en vivo, sin compromiso. Si te gusta lo que oyes, lo dejamos funcionando en tu negocio con instalación gratis.</p>
+    <p style="color:var(--mut-d);max-width:38rem;margin:0 auto 2rem;font-size:1.08rem">Escucha la demo en vivo, sin compromiso. Si te gusta lo que oyes, lo dejamos funcionando en tu negocio: prueba gratis 14 días e instalación gratis con el paquete Completo.</p>
     <div class="demo-ctas">
       <a class="btn btn-primary" href="tel:+17816507411">Llamar a la demo · +1 (781) 650-7411</a>
       <a class="btn btn-ghost" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20recepcionista%20IA" target="_blank" rel="noopener">Hablar por WhatsApp</a>
@@ -858,7 +918,7 @@ var ROWS=[
 ["Qué hace","What it does","Ce qu'elle fait"],
 ["Negocios","Businesses","Entreprises"],
 ["Cómo funciona","How it works","Comment ça marche"],
-["Paquetes","Packages","Formules"],
+["Precios","Pricing","Tarifs"],
 ["Preguntas","Questions","Questions"],
 ["Escuchar la demo","Hear the demo","Écouter la démo"],
 ["Escuchar demo","Hear demo","Écouter la démo"],
@@ -876,8 +936,8 @@ var ROWS=[
 [": reserva mesas, toma pedidos, agenda citas y reconoce a tus clientes — mientras tu equipo atiende a los que ya están en el local.",": it books tables, takes orders, schedules appointments and recognizes your customers — while your team serves the people already in your business."," : elle réserve des tables, prend des commandes, planifie des rendez-vous et reconnaît vos clients — pendant que votre équipe s'occupe des personnes déjà sur place."],
 ["Llama ahora al","Call","Appelez dès maintenant le"],
 ["y habla con la recepcionista IA como lo haría tu cliente. Sin compromiso.","and talk to the AI receptionist just like your customer would. No commitment.","et parlez à la réceptionniste IA comme le ferait votre client. Sans engagement."],
-["Instalación gratis","Free setup","Installation gratuite"],
-["Sin pago inicial","No upfront payment","Sans paiement initial"],
+["Desde $197/mes","From $197/month","À partir de 197 $/mois"],
+["Prueba gratis 14 días","14-day free trial","Essai gratuit de 14 jours"],
 ["Español e inglés","Spanish and English","Espagnol et anglais"],
 ["Día, noche y feriados","Day, night and holidays","Jour, nuit et jours fériés"],
 ["Sin buzón","No voicemail","Sans répondeur"],
@@ -903,7 +963,7 @@ var ROWS=[
 ["Contesta siempre, sin buzón de voz","Always answers, no voicemail","Répond toujours, sans messagerie vocale"],
 ["Múltiples idiomas","Multiple languages","Plusieurs langues"],
 ["Es multilingüe: puede hablar cualquier idioma en la misma llamada","She's multilingual: she can speak any language on the same call","Elle est multilingue : elle peut parler n'importe quelle langue pendant le même appel"],
-["Instalación y puesta en marcha","Setup and launch","Installation et mise en service"],
+["De prueba gratis, sin contrato forzoso","Free trial, no forced contract","D'essai gratuit, sans contrat forcé"],
 ["1 sistema","1 system","1 système"],
 ["Voz, chat, CRM y SMS conectados","Voice, chat, CRM and texts, all connected","Voix, chat, CRM et SMS connectés"],
 ["Deja de perder clientes por","Stop losing customers to","Arrêtez de perdre des clients à cause des"],
@@ -989,7 +1049,6 @@ var ROWS=[
 ["y conversa con la recepcionista IA como si fueras un cliente: pide una mesa, haz preguntas, cambia la reserva. Lo que escuches es lo que tus clientes van a escuchar.","and talk to the AI receptionist like a customer: book a table, ask questions, change the reservation. What you hear is what your customers will hear.","et parlez à la réceptionniste IA comme un client : réservez une table, posez des questions, modifiez la réservation. Ce que vous entendrez, c'est ce que vos clients entendront."],
 ["Paso 2 · Lo hacemos por ti","Step 2 · We do it for you","Étape 2 · On s'en occupe"],
 ["La entrenamos con tu negocio","We train her on your business","Nous la formons à votre entreprise"],
-["Cargamos tu menú o servicios, tus horarios, mesas, zonas y reglas. La IA aprende tu negocio, saluda con tu nombre comercial y sigue tus políticas. Instalación gratis y sin pago inicial.","We load your menu or services, your hours, tables, areas and rules. The AI learns your business, greets callers with your business name and follows your policies. Free setup, no upfront payment.","Nous chargeons votre menu ou vos services, vos horaires, vos tables, vos espaces et vos règles. L'IA apprend votre entreprise, accueille les appelants au nom de votre commerce et suit vos politiques. Installation gratuite, sans paiement initial."],
 ["Paso 3 · A vender","Step 3 · Start selling","Étape 3 · À vous de vendre"],
 ["Empieza a contestar por ti","She starts answering for you","Elle commence à répondre pour vous"],
 ["Cada llamada queda registrada en tu CRM: reservas, pedidos y citas aparecen organizados, con confirmación por SMS al cliente. Tú solo revisas el resultado del día.","Every call is logged in your CRM: reservations, orders and appointments show up organized, with a text confirmation to the customer. You just review the day's results.","Chaque appel est enregistré dans votre CRM : réservations, commandes et rendez-vous y apparaissent de façon organisée, avec une confirmation par SMS au client. Vous n'avez qu'à consulter le résultat de la journée."],
@@ -1007,36 +1066,17 @@ var ROWS=[
 ["Tu página web","Your website","Votre site web"],
 ["Chat en tu sitio que reserva y vende por ti","A chat on your site that books and sells for you","Un chat sur votre site qui réserve et vend pour vous"],
 ["Confirmaciones, recordatorios y enlaces de pago","Confirmations, reminders and payment links","Confirmations, rappels et liens de paiement"],
-["Un sistema completo,","A complete system,","Un système complet,"],
-["no solo un contestador","not just an answering machine","pas seulement un répondeur"],
-["Todos incluyen instalación gratis y puesta en marcha sin pago inicial. Empiezas pagando solo la mensualidad del paquete que elijas.","Every plan includes free setup and launch with no upfront payment. You start by paying only the monthly fee for the plan you choose.","Toutes les formules incluent l'installation gratuite et la mise en service sans paiement initial. Vous commencez en payant uniquement le tarif mensuel de la formule choisie."],
-["Esencial","Essential","Essentielle"],
-["Para organizar tu negocio: clientes, citas y seguimiento en un solo sistema.","To organize your business: customers, appointments and follow-up in one system.","Pour organiser votre entreprise : clients, rendez-vous et suivi dans un seul système."],
 ["/ mes","/ month","/ mois"],
-["Instalación gratis · Sin pago inicial","Free setup · No upfront payment","Installation gratuite · Sans paiement initial"],
-["CRM completo para tus clientes","A complete CRM for your customers","Un CRM complet pour vos clients"],
-["Agenda y citas en línea","Online calendar and appointments","Agenda et rendez-vous en ligne"],
-["App para gestionar todo desde el celular","An app to manage everything from your phone","Une application pour tout gérer depuis votre téléphone"],
-["Seguimiento de clientes y oportunidades","Customer and lead follow-up","Suivi des clients et des opportunités"],
-["Sin agente de voz IA","No AI voice agent","Sans agent vocal IA"],
-["Quiero el Esencial","I want Essential","Je veux l'Essentielle"],
 ["★ El recomendado","★ Most popular","★ La recommandée"],
 ["Completo","Complete","Complète"],
-["El sistema Esencial + tu recepcionista IA contestando, reservando y vendiendo 24/7.","The Essential system + your AI receptionist answering, booking and selling 24/7.","Le système Essentielle + votre réceptionniste IA qui répond, réserve et vend 24 h/24."],
-["Todo lo del paquete Esencial","Everything in the Essential plan","Tout ce que contient la formule Essentielle"],
 ["Agente de voz IA 24/7 en español e inglés","24/7 AI voice agent in Spanish and English","Agent vocal IA 24 h/24 en espagnol et en anglais"],
 ["Agente de chat para web y mensajes","Chat agent for web and messages","Agent de chat pour le web et les messages"],
 ["Reservas, pedidos y citas automáticos","Automatic reservations, orders and appointments","Réservations, commandes et rendez-vous automatiques"],
 ["Confirmaciones y recordatorios por SMS","Text confirmations and reminders","Confirmations et rappels par SMS"],
 ["Reconoce a tus clientes por su número","Recognizes your customers by their number","Elle reconnaît vos clients grâce à leur numéro"],
 ["Quiero el Completo","I want Complete","Je veux la Complète"],
-["Para negocios que quieren crecer: marketing gestionado y clientes que regresan solos.","For businesses that want to grow: managed marketing and customers who come back on their own.","Pour les entreprises qui veulent grandir : marketing géré par nous et des clients qui reviennent d'eux-mêmes."],
 ["Todo lo del paquete Completo","Everything in the Complete plan","Tout ce que contient la formule Complète"],
 ["Marketing gestionado por nosotros","Marketing managed by us","Marketing géré par nos soins"],
-["Programa de lealtad para clientes","Customer loyalty program","Programme de fidélité pour vos clients"],
-["Mayor volumen de llamadas de voz","Higher voice call volume","Plus grand volume d'appels vocaux"],
-["Campañas de recuperación y reseñas","Win-back and review campaigns","Campagnes de récupération et d'avis"],
-["Quiero el Premium","I want Premium","Je veux la Premium"],
 ["Y esto es solo el inicio","And this is just the beginning","Et ce n'est que le début"],
 ["Xero Studio hace","Xero Studio does","Xero Studio fait"],
 ["mucho más por tu negocio","much more for your business","bien plus pour votre entreprise"],
@@ -1064,8 +1104,6 @@ var ROWS=[
 ["No necesariamente. Configuramos el servicio para que tus llamadas lleguen a la recepcionista IA con tu número de siempre, o te asignamos uno nuevo si lo prefieres. Lo definimos contigo en la instalación, sin costo.","Not necessarily. We set up the service so your calls reach the AI receptionist on your usual number, or we assign you a new one if you prefer. We decide it with you during setup, at no cost.","Pas nécessairement. Nous configurons le service pour que vos appels arrivent à la réceptionniste IA avec votre numéro habituel, ou nous vous en attribuons un nouveau si vous préférez. Nous le définissons avec vous lors de l'installation, sans frais."],
 ["¿Y si la IA no sabe responder algo?","What if the AI doesn't know how to answer something?","Et si l'IA ne sait pas répondre à quelque chose ?"],
 ["Está entrenada con la información de tu negocio y confirma los datos importantes antes de guardarlos. Si un cliente pide algo fuera de su alcance o se molesta, la llamada se transfiere a tu equipo o se toma el mensaje con todos los datos para que le devuelvas la llamada.","She's trained on your business information and confirms the important details before saving them. If a customer asks for something beyond her scope or gets upset, the call is transferred to your team or a message is taken with all the details so you can call them back.","Elle est formée avec les informations de votre entreprise et confirme les données importantes avant de les enregistrer. Si un client demande quelque chose qui dépasse ses capacités ou s'énerve, l'appel est transféré à votre équipe ou un message est pris avec toutes les informations pour que vous puissiez le rappeler."],
-["¿De verdad no hay pago inicial?","Is there really no upfront payment?","Vraiment aucun paiement initial ?"],
-["Así es: la instalación y la puesta en marcha son gratis y no pagas nada por adelantado. Empiezas con la mensualidad de tu paquete: Esencial $497, Completo $697 o Premium $997 al mes.","That's right: setup and launch are free and you pay nothing in advance. You start with your plan's monthly fee: Essential $497, Complete $697 or Premium $997 a month.","C'est exact : l'installation et la mise en service sont gratuites et vous ne payez rien d'avance. Vous commencez avec le tarif mensuel de votre formule : Essentielle 497 $, Complète 697 $ ou Premium 997 $ par mois."],
 ["¿Funciona en español y en inglés?","Does it work in Spanish and English?","Fonctionne-t-elle en espagnol et en anglais ?"],
 ["Sí. Atiende en ambos idiomas y se mantiene en el idioma de la conversación, aunque el cliente dicte un nombre, un correo o una dirección en el otro idioma.","Yes. She serves customers in both languages and stays in the language of the conversation, even if the customer spells out a name, an email or an address in the other language.","Oui. Elle répond dans les deux langues et reste dans la langue de la conversation, même si le client dicte un nom, un e-mail ou une adresse dans l'autre langue."],
 ["¿Cómo escucho la demo?","How do I hear the demo?","Comment écouter la démo ?"],
@@ -1074,7 +1112,6 @@ var ROWS=[
 ["Si tu negocio recibe llamadas para reservar, agendar, pedir o preguntar, sirve. Ya está pensada para restaurantes, talleres de autos, panaderías, cafés, clínicas, salones y negocios de servicios. Escríbenos por WhatsApp y te decimos con honestidad cómo se adaptaría al tuyo.","If your business gets calls to book, schedule, order or ask questions, it works. It's already designed for restaurants, auto repair shops, bakeries, cafés, clinics, salons and service businesses. Message us on WhatsApp and we'll honestly tell you how it would adapt to yours.","Si votre entreprise reçoit des appels pour réserver, planifier, commander ou poser des questions, elle convient. Elle est déjà pensée pour les restaurants, les garages automobiles, les boulangeries, les cafés, les cliniques, les salons et les entreprises de services. Écrivez-nous sur WhatsApp et nous vous dirons honnêtement comment elle s'adapterait à la vôtre."],
 ["La próxima llamada de tu negocio puede ser","The next call to your business could be","Le prochain appel de votre entreprise peut être"],
 ["una venta, no una pérdida.","a sale, not a loss.","une vente, pas une perte."],
-["Escucha la demo en vivo, sin compromiso. Si te gusta lo que oyes, lo dejamos funcionando en tu negocio con instalación gratis.","Hear the live demo, no commitment. If you like what you hear, we'll get it running at your business with free setup.","Écoutez la démo en direct, sans engagement. Si ce que vous entendez vous plaît, nous la mettons en service dans votre entreprise avec une installation gratuite."],
 ["· Recepcionista IA para negocios locales","· AI receptionist for local businesses","· Réceptionniste IA pour les entreprises locales"],
 ["Logo de Xero Studio Solutions","Xero Studio Solutions logo","Logo de Xero Studio Solutions"],
 ["Abrir menú","Open menu","Ouvrir le menu"],
@@ -1089,13 +1126,61 @@ var ROWS=[
 ["Taller de autos con un vehículo en servicio","Auto repair shop with a vehicle being serviced","Garage automobile avec un véhicule en réparation"],
 ["Mostrador de panadería con panes y pasteles","Bakery counter with breads and pastries","Comptoir de boulangerie avec des pains et des pâtisseries"],
 ["Salón de servicios atendiendo a una clienta","Service salon attending to a client","Salon de services s'occupant d'une cliente"]
+["14 días", "14 days", "14 jours"],
+["Cargamos tu menú o servicios, tus horarios, mesas, zonas y reglas. La IA aprende tu negocio, saluda con tu nombre comercial y sigue tus políticas. Prueba gratis de 14 días e instalación gratis con el paquete Completo.", "We load your menu or services, your hours, tables, areas and rules. The AI learns your business, greets callers with your business name and follows your policies. 14-day free trial and free setup with the Complete package.", "Nous chargeons votre menu ou vos services, vos horaires, vos tables, vos espaces et vos règles. L'IA apprend votre entreprise, accueille les appelants au nom de votre commerce et suit vos politiques. Essai gratuit de 14 jours et installation gratuite avec la formule Complète."],
+["Módulos y precios", "Modules & pricing", "Modules et tarifs"],
+["Empieza desde $197 y", "Start from $197 and", "Commencez à partir de 197 $ et"],
+["suma solo lo que necesitas", "add only what you need", "ajoutez uniquement ce qu'il vous faut"],
+["Sin paquetes inflados: pagas por los módulos que tu negocio usa, mes a mes y sin contrato forzoso. Prueba gratis 14 días.", "No bloated packages: you pay for the modules your business uses, month to month with no forced contract. 14-day free trial.", "Pas de formules gonflées : vous payez pour les modules que votre entreprise utilise, mois après mois et sans contrat forcé. Essai gratuit de 14 jours."],
+["La base", "The base", "La base"],
+["Agente de voz recepcionista", "Voice receptionist agent", "Agent vocal réceptionniste"],
+["Contesta 24/7 en múltiples idiomas, da la información de tu negocio, atiende por chat y WhatsApp y transfiere a tu equipo cuando hace falta.", "Answers 24/7 in multiple languages, gives your business information, serves customers by chat and WhatsApp, and transfers to your team when needed.", "Elle répond 24 h/24 en plusieurs langues, donne les informations de votre entreprise, répond par chat et WhatsApp et transfère à votre équipe si nécessaire."],
+["500 minutos incluidos", "500 minutes included", "500 minutes incluses"],
+["Suma a la base", "Add to the base", "À ajouter à la base"],
+["Módulo Reservaciones", "Reservations Module", "Module Réservations"],
+["Disponibilidad real de mesas, junta mesas para grupos grandes y confirma cada reserva por SMS.", "Real table availability, combines tables for large groups, and confirms every reservation by text.", "Disponibilité réelle des tables, regroupe les tables pour les grands groupes et confirme chaque réservation par SMS."],
+["O solo, sin la base: $197/mes", "Or on its own, without the base: $197/month", "Ou seul, sans la base : 197 $/mois"],
+["Módulo Órdenes conectado al POS", "Orders Module connected to your POS", "Module Commandes connecté à votre caisse"],
+["Toma la orden por voz, la registra directamente en tu POS y envía el enlace de pago al cliente por SMS.", "Takes the order by voice, enters it directly into your POS, and texts the customer a payment link.", "Elle prend la commande par la voix, l'enregistre directement dans votre caisse et envoie le lien de paiement au client par SMS."],
+["Aviso de orden lista por SMS", "Order-ready text alert", "Avis de commande prête par SMS"],
+["Paquete Completo $497/mes", "Complete Package $497/month", "Formule Complète 497 $/mois"],
+["· Instalación gratis", "· Free setup", "· Installation gratuite"],
+["Recepcionista", "Receptionist", "Réceptionniste"],
+["La base para no perder ni una llamada: tu recepcionista IA atendiendo día y noche.", "The base so you never miss a call: your AI receptionist on duty day and night.", "La base pour ne manquer aucun appel : votre réceptionniste IA de service jour et nuit."],
+["Prueba gratis 14 días · Mes a mes", "14-day free trial · Month to month", "Essai gratuit de 14 jours · Mois après mois"],
+["Agente de voz IA 24/7, multilingüe", "24/7 AI voice agent, multilingual", "Agent vocal IA 24 h/24, multilingue"],
+["Información, horarios, menú y precios", "Information, hours, menu and prices", "Informations, horaires, menu et prix"],
+["Chat y WhatsApp con el mismo asistente", "Chat and WhatsApp with the same assistant", "Chat et WhatsApp avec le même assistant"],
+["Transfiere a tu equipo cuando hace falta", "Transfers to your team when needed", "Transfère à votre équipe si nécessaire"],
+["500 minutos incluidos · extra $0.30/min", "500 minutes included · extra $0.30/min", "500 minutes incluses · minute supplémentaire 0,30 $"],
+["Quiero la Recepcionista", "I want the Receptionist", "Je veux la Réceptionniste"],
+["Recepcionista + Reservaciones + Órdenes conectado a tu POS. Todo el teléfono de tu negocio, resuelto.", "Receptionist + Reservations + Orders connected to your POS. Your business phone, fully handled.", "Réceptionniste + Réservations + Commandes connecté à votre caisse. Tout le téléphone de votre entreprise, pris en charge."],
+["Instalación gratis · Prueba gratis 14 días", "Free setup · 14-day free trial", "Installation gratuite · Essai gratuit de 14 jours"],
+["Todo lo de la Recepcionista", "Everything in the Receptionist plan", "Tout ce que contient la formule Réceptionniste"],
+["Módulo Reservaciones: disponibilidad real y mesas que se juntan para grupos", "Reservations Module: real availability and tables combined for groups", "Module Réservations : disponibilité réelle et tables regroupées pour les groupes"],
+["Módulo Órdenes: la orden entra directo a tu POS", "Orders Module: the order goes straight into your POS", "Module Commandes : la commande entre directement dans votre caisse"],
+["Enlace de pago y aviso de orden lista por SMS", "Payment link and order-ready alert by text", "Lien de paiement et avis de commande prête par SMS"],
+["Completo + Tienda y Marketing", "Complete + Online Store & Marketing", "Complète + Boutique en ligne et Marketing"],
+["El paquete Completo, más tu tienda online y marketing para que los clientes regresen solos.", "The Complete package, plus your online store and marketing so customers come back on their own.", "La formule Complète, plus votre boutique en ligne et le marketing pour que les clients reviennent d'eux-mêmes."],
+["Tienda online con tu marca y tus productos", "Online store with your brand and your products", "Boutique en ligne avec votre marque et vos produits"],
+["Quiero el Completo + Tienda", "I want Complete + Store", "Je veux la Complète + Boutique"],
+["Mes a mes, sin contrato forzoso", "Month to month, no forced contract", "Mois après mois, sans contrat forcé"],
+["Minuto extra: $0.30", "Extra minute: $0.30", "Minute supplémentaire : 0,30 $"],
+["Instalación gratis con el Completo", "Free setup with the Complete package", "Installation gratuite avec la formule Complète"],
+["¿Solo necesitas reservaciones? El Módulo Reservaciones solo cuesta $197/mes.", "Only need reservations? The Reservations Module on its own is $197/month.", "Vous n'avez besoin que des réservations ? Le Module Réservations seul coûte 197 $/mois."],
+["Pregúntanos por WhatsApp", "Ask us on WhatsApp", "Demandez-nous sur WhatsApp"],
+["¿Cuánto cuesta y hay contrato forzoso?", "How much does it cost, and is there a forced contract?", "Combien ça coûte, et y a-t-il un contrat forcé ?"],
+["Empiezas desde $197/mes con la recepcionista de voz. Sumas Reservaciones por +$100/mes (o solo, por $197/mes) y Órdenes conectado a tu POS por +$200/mes; el paquete Completo queda en $497/mes, y con tienda online y marketing, $697/mes. Todo mes a mes, sin contrato forzoso, con prueba gratis de 14 días e instalación gratis con el Completo.", "You start from $197/month with the voice receptionist. Add Reservations for +$100/month (or on its own, for $197/month) and Orders connected to your POS for +$200/month; the Complete package is $497/month, and with the online store and marketing, $697/month. Everything month to month, no forced contract, with a 14-day free trial and free setup with the Complete package.", "Vous commencez à partir de 197 $/mois avec la réceptionniste vocale. Ajoutez les Réservations pour +100 $/mois (ou seules, pour 197 $/mois) et les Commandes connectées à votre caisse pour +200 $/mois ; la formule Complète revient à 497 $/mois, et avec la boutique en ligne et le marketing, 697 $/mois. Le tout mois après mois, sans contrat forcé, avec un essai gratuit de 14 jours et l'installation gratuite avec la formule Complète."],
+["¿Cuántos minutos incluye?", "How many minutes are included?", "Combien de minutes sont incluses ?"],
+["Incluye 500 minutos de llamadas al mes. Si tu negocio recibe más, cada minuto extra cuesta $0.30, sin sorpresas ni cortes: la recepcionista sigue contestando.", "It includes 500 call minutes a month. If your business gets more, each extra minute costs $0.30, with no surprises and no cutoffs: the receptionist keeps answering.", "Elle inclut 500 minutes d'appels par mois. Si votre entreprise en reçoit davantage, chaque minute supplémentaire coûte 0,30 $, sans surprises ni coupures : la réceptionniste continue de répondre."],
+["Escucha la demo en vivo, sin compromiso. Si te gusta lo que oyes, lo dejamos funcionando en tu negocio: prueba gratis 14 días e instalación gratis con el paquete Completo.", "Hear the live demo, no commitment. If you like what you hear, we'll get it running at your business: 14-day free trial and free setup with the Complete package.", "Écoutez la démo en direct, sans engagement. Si ce que vous entendez vous plaît, nous la mettons en service dans votre entreprise : essai gratuit de 14 jours et installation gratuite avec la formule Complète."],
 ];
 var MAP={es:{},en:{},fr:{}};
 ROWS.forEach(function(r){MAP.es[r[0]]=r[0];MAP.en[r[0]]=r[1];MAP.fr[r[0]]=r[2];});
 var META={
-es:"Agente de voz con IA que contesta tu teléfono 24/7 en español e inglés: reservas, pedidos y citas automáticos. Instalación gratis, sin pago inicial. Escucha la demo: +1 (781) 650-7411.",
-en:"AI voice agent that answers your phone 24/7 in Spanish and English: automatic reservations, orders and appointments. Free setup, no upfront payment. Hear the demo: +1 (781) 650-7411.",
-fr:"Agent vocal IA qui répond à votre téléphone 24 h/24 et 7 j/7 en espagnol et en anglais : réservations, commandes et rendez-vous automatiques. Installation gratuite, sans paiement initial. Écoutez la démo : +1 (781) 650-7411."
+es:"Agente de voz con IA que contesta tu teléfono 24/7 en español e inglés: reservas, pedidos y citas automáticos, desde $197/mes, mes a mes sin contrato forzoso. Prueba gratis 14 días. Escucha la demo: +1 (781) 650-7411.",
+en:"AI voice agent that answers your phone 24/7 in Spanish and English: automatic reservations, orders and appointments, from $197/month, month to month with no forced contract. 14-day free trial. Hear the demo: +1 (781) 650-7411.",
+fr:"Agent vocal IA qui répond à votre téléphone 24 h/24 et 7 j/7 en espagnol et en anglais : réservations, commandes et rendez-vous automatiques, à partir de 197 $/mois, mois après mois sans contrat forcé. Essai gratuit de 14 jours. Écoutez la démo : +1 (781) 650-7411."
 };
 var CALL_LINES={
 es:lines,
@@ -1117,9 +1202,10 @@ fr:[
 var WA={
 "Hola, quiero información sobre la recepcionista IA para mi negocio":["Hi, I'd like information about the AI receptionist for my business","Bonjour, je voudrais des informations sur la réceptionniste IA pour mon entreprise"],
 "Hola, quiero información sobre la recepcionista IA":["Hi, I'd like information about the AI receptionist","Bonjour, je voudrais des informations sur la réceptionniste IA"],
-"Hola, me interesa el paquete Esencial de $497/mes":["Hi, I'm interested in the Essential plan at $497/month","Bonjour, la formule Essentielle à 497 $/mois m'intéresse"],
-"Hola, me interesa el paquete Completo de $697/mes con la recepcionista IA":["Hi, I'm interested in the Complete plan at $697/month with the AI receptionist","Bonjour, la formule Complète à 697 $/mois avec la réceptionniste IA m'intéresse"],
-"Hola, me interesa el paquete Premium de $997/mes":["Hi, I'm interested in the Premium plan at $997/month","Bonjour, la formule Premium à 997 $/mois m'intéresse"],
+"Hola, me interesa el Agente de voz recepcionista de $197/mes":["Hi, I'm interested in the voice receptionist agent at $197/month","Bonjour, l'agent vocal réceptionniste à 197 $/mois m'intéresse"],
+"Hola, me interesa el paquete Completo de $497/mes con la recepcionista IA":["Hi, I'm interested in the Complete package at $497/month with the AI receptionist","Bonjour, la formule Complète à 497 $/mois avec la réceptionniste IA m'intéresse"],
+"Hola, me interesa el paquete Completo con tienda online y marketing de $697/mes":["Hi, I'm interested in the Complete package with online store and marketing at $697/month","Bonjour, la formule Complète avec boutique en ligne et marketing à 697 $/mois m'intéresse"],
+"Hola, me interesa el Módulo Reservaciones solo, de $197/mes":["Hi, I'm interested in the Reservations Module on its own, at $197/month","Bonjour, le Module Réservations seul, à 197 $/mois, m'intéresse"],
 "Hola, tengo una idea para automatizar mi negocio":["Hi, I have an idea to automate my business","Bonjour, j'ai une idée pour automatiser mon entreprise"],
 "Hola, escuché la demo y quiero información para mi negocio":["Hi, I heard the demo and I'd like information for my business","Bonjour, j'ai écouté la démo et je voudrais des informations pour mon entreprise"],
 "Hola, tengo una pregunta sobre la recepcionista IA":["Hi, I have a question about the AI receptionist","Bonjour, j'ai une question sur la réceptionniste IA"]
