@@ -9,7 +9,7 @@
 <meta name="description" content="Mantenemos las redes sociales de tu negocio activas todos los días: pósters, reels, historias y calendario de contenido en Facebook, Instagram, TikTok y Google, sin que tú tengas que publicar nada. Xero Studio Solutions · +1 (781) 650-7411." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#f3f4f8; --bg2:#eceef4; --surface:#ffffff; --surface2:#f7f8fb;
@@ -47,70 +47,78 @@
   .wrap{width:min(1420px,100% - 48px); margin-inline:auto}
   @media (max-width:560px){ .wrap{width:calc(100% - 28px)} }
 
-  /* ---------- menú top flotante ---------- */
-  .scroll-progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:60; background:linear-gradient(90deg,var(--brand),var(--brand2)); border-radius:0 99px 99px 0}
-  .topbar{position:fixed; top:14px; left:0; right:0; z-index:50; color:#fff; padding-inline:14px}
-  .topbar-in{
-    width:min(1420px,100%); margin-inline:auto;
-    display:flex; align-items:center; justify-content:space-between; gap:14px;
-    padding:10px 12px 10px 20px; border-radius:20px;
-    background:rgba(10,13,30,.42); border:1px solid rgba(255,255,255,.16);
-    backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4);
-    box-shadow:0 18px 44px rgba(0,0,0,.28);
-    transition:background .3s ease, box-shadow .3s ease, padding .3s ease, border-color .3s ease;
-    animation:navIn .7s cubic-bezier(.2,.8,.2,1) both;
-  }
+  /* ---------- menú principal (idéntico al de la página principal) ---------- */
+  #siteHeader{position:fixed; top:0; left:0; right:0; z-index:90; padding-top:14px; pointer-events:none; font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+  #siteHeader .wrap{max-width:1470px; width:auto; margin-inline:auto; padding-inline:clamp(16px,2.4vw,34px); pointer-events:none}
+  #siteHeader .topbar{pointer-events:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 12px 10px 16px; border-radius:999px;
+    background:linear-gradient(120deg,rgba(38,16,96,.78),rgba(13,7,51,.72) 55%,rgba(74,14,88,.72));
+    border:1px solid rgba(196,181,253,.38);
+    backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5);
+    box-shadow:0 18px 44px rgba(4,2,24,.45);
+    transition:background .3s ease, padding .3s ease, box-shadow .3s ease;
+    animation:navIn .7s cubic-bezier(.2,.8,.2,1) both}
   @keyframes navIn{from{opacity:0; transform:translateY(-18px)} to{opacity:1; transform:none}}
-  .topbar.scrolled .topbar-in{background:rgba(8,10,24,.88); border-color:rgba(167,139,255,.35); box-shadow:0 22px 54px rgba(0,0,0,.45); padding-block:7px}
-  .wordmark{font-family:"Sora",sans-serif; font-weight:800; letter-spacing:.14em; font-size:.84rem; text-transform:uppercase; text-decoration:none; display:flex; align-items:center; gap:11px; flex:none; min-height:48px}
-  .wordmark .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2)); flex:none; display:grid; place-items:center; font-size:.95rem; letter-spacing:0; box-shadow:0 8px 20px rgba(108,77,255,.45); transition:transform .3s ease}
-  .wordmark:hover .dot{transform:rotate(-8deg) scale(1.06)}
-  .wordmark small{display:block; letter-spacing:.28em; font-size:.58rem; font-weight:600; color:#b9bed6}
-  .navlinks{display:flex; gap:2px; align-items:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); padding:5px; border-radius:999px}
-  .navlinks a{position:relative; text-decoration:none; font-weight:700; font-size:.84rem; padding:9px 10px; border-radius:999px; color:#dfe3f5; min-height:44px; display:inline-flex; align-items:center; transition:color .2s ease, background .25s ease, transform .2s ease; white-space:nowrap}
-  .navlinks a:hover{color:#fff; background:rgba(255,255,255,.13); transform:translateY(-1px)}
-  .navlinks a.active{background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff; box-shadow:0 8px 22px rgba(108,77,255,.45)}
-  .subnav{width:fit-content; max-width:100%; margin:8px auto 0; display:flex; align-items:center; gap:2px; padding:4px; border-radius:999px; background:rgba(10,13,30,.42); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4); box-shadow:0 14px 34px rgba(0,0,0,.24); transition:opacity .3s ease, transform .3s ease; animation:navIn .7s .08s cubic-bezier(.2,.8,.2,1) both}
-  .subnav .subnav-label{font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#9aa1bd; padding:0 6px 0 14px; white-space:nowrap}
-  .subnav a{text-decoration:none; font-weight:700; font-size:.82rem; color:#dfe3f5; padding:7px 12px; border-radius:999px; min-height:38px; display:inline-flex; align-items:center; white-space:nowrap; transition:color .2s ease, background .25s ease}
-  .subnav a:hover{color:#fff; background:rgba(255,255,255,.13)}
-  .subnav a.active{background:rgba(255,255,255,.18); color:#fff}
-  .topbar.scrolled .subnav{opacity:0; transform:translateY(-8px); pointer-events:none}
-  .nav-actions{display:flex; align-items:center; gap:10px; flex:none}
-  .nav-phone{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:.92rem; color:#fff; padding:10px 6px; min-height:48px}
-  .nav-phone svg{color:#5eead4}
-  .nav-phone:hover{text-decoration:underline}
-  .nav-cta{display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:800; font-size:.94rem; color:#fff; background:linear-gradient(120deg,#22c064,#0fbfa8); padding:13px 22px; border-radius:999px; min-height:48px; box-shadow:0 12px 28px rgba(15,191,168,.4); transition:transform .2s ease, box-shadow .2s ease; position:relative; overflow:hidden}
-  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 18px 34px rgba(15,191,168,.5)}
-  .nav-cta::after{content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%); transform:translateX(-120%); transition:transform .6s ease}
-  .nav-cta:hover::after{transform:translateX(120%)}
-  .burger{display:none; width:48px; height:48px; border-radius:14px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); cursor:pointer; flex:none; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:0}
-  .burger span{display:block; width:20px; height:2px; background:#fff; border-radius:2px; transition:transform .3s ease, opacity .2s ease}
-  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .mobile-menu{display:none; width:min(1420px,100%); max-height:calc(100dvh - 112px); overflow-y:auto; margin:10px auto 0; background:rgba(8,10,24,.94); border:1px solid rgba(167,139,255,.3); border-radius:20px; padding:12px; backdrop-filter:blur(18px); box-shadow:0 30px 60px rgba(0,0,0,.5)}
-  .mobile-menu.open{display:grid; gap:4px; animation:menuIn .35s cubic-bezier(.2,.8,.2,1) both}
+  #siteHeader.scrolled .topbar{padding-top:7px; padding-bottom:7px;
+    background:linear-gradient(120deg,rgba(38,16,96,.94),rgba(13,7,51,.92) 55%,rgba(74,14,88,.92));
+    box-shadow:0 22px 54px rgba(4,2,24,.55)}
+  #siteHeader .logo{display:flex; align-items:center; gap:11px; text-decoration:none; color:#fff; font-family:"Plus Jakarta Sans","Inter",sans-serif; font-weight:800; font-size:19px; line-height:1.05; flex:none; min-height:48px}
+  #siteHeader .logo-mark{width:42px; height:42px; border-radius:14px; flex:none; display:grid; place-items:center; font-size:22px; color:#fff;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF); box-shadow:0 10px 24px rgba(162,28,175,.45)}
+  #siteHeader .logo small{display:block; font-family:"Inter",sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:#C4B5FD; margin-top:3px}
+  #siteHeader nav.menu{display:flex; align-items:center; gap:2px; background:rgba(255,255,255,.05); border:1px solid rgba(196,181,253,.18); border-radius:999px; padding:4px}
+  #siteHeader nav.menu > a, #siteHeader nav.menu .dropdown > button{display:inline-flex; align-items:center; gap:5px; padding:9px 15px; border-radius:999px; font-family:"Inter",sans-serif; font-size:15px; font-weight:600; color:#DCD6FF; min-height:42px; text-decoration:none; white-space:nowrap; background:none; border:0; cursor:pointer; transition:color .2s ease, background .25s ease}
+  #siteHeader nav.menu > a:hover, #siteHeader nav.menu .dropdown > button:hover{color:#fff; background:rgba(167,139,250,.18)}
+  #siteHeader nav.menu > a.active, #siteHeader nav.menu .dropdown > button.active{color:#fff; background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+  #siteHeader .dropdown{position:relative}
+  #siteHeader .dropdown .chev{font-size:11px; line-height:1; transition:transform .25s ease}
+  #siteHeader .dropdown.open .chev, #siteHeader .dropdown:hover .chev{transform:rotate(180deg)}
+  #siteHeader .drop-panel{position:absolute; top:calc(100% + 18px); left:50%; width:min(680px,94vw); transform:translate(-50%,10px);
+    background:rgba(255,255,255,.97); border-radius:24px; padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:4px;
+    box-shadow:0 34px 80px rgba(4,2,24,.45); border:1px solid rgba(196,181,253,.35);
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, transform .25s ease, visibility .25s}
+  #siteHeader .drop-panel::before{content:""; position:absolute; top:-18px; left:0; right:0; height:18px}
+  #siteHeader .dropdown:hover .drop-panel, #siteHeader .dropdown:focus-within .drop-panel, #siteHeader .dropdown.open .drop-panel{opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0)}
+  #siteHeader .drop-item{display:flex; align-items:center; gap:13px; padding:12px; border-radius:16px; text-decoration:none; transition:background .2s ease}
+  #siteHeader .drop-item:hover{background:#F5F3FF}
+  #siteHeader .drop-item.active{background:#F1EFFF}
+  #siteHeader .drop-ic{width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,#7C3AED,#C026D3)}
+  #siteHeader .drop-item b{display:block; font-size:14.5px; font-weight:700; color:#17122E; line-height:1.25}
+  #siteHeader .drop-item span.desc{display:block; font-size:12.5px; color:#5D5A7D; line-height:1.4; margin-top:2px}
+  #siteHeader .cta-phone{display:inline-flex; align-items:center; gap:9px; flex:none; white-space:nowrap; text-decoration:none; color:#fff; font-weight:700; font-size:15px; padding:12px 20px; border-radius:999px; min-height:48px;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF); box-shadow:0 14px 32px rgba(162,28,175,.45); transition:transform .2s ease, box-shadow .2s ease}
+  #siteHeader .cta-phone:hover{transform:translateY(-2px); box-shadow:0 18px 38px rgba(162,28,175,.55)}
+  #siteHeader .burger{display:none; width:46px; height:46px; border-radius:50%; flex:none; align-items:center; justify-content:center; cursor:pointer;
+    background:rgba(167,139,250,.16); border:1px solid rgba(167,139,250,.28); color:#fff; font-size:19px; line-height:1; font-family:"Inter",sans-serif; padding:0}
+  /* subnav de secciones de esta página (se queda, debajo del menú principal) */
+  #siteHeader .subnav{pointer-events:auto; width:fit-content; max-width:100%; margin:8px auto 0; display:flex; align-items:center; gap:2px; padding:4px; border-radius:999px; background:rgba(10,13,30,.42); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4); box-shadow:0 14px 34px rgba(0,0,0,.24); transition:opacity .3s ease, transform .3s ease; animation:navIn .7s .08s cubic-bezier(.2,.8,.2,1) both}
+  #siteHeader .subnav .subnav-label{font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#9aa1bd; padding:0 6px 0 14px; white-space:nowrap}
+  #siteHeader .subnav a{text-decoration:none; font-weight:700; font-size:.82rem; color:#dfe3f5; padding:7px 12px; border-radius:999px; min-height:38px; display:inline-flex; align-items:center; white-space:nowrap; transition:color .2s ease, background .25s ease}
+  #siteHeader .subnav a:hover{color:#fff; background:rgba(255,255,255,.13)}
+  #siteHeader .subnav a.active{background:rgba(255,255,255,.18); color:#fff}
+  #siteHeader.scrolled .subnav{opacity:0; transform:translateY(-8px); pointer-events:none}
+  /* menú móvil */
+  #siteHeader .mobile-menu{display:none; pointer-events:auto; margin-top:10px; border-radius:26px; padding:12px 18px 18px; max-height:calc(100dvh - 112px); overflow-y:auto;
+    background:linear-gradient(160deg,rgba(30,12,80,.96),rgba(10,5,42,.96)); border:1px solid rgba(196,181,253,.35);
+    backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5); box-shadow:0 30px 64px rgba(4,2,24,.55)}
+  #siteHeader .mobile-menu.open{display:block; animation:menuIn .35s cubic-bezier(.2,.8,.2,1) both}
   @keyframes menuIn{from{opacity:0; transform:translateY(-10px) scale(.99)} to{opacity:1; transform:none}}
-  .mobile-menu a{text-decoration:none; font-weight:700; font-size:1.02rem; color:#e7e9f5; padding:14px 16px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; min-height:52px}
-  .mobile-menu a:hover,.mobile-menu a.active{background:rgba(108,77,255,.25); color:#fff}
-  .mobile-menu a.mm-cta{background:linear-gradient(120deg,#22c064,#0fbfa8); color:#fff; justify-content:center; font-weight:800; margin-top:6px}
-  .mobile-menu .mm-label{font-size:.7rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#9aa1bd; padding:14px 16px 4px}
-  .mobile-menu .mm-label:first-child{padding-top:6px}
-  .mobile-menu a.mm-sub{font-size:.95rem; color:#c9cee6; min-height:48px; padding-block:11px}
-  .mobile-menu a.mm-sub.active{background:rgba(255,255,255,.1)}
-  @media (max-width:1599px){ .nav-phone{display:none} }
-  @media (max-width:1440px){ .navlinks a{font-size:.8rem; padding:8px 8px} .nav-cta{padding:12px 16px} }
-  @media (max-width:1240px){ .navlinks,.subnav{display:none} .burger{display:flex} }
-  @media (max-width:640px){
-    .topbar{top:10px; padding-inline:10px}
-    .topbar-in{padding:8px 8px 8px 14px; border-radius:18px; gap:8px}
-    .nav-actions{gap:8px}
-    .nav-cta{width:48px; height:48px; padding:0; justify-content:center; font-size:0; flex:none}
-    .nav-cta svg{width:21px; height:21px}
-    .wordmark{font-size:.74rem; letter-spacing:.1em; gap:9px}
-    .wordmark .dot{width:32px;height:32px}
-    .wordmark small{letter-spacing:.24em}
+  #siteHeader .mobile-menu a{display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; font-weight:600; font-size:16px; color:#EDE9FE; padding:12px 2px; min-height:50px; border-bottom:1px solid rgba(167,139,250,.16)}
+  #siteHeader .mobile-menu a .chev{color:#F0ABFC; font-size:20px; line-height:1; flex:none}
+  #siteHeader .mobile-menu a.active{color:#fff}
+  #siteHeader .mobile-menu a.active .chev{color:#fff}
+  #siteHeader .mm-label{display:block; font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#A78BFA; padding:16px 2px 4px}
+  #siteHeader .mobile-menu a.mm-cta{justify-content:center; text-align:center; margin-top:16px; padding:14px 20px; border-bottom:0; border-radius:999px; color:#fff; font-weight:700;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF); box-shadow:0 14px 32px rgba(162,28,175,.45)}
+  @media (max-width:1120px){
+    #siteHeader nav.menu{display:none}
+    #siteHeader .subnav{display:none}
+    #siteHeader .burger{display:inline-flex}
+  }
+  @media (max-width:560px){
+    #siteHeader .cta-phone{display:none}
+    #siteHeader .topbar{padding:8px 8px 8px 14px; gap:10px}
+    #siteHeader .logo{font-size:17px}
+    #siteHeader .logo-mark{width:38px; height:38px; font-size:20px; border-radius:12px}
   }
 
   /* ---------- hero ---------- */
@@ -390,10 +398,6 @@
   footer a{color:#d7daee; font-weight:700; text-decoration:none}
   footer a:hover{text-decoration:underline}
 
-  /* flotante móvil */
-  .floatbar{position:fixed; left:12px; right:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; display:none; gap:10px}
-  .floatbar a{flex:1; box-shadow:0 16px 36px rgba(0,0,0,.35)}
-  @media (max-width:720px){ .floatbar{display:flex} body{padding-bottom:86px} }
 
   /* ---------- mejoras visuales y animaciones ---------- */
   .btn{position:relative; overflow:hidden}
@@ -440,14 +444,14 @@
   .reveal{will-change:opacity,transform}
 
   @media (prefers-reduced-motion: reduce){
-    .topbar-in,.subnav,.hero-copy>*,.hero-visual,.mobile-menu.open{animation:none}
+    #siteHeader .topbar,#siteHeader .subnav,.hero-copy>*,.hero-visual,.mobile-menu.open{animation:none}
     .subnav{transition:none}
     .hero::after,.final::before,.hv-badge,.hv-plats span,.hv-tag i{animation:none}
     .hero h1 .grad{animation:none}
     .marquee-track{animation:none; flex-wrap:wrap; width:auto}
     .hv-slide{transition:opacity .2s ease; transform:none}
     .pain article:hover,.cell:hover,.plat-card:hover,.step:hover,.poster:hover,.chip:hover{transform:none}
-    .btn::after,.nav-cta::after{display:none}
+    .btn::after{display:none}
   }
 
   /* pósters: formatos por red + tipos + calendario */
@@ -499,62 +503,70 @@
 </head>
 <body>
 
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<header class="topbar" id="topbar">
-  <div class="topbar-in">
-    <a class="wordmark" href="/" aria-label="Xero Studio Solutions — inicio">
-      <span class="dot" aria-hidden="true">X</span>
-      <span>Xero Studio<small>Solutions</small></span>
-    </a>
-    <nav class="navlinks" aria-label="Principal">
-      <a href="/">Inicio</a>
-      <a href="/agente-de-voz/">Agente de Voz</a>
-      <a href="/agente-de-chat/">Agente de Chat</a>
-      <a href="/tienda-online/">Tienda Online</a>
-      <a href="/google-reviews/">Google Reviews</a>
-      <a href="/redes-sociales/" class="active" aria-current="page">Redes Sociales</a>
-      <a href="/paginas-web/">Páginas Web</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="nav-phone" href="tel:+17816507411">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +1 (781) 650-7411
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="logo" href="/" aria-label="Xero Studio Solutions — inicio">
+        <span class="logo-mark" aria-hidden="true">X</span>
+        <span>Xero Studio<small>Solutions</small></span>
       </a>
-      <a class="nav-cta" aria-label="Empezar ahora por WhatsApp" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20que%20manejen%20las%20redes%20sociales%20de%20mi%20negocio" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.12-.17.15-.35.17-.65.02-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.7 2.26-1.62.5-.92.5-1.7.35-1.87-.15-.17-.55-.27-.85-.42ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41Z"/></svg>
-        Empezar ahora
-      </a>
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
+      <nav class="menu" aria-label="Principal">
+        <a href="/">Inicio</a>
+        <div class="dropdown" id="servicesDropdown">
+          <button type="button" class="active" id="servicesBtn" aria-expanded="false" aria-haspopup="true">Servicios <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="drop-panel">
+            <a class="drop-item" href="/agente-de-voz/">
+              <span class="drop-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span>
+              <span><b>Agente de Voz</b><span class="desc">Atiende llamadas, reserva y toma pedidos 24/7</span></span>
+            </a>
+            <a class="drop-item" href="/agente-de-chat/">
+              <span class="drop-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span><b>Agente de Chat</b><span class="desc">Web, WhatsApp, Instagram y Facebook</span></span>
+            </a>
+            <a class="drop-item" href="/tienda-online/">
+              <span class="drop-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+              <span><b>Tienda Online</b><span class="desc">Vende directo, sin comisiones del 25–30%</span></span>
+            </a>
+            <a class="drop-item" href="/google-reviews/">
+              <span class="drop-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span><b>Google Reviews</b><span class="desc">Reputación y reseñas automáticas</span></span>
+            </a>
+            <a class="drop-item active" href="/redes-sociales/" aria-current="page">
+              <span class="drop-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></span>
+              <span><b>Redes Sociales</b><span class="desc">Manejo de redes y posters incluidos</span></span>
+            </a>
+            <a class="drop-item" href="/paginas-web/">
+              <span class="drop-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span><b>Páginas Web</b><span class="desc">Web profesional con sistema incluido</span></span>
+            </a>
+          </div>
+        </div>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+      <a class="cta-phone" href="tel:+17816507411"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +1 781 650 7411</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">☰</button>
     </div>
+    <nav class="subnav" aria-label="Secciones de esta página">
+      <span class="subnav-label" aria-hidden="true">En esta página</span>
+      <a href="#incluye" data-spy="incluye">Qué incluye</a>
+      <a href="#plataformas" data-spy="plataformas">Plataformas</a>
+      <a href="#calendario" data-spy="calendario">Calendario</a>
+      <a href="#posters" data-spy="posters">Pósters</a>
+      <a href="#preguntas" data-spy="preguntas">Preguntas</a>
+    </nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+      <a href="/">Inicio <span class="chev" aria-hidden="true">›</span></a>
+      <span class="mm-label" aria-hidden="true">Servicios</span>
+      <a href="/agente-de-voz/">Agente de Voz <span class="chev" aria-hidden="true">›</span></a>
+      <a href="/agente-de-chat/">Agente de Chat <span class="chev" aria-hidden="true">›</span></a>
+      <a href="/tienda-online/">Tienda Online <span class="chev" aria-hidden="true">›</span></a>
+      <a href="/google-reviews/">Google Reviews <span class="chev" aria-hidden="true">›</span></a>
+      <a class="active" href="/redes-sociales/" aria-current="page">Redes Sociales <span class="chev" aria-hidden="true">›</span></a>
+      <a href="/paginas-web/">Páginas Web <span class="chev" aria-hidden="true">›</span></a>
+      <a href="/contacto/">Contacto <span class="chev" aria-hidden="true">›</span></a>
+      <a class="mm-cta" href="tel:+17816507411">Llamar al +1 781 650 7411</a>
+    </nav>
   </div>
-  <nav class="subnav" aria-label="Secciones de esta página">
-    <span class="subnav-label" aria-hidden="true">En esta página</span>
-    <a href="#incluye" data-spy="incluye">Qué incluye</a>
-    <a href="#plataformas" data-spy="plataformas">Plataformas</a>
-    <a href="#calendario" data-spy="calendario">Calendario</a>
-    <a href="#posters" data-spy="posters">Pósters</a>
-    <a href="#preguntas" data-spy="preguntas">Preguntas</a>
-  </nav>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-    <span class="mm-label" aria-hidden="true">Servicios</span>
-    <a href="/">Inicio <span aria-hidden="true">→</span></a>
-    <a href="/agente-de-voz/">Agente de Voz <span aria-hidden="true">→</span></a>
-    <a href="/agente-de-chat/">Agente de Chat <span aria-hidden="true">→</span></a>
-    <a href="/tienda-online/">Tienda Online <span aria-hidden="true">→</span></a>
-    <a href="/google-reviews/">Google Reviews <span aria-hidden="true">→</span></a>
-    <a href="/redes-sociales/" class="active" aria-current="page">Redes Sociales <span aria-hidden="true">→</span></a>
-    <a href="/paginas-web/">Páginas Web <span aria-hidden="true">→</span></a>
-    <span class="mm-label" aria-hidden="true">En esta página</span>
-    <a class="mm-sub" href="#incluye" data-spy="incluye">Qué incluye <span aria-hidden="true">→</span></a>
-    <a class="mm-sub" href="#plataformas" data-spy="plataformas">Plataformas <span aria-hidden="true">→</span></a>
-    <a class="mm-sub" href="#calendario" data-spy="calendario">Calendario <span aria-hidden="true">→</span></a>
-    <a class="mm-sub" href="#posters" data-spy="posters">Pósters <span aria-hidden="true">→</span></a>
-    <a class="mm-sub" href="#preguntas" data-spy="preguntas">Preguntas <span aria-hidden="true">→</span></a>
-    <a href="tel:+17816507411">Llamar · +1 (781) 650-7411 <span aria-hidden="true">→</span></a>
-    <a class="mm-cta" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20que%20manejen%20las%20redes%20sociales%20de%20mi%20negocio" target="_blank" rel="noopener">Empezar por WhatsApp</a>
-  </nav>
 </header>
 
 <!-- HERO -->
@@ -1141,7 +1153,7 @@
       <div class="shade" aria-hidden="true"></div>
       <div class="inner">
         <h2 id="hire-h">¿Cómo se contrata?</h2>
-        <p>El manejo de redes viene <b>incluido en el paquete Premium ($997/mes)</b>, junto con tu recepcionista IA, tu CRM y el marketing gestionado de tu negocio.</p>
+        <p>El manejo de redes viene <b>incluido en nuestro paquete más completo</b>, junto con tu recepcionista IA, tu CRM y el marketing gestionado de tu negocio.</p>
         <p>¿Solo quieres empezar por las redes? También lo activamos como <b>servicio aparte</b>: el alcance se define según tus redes y la frecuencia de publicación que tu negocio necesita.</p>
         <div><a class="big-number" href="tel:+17816507411">+1 (781) 650-7411</a></div>
         <div class="cta-row">
@@ -1199,7 +1211,7 @@
       </details>
       <details class="reveal">
         <summary>¿Cuánto cuesta?<span class="plus" aria-hidden="true">+</span></summary>
-        <p>Está incluido en el paquete Premium de $997/mes, que suma la recepcionista IA, el CRM y el marketing gestionado. Como servicio aparte, el precio depende de cuántas redes y cuántas publicaciones por semana necesitas: escríbenos por WhatsApp al +1 (781) 650-7411 y te cotizamos según tu negocio, sin compromiso.</p>
+        <p>Está incluido en nuestro paquete más completo, que suma la recepcionista IA, el CRM y el marketing gestionado. Como servicio aparte, depende de cuántas redes y cuántas publicaciones por semana necesitas: escríbenos por WhatsApp al +1 (781) 650-7411 y te cotizamos según tu negocio, sin compromiso.</p>
       </details>
     </div>
   </div>
@@ -1229,10 +1241,6 @@
   </div>
 </footer>
 
-<div class="floatbar" aria-label="Acciones rápidas">
-  <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20que%20manejen%20las%20redes%20sociales%20de%20mi%20negocio" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="btn btn-call" href="tel:+17816507411">Llamar ahora</a>
-</div>
 
 <script>
 (function(){
@@ -1353,16 +1361,10 @@
   renderDays(); renderDetail();
 
 
-  /* Menú top: fondo al hacer scroll + barra de progreso */
-  var topbar = document.getElementById("topbar");
-  var progress = document.getElementById("scrollProgress");
+  /* Menú principal: barra compacta al hacer scroll */
+  var siteHeader = document.getElementById("siteHeader");
   function onScroll(){
-    var y = window.scrollY || 0;
-    if (topbar) topbar.classList.toggle("scrolled", y > 24);
-    if (progress) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
-    }
+    if (siteHeader) siteHeader.classList.toggle("scrolled", (window.scrollY || 0) > 30);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -1370,17 +1372,44 @@
   /* Menú móvil */
   var burger = document.getElementById("burger");
   var mobileMenu = document.getElementById("mobileMenu");
+  function closeMobile(){
+    if (!burger || !mobileMenu) return;
+    mobileMenu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menú");
+    burger.textContent = "☰";
+  }
   if (burger && mobileMenu) {
     burger.addEventListener("click", function(){
       var open = mobileMenu.classList.toggle("open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
       burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      burger.textContent = open ? "✕" : "☰";
     });
     mobileMenu.querySelectorAll("a").forEach(function(a){
-      a.addEventListener("click", function(){
-        mobileMenu.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", closeMobile);
+    });
+  }
+
+  /* Desplegable Servicios */
+  var dropdown = document.getElementById("servicesDropdown");
+  var servicesBtn = document.getElementById("servicesBtn");
+  function closeDropdown(){
+    if (!dropdown || !servicesBtn) return;
+    dropdown.classList.remove("open");
+    servicesBtn.setAttribute("aria-expanded", "false");
+  }
+  if (dropdown && servicesBtn) {
+    servicesBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = dropdown.classList.toggle("open");
+      servicesBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(e){
+      if (!dropdown.contains(e.target)) closeDropdown();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { closeDropdown(); closeMobile(); }
     });
   }
 
