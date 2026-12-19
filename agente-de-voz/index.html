@@ -402,7 +402,41 @@ footer small{color:#7d7da8}
 .drop-panel a .drop-ic{display:grid!important;place-items:center!important}
 .drop-panel a .drop-ic svg{display:block;margin:auto}
 </style>
-</head>
+<style id="xero-menu-css">
+#siteHeader{--grad-btn:linear-gradient(92deg,#7C3AED,#C026D3);--grad-icon:linear-gradient(135deg,#A855F7,#D946EF);--ink:#1E1B4B;--muted:#64748B;--line:#E9D5FF;--lav:#F5F3FF;position:fixed;top:0;left:0;right:0;z-index:90;color:#fff;padding:14px 0 0;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+#siteHeader .wrap{max-width:1470px;margin:0 auto;padding:0 clamp(16px,2.4vw,34px);pointer-events:none}
+#siteHeader .topbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:999px;background:linear-gradient(120deg,rgba(38,16,96,.78),rgba(13,7,51,.72) 55%,rgba(74,14,88,.72));border:1px solid rgba(196,181,253,.38);backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(4,2,24,.45)}
+#siteHeader.scrolled .topbar{padding-top:7px;padding-bottom:7px;background:linear-gradient(120deg,rgba(30,12,80,.94),rgba(10,5,42,.94) 55%,rgba(60,10,74,.94))}
+#siteHeader .logo{display:flex;align-items:center;gap:11px;line-height:1.05;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:#fff;text-decoration:none}
+#siteHeader .logo-mark{position:relative;width:42px;height:42px;border-radius:14px;background:var(--grad-btn);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 10px 24px rgba(192,38,211,.55);flex:none}
+#siteHeader .logo small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#C4B5FD;margin-top:2px}
+#siteHeader .menu{display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.18);border-radius:999px;padding:4px}
+#siteHeader .menu>a,#siteHeader .dropbtn{position:relative;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;color:#DCD6FF;background:none;border:0;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;font-family:inherit}
+#siteHeader .menu>a:hover,#siteHeader .dropbtn:hover{color:#fff;background:rgba(167,139,250,.18)}
+#siteHeader .menu>a.active,#siteHeader .dropbtn.active{color:#fff;background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+#siteHeader .dropdown{position:relative}
+#siteHeader .dropdown::after{content:"";position:absolute;left:-60px;right:-60px;top:100%;height:24px}
+#siteHeader .chev{transition:transform .25s}
+#siteHeader .dropdown:hover .chev,#siteHeader .dropdown.open .chev{transform:rotate(180deg)}
+#siteHeader .drop-panel{position:absolute;top:calc(100% + 18px);left:50%;width:min(680px,94vw);transform:translate(-50%,12px) scale(.98);opacity:0;visibility:hidden;pointer-events:none;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px;box-shadow:0 30px 70px rgba(30,10,80,.35);transition:opacity .25s,transform .25s,visibility .25s}
+#siteHeader .dropdown:hover .drop-panel,#siteHeader .dropdown:focus-within .drop-panel,#siteHeader .dropdown.open .drop-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#siteHeader .drop-panel a{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:16px;text-decoration:none;color:var(--ink)}
+#siteHeader .drop-panel a:hover{background:var(--lav)}
+#siteHeader .drop-panel a .drop-ic{width:40px;height:40px;border-radius:12px;background:var(--grad-icon);color:#fff;display:grid!important;place-items:center!important;flex:none;box-shadow:0 8px 18px rgba(162,28,175,.35)}
+#siteHeader .drop-ic svg{width:19px;height:19px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#siteHeader .drop-panel a b{display:block;font-size:14.5px;line-height:1.3}
+#siteHeader .drop-panel a span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+#siteHeader .cta-phone{display:inline-flex;align-items:center;gap:9px;background:var(--grad-btn);color:#fff!important;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 12px 28px rgba(192,38,211,.5);white-space:nowrap;text-decoration:none}
+#siteHeader .cta-phone svg{width:17px;height:17px}
+#siteHeader .burger{display:none;background:rgba(167,139,250,.16);border:1px solid rgba(196,181,253,.35);border-radius:50%;width:46px;height:46px;color:#fff;font-size:19px;flex:none;cursor:pointer}
+#siteHeader .mobile-menu{pointer-events:auto;display:none;margin-top:10px;border:1px solid rgba(196,181,253,.35);border-radius:26px;padding:12px 18px 18px;background:linear-gradient(160deg,rgba(30,12,80,.96),rgba(10,5,42,.96));backdrop-filter:blur(18px)}
+#siteHeader .mobile-menu.open{display:block}
+#siteHeader .mobile-menu .mm-label{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#A78BFA;margin:12px 2px 4px}
+#siteHeader .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(167,139,250,.16);font-weight:600;min-height:50px;color:#EDE9FE;text-decoration:none}
+#siteHeader .mobile-menu a span{color:#F0ABFC}
+#siteHeader .mobile-menu .mm-cta{justify-content:center;border:0;border-radius:999px;background:var(--grad-btn);color:#fff;margin-top:16px;padding:14px}
+@media(max-width:900px){#siteHeader .menu{display:none}#siteHeader .burger{display:grid;place-items:center}#siteHeader .cta-phone{display:none}#siteHeader .logo{font-size:17px}#siteHeader .drop-panel{grid-template-columns:1fr}}
+</style></head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="xero-site-header">
 #siteHeader{position:fixed;top:0;left:0;right:0;z-index:99990;color:#fff;padding:14px 0 0;pointer-events:none;font-family:Inter,system-ui,sans-serif}
@@ -483,14 +517,14 @@ footer small{color:#7d7da8}
     <div class="mobile-menu" id="mobileMenu">
       <a href="/">Inicio <span>›</span></a>
       <div class="mm-label">Servicios</div>
-      <a href="/agente-de-voz/" class="active" aria-current="page">Agente de Voz <span>›</span></a>
+      <a href="/agente-de-voz/">Agente de Voz <span>›</span></a>
       <a href="/agente-de-chat/">Agente de Chat <span>›</span></a>
       <a href="/tienda-online/">Tienda Online <span>›</span></a>
       <a href="/google-reviews/">Google Reviews <span>›</span></a>
       <a href="/redes-sociales/">Redes Sociales <span>›</span></a>
       <a href="/paginas-web/">Páginas Web <span>›</span></a>
-            <a href="/contacto/">Contacto <span>›</span></a>
-      <a class="mm-cta" href="tel:+17816507411">Llamar al +1 781 650 7411</a>
+      <a href="/contacto/">Contacto <span>›</span></a>
+      <a class="mm-cta" href="https://wa.me/17816507411" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
   </div>
 </header>
@@ -1443,5 +1477,5 @@ applyLang("es");
 })();
 </script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
-</body>
+<script id="xero-menu-js">document.addEventListener('click',function(e){var b=e.target.closest('#siteHeader #burger');var d=e.target.closest('#siteHeader #dropBtn');if(b){e.preventDefault();e.stopPropagation();var m=document.getElementById('mobileMenu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(d){e.preventDefault();e.stopPropagation();var dd=document.getElementById('servicesDrop');var o2=dd.classList.toggle('open');d.setAttribute('aria-expanded',o2);}else if(!e.target.closest('#siteHeader .dropdown')){var dd2=document.getElementById('servicesDrop');if(dd2)dd2.classList.remove('open');}},true);</script></body>
 </html>
