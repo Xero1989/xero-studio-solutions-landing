@@ -265,6 +265,12 @@ window.crearServicio=async m=>{
    const producto=textoProducto(m,datos,posters);
    const d=await enviar(WH_MOD(m),{codigoAcceso:codigo(),modulo:m,paquete:estado.paquete,negocio:datos.negocio,producto,datos});
    if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
+   if(m==='chat'){
+     if(!d.id)throw new Error('No se pudo crear el agente de chat: '+JSON.stringify(d).slice(0,600));
+     const resumen=`AGENTE DE CHAT CREADO ✅\nNombre: ${d.name||''}\nID: ${d.id}\nNegocio: ${datos.negocio}\nModo: sugerido (suggestive) · Canal: Live Chat\nEstado: creado en tu CRM en modo seguro. Revísalo y apruébalo antes de pasarlo a Auto-Pilot o conectarlo al widget del cliente; te llegó un correo con los datos.`;
+     estado.resultados.chat=resumen;guardar();
+     out.innerHTML='<span class="borrador">PRODUCTO FINAL — AGENTE CREADO, MODO SUGERIDO</span>\n'+esc(resumen);
+   }else{
    if(!d.ok)throw new Error('No se pudo registrar: '+JSON.stringify(d).slice(0,400));
    estado.resultados[m]=producto;guardar();
    if(m==='redes'){
@@ -273,6 +279,7 @@ window.crearServicio=async m=>{
        '</div><p>Plan enviado por correo para tu aprobación final. Solo se publicará lo aprobado, tras conectar tus redes.</p>';
    }else{
      out.innerHTML='<span class="borrador">PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO</span>\n'+esc(producto)+'\n\n✅ Copia enviada por correo para aprobación.';
+   }
    }
   }
  }catch(e){out.className='resultado error';out.textContent='⚠️ '+e.message;}
