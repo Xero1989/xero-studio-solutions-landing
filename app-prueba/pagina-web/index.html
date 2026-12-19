@@ -240,40 +240,42 @@ window.conectarRed=async red=>{
 };
 
 const URL_RESULTADO='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-resultado-status';
-function bloqueCreando(paso){
- const pasos=['Agente de chat creado','Creando tu página web / landing page','Formulario de contacto y calendario nuevos','Publicando tu landing'];
+const PASOS_LANDING=[['agente','Agente de chat creado'],['pagina','Página creada'],['formulario','Formulario creado'],['calendario','Calendario creado'],['widget','Widget flotante'],['publicada','Publicada']];
+function bloqueCreando(pasos){
+ pasos=pasos||{};
+ let enCurso=PASOS_LANDING.findIndex(([k])=>!pasos[k]);
  return '<div class="creando"><div class="pulso">🌐</div><div class="spinner"></div>'+
  '<h3>Creando tu página web / landing page para ti…</h3>'+
- '<p>Estamos procesando tu petición. Espera aquí, no cierres esta página: tu enlace aparecerá en esta misma pantalla en cuanto esté publicada.</p>'+
- '<div class="pasos">'+pasos.map((p,i)=>'<div class="'+(i<paso?'hecho':i===paso?'en-curso':'')+'">'+(i<paso?'✅ ':i===paso?'⏳ ':'⬜ ')+p+'</div>').join('')+'</div></div>';
+ '<p>Estamos procesando tu petición en tiempo real. Espera aquí, no cierres esta página: cada paso se marca con ✓ al completarse y tu enlace aparecerá en esta misma pantalla.</p>'+
+ '<div class="pasos">'+PASOS_LANDING.map(([k,p],i)=>'<div class="'+(pasos[k]?'hecho':i===enCurso?'en-curso':'')+'">'+(pasos[k]?'✅ ':i===enCurso?'⏳ ':'⬜ ')+p+(pasos[k]?' ✓':'')+'</div>').join('')+'</div></div>';
 }
 window.copiarEnlace=async url=>{try{await navigator.clipboard.writeText(url);alert('Enlace copiado ✅');}catch(e){alert(url);}};
 async function esperarLanding(out,solicitudId,extra){
- let paso=1;const inicio=Date.now();
- out.innerHTML=bloqueCreando(paso)+extra;
- const timer=setInterval(()=>{if(paso<3){paso++;out.innerHTML=bloqueCreando(paso)+extra;}},90000);
+ const inicio=Date.now();
+ out.innerHTML=bloqueCreando({agente:true})+extra;
  while(Date.now()-inicio<20*60*1000){
-  await new Promise(r=>setTimeout(r,15000));
+  await new Promise(r=>setTimeout(r,12000));
   try{
    const r=await fetch(URL_RESULTADO+'?id='+encodeURIComponent(solicitudId));
    const j=await r.json().catch(()=>({}));const d=j.data||j;
-   if(d.listo&&d.url){clearInterval(timer);
+   const pasos=Object.assign({agente:true},d.pasos||{});
+   if(d.listo&&d.url){pasos.publicada=pasos.publicada||true;
     estado.resultados.webUrl=d.url;guardar();
     out.innerHTML='<div class="creando"><div class="pulso">🎉</div><h3>TU LANDING ESTÁ LISTA ✅</h3>'+
+    '<div class="pasos">'+PASOS_LANDING.map(([k,p])=>'<div class="hecho">✅ '+p+' ✓</div>').join('')+'</div>'+
     '<p>Este es el enlace de vista previa de tu landing page, para revisarla y aprobarla:</p>'+
     '<p><a class="enlace-landing" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.url)+'</a></p>'+
     '<p><button class="btn" type="button" onclick="copiarEnlace(\''+esc(d.url)+'\')">📋 Copiar enlace</button></p></div>'+extra;
     return;}
+   out.innerHTML=bloqueCreando(pasos)+extra;
   }catch(e){}
  }
- clearInterval(timer);
  out.innerHTML='<div class="creando"><div class="pulso">🌐</div><h3>Seguimos trabajando en tu landing…</h3><p>Está tardando un poco más de lo normal. No te preocupes: te avisaremos con el enlace en cuanto esté publicada.</p></div>'+extra;
 }
-
 window.copiarPrompt=async()=>{try{await navigator.clipboard.writeText(estado.resultados.web||'');alert('Prompt maestro copiado ✅');}catch(e){alert('No se pudo copiar automático; selecciona el texto y cópialo manual.');}};
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
- btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.innerHTML=m==='web'?bloqueCreando(0):'Generando tu producto...';
+ btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.innerHTML=m==='web'?bloqueCreando({}):'Generando tu producto...';
  try{
   if(m==='voz'){
    const tipo=v('v_tipo');
