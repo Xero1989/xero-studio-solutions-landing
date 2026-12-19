@@ -43,7 +43,7 @@
   #resultado{margin-top:22px;padding:16px;border-radius:14px;display:none;line-height:1.6;white-space:pre-wrap;word-break:break-word}
   #resultado.ok{display:block;background:#052e22;border:1px solid #10b981}
   #resultado.error{display:block;background:#3b0a1e;border:1px solid #f43f5e}
-</style>
+.creando{text-align:center;padding:10px 0}.spinner{width:74px;height:74px;margin:8px auto 16px;border-radius:50%;border:8px solid #34347a;border-top-color:#D946EF;animation:girar 1s linear infinite}@keyframes girar{to{transform:rotate(360deg)}}.pulso{font-size:44px;animation:pulsar 1.6s ease-in-out infinite}@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}.pasos{text-align:left;max-width:420px;margin:16px auto 0;line-height:2}.pasos .hecho{color:#86EFAC}.pasos .en-curso{color:#F0ABFC;font-weight:700}.enlace-landing{font-size:20px;font-weight:800;word-break:break-all;color:#fff}.btn2{display:inline-block;width:auto;padding:12px 22px;border-radius:999px;background:linear-gradient(92deg,#7C3AED,#D946EF);color:#fff;font-weight:700;text-decoration:none;margin:6px}button.btn2{width:auto}</style>
 </head>
 <body>
 <main class="wrap">
@@ -76,7 +76,7 @@
     e.preventDefault();
     btn.disabled = true;
     btn.textContent = 'Creando agente...';
-    out.className='ok'; out.innerHTML='📞 Construyendo tu recepcionista de voz… espera aquí, no cierres esta página.';
+    out.className='ok'; out.innerHTML='<div class="creando"><div class="pulso">📞</div><div class="spinner"></div><h3>Construyendo tu recepcionista de voz…</h3><p>Espera aquí, no cierres esta página: al terminar verás el número que debes llamar para probarla.</p><div class="pasos"><div class="en-curso">⏳ Datos del negocio obtenidos</div><div>⬜ Recepcionista de voz creada</div><div>⬜ Base de conocimiento</div><div>⬜ Calendario de citas creado</div><div>⬜ Número de teléfono asignado</div><div>⬜ Listo para probar</div></div></div>';out.scrollIntoView({behavior:'smooth',block:'center'});
     const datos = {codigoAcceso: val('codigoAcceso'), negocio: val('negocio'), nombreAgente: val('nombreAgente') || 'Sofia', urlNegocio: val('urlNegocio')};
     try {
       const r = await fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(datos)});
@@ -90,11 +90,11 @@
         out.textContent = '✅ Recepcionista de voz creada.\nNombre: ' + (d.agentName || '') + '\nID: ' + d.id + '\nConstruyendo conocimiento, calendario y número… el número para probarla aparecerá aquí.';
         const inicio=Date.now();
         while(Date.now()-inicio<20*60*1000){
-          await new Promise(r=>setTimeout(r,12000));
           try{const rr=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-resultado-status?id='+encodeURIComponent(d.solicitudId));
           const jj=await rr.json().catch(()=>({}));const dd=jj.data||jj;
-          if(dd.listo&&dd.telefono){out.innerHTML='🎉 TU RECEPCIONISTA ESTÁ LISTA ✅<br>Llama a este número para probarla:<br><a style="font-size:1.6em;color:#fff" href="tel:'+dd.telefono.replace(/[^+0-9]/g,'')+'">'+dd.telefono+'</a>';break;}
+          if(dd.listo&&dd.telefono){out.innerHTML='<div class="creando"><div class="pulso">🎉</div><h3>TU RECEPCIONISTA ESTÁ LISTA ✅</h3><p>Llama ahora a este número para probarla:</p><p><a style="font-size:1.8em;font-weight:800;color:#fff" href="tel:'+dd.telefono.replace(/[^+0-9]/g,'')+'">'+dd.telefono+'</a></p><p><a class="btn2" href="tel:'+dd.telefono.replace(/[^+0-9]/g,'')+'">📞 Llamar ahora</a><button class="btn2" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+dd.telefono+'\');alert(\'Número copiado ✅\')">📋 Copiar número</button></p></div>';out.scrollIntoView({behavior:'smooth',block:'center'});break;}
           }catch(e){}
+          await new Promise(r=>setTimeout(r,5000));
         }
       } else {
         out.className = 'error';

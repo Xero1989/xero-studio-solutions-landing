@@ -62,7 +62,7 @@ textarea{min-height:100px;resize:vertical}
 .seccion{display:none}.seccion.activa{display:block}
 .estado{font-weight:700}.estado.si{color:#4ADE80}.estado.no{color:#F0ABFC}
 @media(max-width:760px){.layout{flex-direction:column}aside{width:100%;height:auto;position:static}nav{flex-direction:row;flex-wrap:wrap}nav a{padding:10px 12px;font-size:14px}}
-</style>
+.creando{text-align:center;padding:10px 0}.spinner{width:74px;height:74px;margin:8px auto 16px;border-radius:50%;border:8px solid #34347a;border-top-color:#D946EF;animation:girar 1s linear infinite}@keyframes girar{to{transform:rotate(360deg)}}.pulso{font-size:44px;animation:pulsar 1.6s ease-in-out infinite}@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}.pasos{text-align:left;max-width:420px;margin:16px auto 0;line-height:2}.pasos .hecho{color:#86EFAC}.pasos .en-curso{color:#F0ABFC;font-weight:700}.enlace-landing{font-size:20px;font-weight:800;word-break:break-all;color:#fff}</style>
 </head>
 <body>
 <div class="layout">
@@ -207,7 +207,6 @@ function bloqueVoz(pasos){
 async function esperarVoz(out,solicitudId,extra){
  const inicio=Date.now();out.innerHTML=bloqueVoz({datos:true,agente:true})+extra;
  while(Date.now()-inicio<20*60*1000){
-  await new Promise(r=>setTimeout(r,12000));
   try{
    const r=await fetch(URL_RESULTADO+'?id='+encodeURIComponent(solicitudId));
    const j=await r.json().catch(()=>({}));const d=j.data||j;
@@ -223,6 +222,7 @@ async function esperarVoz(out,solicitudId,extra){
     return;}
    out.innerHTML=bloqueVoz(pasos)+extra;
   }catch(e){}
+  await new Promise(r=>setTimeout(r,5000));
  }
  out.innerHTML='<div class="creando"><div class="pulso">📞</div><h3>Seguimos construyendo tu recepcionista…</h3><p>Está tardando un poco más de lo normal. Te avisaremos con el número en cuanto esté lista.</p></div>'+extra;
 }
@@ -231,12 +231,12 @@ window.crearServicio=async m=>{
  btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.textContent='Generando tu producto...';
  try{
   if(m==='voz'){
-   out.innerHTML=bloqueVoz({});
+   out.innerHTML=bloqueVoz({});out.scrollIntoView({behavior:'smooth',block:'center'});
    const d=await enviar(WH_VOZ,{codigoAcceso:codigo(),negocio:v('v_negocio'),nombreAgente:v('v_nombre')||'Sofia',urlNegocio:v('v_url')});
    if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
    if(!d.id)throw new Error('No se pudo crear la recepcionista de voz: '+JSON.stringify(d).slice(0,600));
    const resumen='RECEPCIONISTA DE VOZ CREADA ✅\nNombre: '+(d.agentName||'')+'\nID: '+d.id+'\nNegocio: '+v('v_negocio');
-   estado.resultados.voz=resumen;guardar();
+   estado.resultados.voz=resumen;estado.resultados.vozSolicitud=d.solicitudId;guardar();
    esperarVoz(out,d.solicitudId,'\n\n<span class="borrador">ID de solicitud: '+esc(d.solicitudId||'')+'</span>\n'+esc(resumen));
   }else{
    const datos=datosModulo(m);
@@ -289,6 +289,7 @@ function mostrarSeccion(){
 const _br=document.getElementById('btnReiniciar');if(_br)_br.onclick=()=>{estado={paquete:null,resultados:{}};guardar();render();};
 window.addEventListener('hashchange',mostrarSeccion);
 render();
+(function(){const sid=estado.resultados&&estado.resultados.vozSolicitud;const out=document.getElementById('res-voz');if(sid&&out){out.className='resultado ok';esperarVoz(out,sid,'');}})();
 </script>
 <script>document.querySelectorAll('.seccion').forEach(s=>s.classList.add('activa'));</script>
 </body>
