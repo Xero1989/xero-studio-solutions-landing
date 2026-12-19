@@ -183,6 +183,19 @@
   .form-status strong{font-family:'Plus Jakarta Sans',sans-serif}
   .form-status a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
+
+  /* ---------- embeds (formulario y calendario) ---------- */
+  .embed-form{width:100%;min-height:700px}
+  .embed-form iframe{width:100%;min-height:700px;display:block}
+  .booking{padding:10px 0 100px}
+  .booking h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,38px);
+    line-height:1.15;margin:0 0 10px;color:#fff;text-align:center}
+  .booking .booking-sub{color:#C9C2F2;line-height:1.65;font-size:16.5px;text-align:center;max-width:620px;margin:0 auto 30px}
+  .booking-card{background:#fff;border-radius:30px;padding:clamp(14px,2.4vw,28px);
+    box-shadow:0 40px 100px rgba(2,0,30,.55);max-width:920px;margin:0 auto}
+  .embed-cal{width:100%;min-height:800px}
+  .embed-cal iframe{width:100%;min-height:800px;display:block}
+
   /* ---------- footer ---------- */
   footer{border-top:1px solid rgba(196,181,253,.16);padding:48px 0 40px;background:rgba(4,3,24,.55)}
   .footer-grid{display:flex;flex-wrap:wrap;gap:34px;justify-content:space-between;align-items:flex-start}
@@ -394,53 +407,24 @@
           <h2>Pide tu demo gratuita</h2>
           <p class="form-sub">Completa el formulario y te contactamos para coordinarla.</p>
 
-          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-
-          <form id="contactForm" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-name">Tu nombre <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Ej. María González" required />
-              </div>
-              <div class="field">
-                <label for="f-business">Nombre de tu negocio</label>
-                <input id="f-business" name="business" type="text" autocomplete="organization" placeholder="Ej. Restaurante La Esquina" />
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-phone">Teléfono <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej. (305) 555-0123" required />
-              </div>
-              <div class="field">
-                <label for="f-email">Correo electrónico</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-service">Servicio de interés</label>
-              <select id="f-service" name="service">
-                <option value="Agente de Voz" selected>Agente de Voz</option>
-                <option value="Agente de Chat">Agente de Chat</option>
-                <option value="Tienda Online">Tienda Online</option>
-                <option value="Google Reviews">Google Reviews</option>
-                <option value="Redes Sociales">Redes Sociales</option>
-                <option value="Páginas Web">Páginas Web</option>
-                <option value="Otro">Otro</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-message">Mensaje</label>
-              <textarea id="f-message" name="message" placeholder="Cuéntanos un poco de tu negocio y qué te gustaría lograr…"></textarea>
-            </div>
-            <button class="btn-send" id="sendBtn" type="submit">
-              <span id="sendBtnText">Enviar mensaje</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
-            <p class="form-privacy">Tus datos solo se usan para contactarte sobre tu demo. Nada de spam.</p>
-          </form>
+          <div class="embed-form">
+            <iframe src="https://api.leadconnectorhq.com/widget/form/oqUYsAqBNvGifnAjMsg9" style="width:100%;height:100%;border:none;border-radius:3px" id="inline-oqUYsAqBNvGifnAjMsg9" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Contacto Web Xero" data-height="undefined" data-layout-iframe-id="inline-oqUYsAqBNvGifnAjMsg9" data-form-id="oqUYsAqBNvGifnAjMsg9" title="Contacto Web Xero"></iframe><script src="https://link.msgsndr.com/js/form_embed.js"></script>
+          </div>
+          <p class="form-privacy">Tus datos solo se usan para contactarte sobre tu demo. Nada de spam.</p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="booking">
+    <div class="narrow">
+      <h2>O agenda tu demo directamente</h2>
+      <p class="booking-sub">Elige el día y la hora que te convengan y queda reservado al instante. La demo es gratuita y sin compromiso.</p>
+      <div class="booking-card">
+        <div class="embed-cal">
+          <iframe src="https://api.leadconnectorhq.com/widget/booking/wbZfKqlxNOrHKuHsUt4L" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="wbZfKqlxNOrHKuHsUt4L_1797701282798"></iframe><br><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+        </div>
       </div>
     </div>
   </section>
@@ -536,77 +520,6 @@
   /* footer year */
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* contact form -> formsubmit AJAX */
-  var form = document.getElementById('contactForm');
-  var status = document.getElementById('formStatus');
-  var sendBtn = document.getElementById('sendBtn');
-  var sendText = document.getElementById('sendBtnText');
-  var sending = false;
-
-  function showStatus(type, html){
-    status.className = 'form-status show ' + type;
-    status.innerHTML = html;
-    status.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if (sending) return;
-
-    var name = document.getElementById('f-name').value.trim();
-    var phone = document.getElementById('f-phone').value.trim();
-    if (!name || !phone){
-      showStatus('error', '<strong>Faltan datos.</strong> Por favor completa tu nombre y tu teléfono para poder contactarte.');
-      if (!name) document.getElementById('f-name').focus();
-      else document.getElementById('f-phone').focus();
-      return;
-    }
-
-    sending = true;
-    sendBtn.disabled = true;
-    sendText.textContent = 'Enviando…';
-    status.className = 'form-status';
-    status.innerHTML = '';
-
-    var payload = {
-      name: name,
-      business: document.getElementById('f-business').value.trim(),
-      phone: phone,
-      email: document.getElementById('f-email').value.trim(),
-      service: document.getElementById('f-service').value,
-      message: document.getElementById('f-message').value.trim(),
-      _subject: 'Nuevo contacto desde xerostudiosolutions.com',
-      _template: 'table'
-    };
-
-    fetch('https://formsubmit.co/ajax/agency@xerostudiosolutions.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    })
-    .then(function(res){
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json().catch(function(){ return {}; });
-    })
-    .then(function(){
-      showStatus('success', '<strong>¡Gracias!</strong> Recibimos tu mensaje y te contactamos muy pronto.');
-      form.reset();
-    })
-    .catch(function(){
-      showStatus('error',
-        '<strong>Algo salió mal al enviar.</strong> Inténtalo de nuevo, o contáctanos directo: ' +
-        'llama al <a href="tel:+17816507411">+1 781 650 7411</a> o escríbenos por ' +
-        '<a href="https://wa.me/17816507411" target="_blank" rel="noopener">WhatsApp</a>.');
-    })
-    .finally(function(){
-      sending = false;
-      sendBtn.disabled = false;
-      sendText.textContent = 'Enviar mensaje';
-    });
-  });
 })();
 </script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script></body>
