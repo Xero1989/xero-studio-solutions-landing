@@ -174,7 +174,9 @@ const area=(id,label,ph)=>`<label>${label}</label><textarea id="${id}" placehold
 const FORMULARIOS={
 voz:`${campo('v_negocio','Nombre del negocio','Ej. Restaurante El Fogón')}${campo('v_nombre','Nombre del agente','Sofia')}
  ${campo('v_url','URL del negocio (Google Maps o página web)','https://...','url')}
- <p class="sub">Tu recepcionista de voz atenderá a tus clientes y hará citas. Tomaremos los datos de tu negocio desde esa URL.</p>`,
+ <p class="sub">Tu recepcionista de voz atenderá a tus clientes y hará citas. Tomaremos los datos de tu negocio desde esa URL.</p>
+ <label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="v_transferir" onchange="document.getElementById('v_transferir_campo').style.display=this.checked?'block':'none'" style="width:auto"> Transferir a una persona</label>
+ <div id="v_transferir_campo" style="display:none">${campo('v_transferir_numero','Número de transferencia','Ej. +1 305 555 1234','tel')}<p class="sub">Si el cliente pide hablar con una persona, está molesto o algo falla, la recepcionista transferirá la llamada a este número.</p></div>`,
 chat:`${campo('c_negocio','Nombre del negocio')}${campo('c_nombre','Nombre del agente','Sofia')}
  ${area('c_servicios','Servicios, precios y preguntas frecuentes')}${campo('c_horarios','Horarios')}${campo('c_direccion','Dirección')}
  ${campo('c_tel','Teléfono / WhatsApp de contacto','','tel')}<label>Tono</label><select id="c_tono"><option>Amable</option><option>Profesional</option><option>Divertido</option></select>`,
@@ -347,7 +349,7 @@ window.crearServicio=async m=>{
  try{
   if(m==='voz'){
    out.innerHTML=bloqueVoz({});out.scrollIntoView({behavior:'smooth',block:'center'});
-   const d=await enviar(WH_VOZ,{codigoAcceso:codigo(),negocio:v('v_negocio'),nombreAgente:v('v_nombre')||'Sofia',urlNegocio:v('v_url')});
+   const d=await enviar(WH_VOZ,{codigoAcceso:codigo(),negocio:v('v_negocio'),nombreAgente:v('v_nombre')||'Sofia',urlNegocio:v('v_url'),transferir:!!(document.getElementById('v_transferir')||{}).checked,numeroTransferencia:v('v_transferir_numero')});
    if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
    if(!d.id)throw new Error('No se pudo crear la recepcionista de voz: '+JSON.stringify(d).slice(0,600));
    const resumen='RECEPCIONISTA DE VOZ CREADA ✅\nNombre: '+(d.agentName||'')+'\nID: '+d.id+'\nNegocio: '+v('v_negocio');
