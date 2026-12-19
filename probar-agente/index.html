@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<title>Crear agente de prueba — Xero Studio Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VBC0QJ1RE7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VBC0QJ1RE7');
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zvlkp8non4");
+</script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#05051c;color:#EDEBFF;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 20px 80px}
+  h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,5vw,42px);margin:0 0 10px}
+  .sub{color:#B9B4E8;margin:0 0 32px;line-height:1.6}
+  .card{background:#0d0d33;border:1px solid #26265e;border-radius:20px;padding:28px}
+  label{display:block;font-weight:600;margin:20px 0 8px}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #34347a;background:#080826;color:#EDEBFF;font:inherit}
+  textarea{min-height:110px;resize:vertical}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .checks label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;background:#080826;border:1px solid #34347a;border-radius:12px;padding:12px}
+  .checks input{width:auto}
+  button{margin-top:28px;width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  #resultado{margin-top:22px;padding:16px;border-radius:14px;display:none;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  #resultado.ok{display:block;background:#052e22;border:1px solid #10b981}
+  #resultado.error{display:block;background:#3b0a1e;border:1px solid #f43f5e}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Crear agente de prueba</h1>
+  <p class="sub">Página privada. Llena los datos del negocio y se crea el agente de voz en borrador, sin número asignado, para revisarlo y aprobarlo antes de activarlo.</p>
+  <form class="card" id="formAgente">
+    <label for="codigoAcceso">Código de acceso *</label>
+    <input id="codigoAcceso" type="password" required autocomplete="off" />
+
+    <label for="negocio">Nombre del negocio *</label>
+    <input id="negocio" required placeholder="Ej. Restaurante El Fogón" />
+
+    <label for="tipoAgente">Tipo de agente *</label>
+    <select id="tipoAgente" required>
+      <option value="recepcionista">Recepcionista normal</option>
+      <option value="restaurante">Restaurante</option>
+      <option value="taller">Taller</option>
+      <option value="citas">Citas y servicios</option>
+    </select>
+
+    <label for="tipoNegocio">Tipo de negocio *</label>
+    <select id="tipoNegocio" required>
+      <option value="restaurante">Restaurante</option>
+      <option value="taller">Taller</option>
+      <option value="salon">Salón / barbería</option>
+      <option value="clinica">Clínica</option>
+      <option value="tienda">Tienda</option>
+      <option value="otro">Otro</option>
+    </select>
+
+    <label>¿Qué debe hacer el agente?</label>
+    <div class="checks">
+      <label><input type="checkbox" name="funciones" value="dar información" checked /> Dar información</label>
+      <label><input type="checkbox" name="funciones" value="tomar pedidos" /> Tomar pedidos</label>
+      <label><input type="checkbox" name="funciones" value="reservaciones" /> Reservaciones</label>
+      <label><input type="checkbox" name="funciones" value="agendar citas" /> Agendar citas</label>
+      <label><input type="checkbox" name="funciones" value="transferir a humano" checked /> Transferir a humano</label>
+    </div>
+
+    <label for="servicios">Servicios o menú con precios</label>
+    <textarea id="servicios" placeholder="Ej. Café con leche $3.99, Sándwich cubano $8.99..."></textarea>
+
+    <label for="horarios">Horarios</label>
+    <input id="horarios" placeholder="Ej. Lunes a sábado 8am–8pm, domingo cerrado" />
+
+    <label for="direccion">Dirección</label>
+    <input id="direccion" placeholder="Dirección del negocio" />
+
+    <label for="telefonoNegocio">Teléfono del negocio</label>
+    <input id="telefonoNegocio" type="tel" placeholder="Ej. 305-555-0100" />
+
+    <label for="telefonoHumano">Teléfono para transferir a humano</label>
+    <input id="telefonoHumano" type="tel" placeholder="Ej. 305-506-7218" />
+
+    <label for="idioma">Idioma</label>
+    <select id="idioma">
+      <option value="espanol">Español</option>
+      <option value="ingles">Inglés</option>
+      <option value="ambos">Ambos</option>
+    </select>
+
+    <label for="nombreAgente">Nombre del agente</label>
+    <input id="nombreAgente" value="Sofia" />
+
+    <label for="tono">Tono</label>
+    <select id="tono">
+      <option value="amable">Amable</option>
+      <option value="profesional">Profesional</option>
+      <option value="divertido">Divertido</option>
+    </select>
+
+    <label for="notas">Notas adicionales</label>
+    <textarea id="notas" placeholder="Cualquier regla o dato extra para el agente"></textarea>
+
+    <button type="submit" id="btnCrear">Crear agente en borrador</button>
+    <div id="resultado" role="status"></div>
+  </form>
+</main>
+<script>
+  const WEBHOOK = 'https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-voz';
+  const form = document.getElementById('formAgente');
+  const btn = document.getElementById('btnCrear');
+  const out = document.getElementById('resultado');
+  const val = id => document.getElementById(id).value.trim();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Creando agente...';
+    out.className = ''; out.textContent = '';
+    const datos = {
+      codigoAcceso: val('codigoAcceso'),
+      negocio: val('negocio'),
+      tipoAgente: val('tipoAgente'),
+      tipoNegocio: val('tipoNegocio'),
+      funciones: [...document.querySelectorAll('input[name=funciones]:checked')].map(c => c.value),
+      servicios: val('servicios'),
+      horarios: val('horarios'),
+      direccion: val('direccion'),
+      telefonoNegocio: val('telefonoNegocio'),
+      telefonoHumano: val('telefonoHumano'),
+      idioma: val('idioma'),
+      nombreAgente: val('nombreAgente') || 'Sofia',
+      tono: val('tono'),
+      notas: val('notas')
+    };
+    try {
+      const r = await fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(datos)});
+      const j = await r.json().catch(() => ({}));
+      const d = j.data || j;
+      if (d && d.error === 'codigo_incorrecto') {
+        out.className = 'error';
+        out.textContent = 'Código de acceso incorrecto. Revisa el código e inténtalo de nuevo.';
+      } else if (d && d.id) {
+        out.className = 'ok';
+        out.textContent = '✅ Agente creado en borrador.\nNombre: ' + (d.agentName || '') + '\nID: ' + d.id + '\nSin número asignado: revísalo y apruébalo antes de activarlo. Te llegó un correo con los datos.';
+      } else {
+        out.className = 'error';
+        out.textContent = 'No se pudo crear el agente. Respuesta: ' + JSON.stringify(d).slice(0, 500);
+      }
+    } catch (err) {
+      out.className = 'error';
+      out.textContent = 'Error de conexión al crear el agente: ' + err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Crear agente en borrador';
+    }
+  });
+</script>
+</body>
+</html>
