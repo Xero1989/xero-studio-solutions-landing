@@ -350,12 +350,72 @@ footer small{color:#7d7da8}
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<nav id="nav"><div class="wrap nav-in">
-  <a class="brand" href="#inicio"><span>Xero Studio<small>Solutions</small></span></a>
-  <div class="nav-links" id="navLinks">
-    <a href="#problema">El problema</a><a href="#que-hace">Qué hace</a><a href="#negocios">Negocios</a><a href="#como-funciona">Cómo funciona</a><a href="#paquetes">Precios</a><a href="#preguntas">Preguntas</a><a class="nav-demo" href="tel:+15075025956">Escuchar la demo</a>
-  </div>
-  <div class="lang-wrap" data-no-i18n>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="xero-site-header">
+#siteHeader{position:fixed;top:0;left:0;right:0;z-index:99990;color:#fff;padding:14px 0 0;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+#siteHeader .wrap{max-width:1470px;margin:0 auto;padding:0 clamp(16px,2.4vw,34px);pointer-events:none;width:auto}
+#siteHeader .topbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:999px;background:linear-gradient(120deg,rgba(38,16,96,.78),rgba(13,7,51,.72) 55%,rgba(74,14,88,.72));border:1px solid rgba(196,181,253,.38);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 44px rgba(4,2,24,.45),inset 0 1px 0 rgba(255,255,255,.16);transition:padding .35s ease,background .35s ease,box-shadow .35s ease;animation:xeroNavIn .8s cubic-bezier(.22,1,.36,1) both}
+#siteHeader.scrolled .topbar{padding-top:7px;padding-bottom:7px;background:linear-gradient(120deg,rgba(30,12,80,.94),rgba(10,5,42,.94) 55%,rgba(60,10,74,.94));box-shadow:0 22px 50px rgba(4,2,24,.6),0 0 0 1px rgba(217,70,239,.18),inset 0 1px 0 rgba(255,255,255,.18)}
+#siteHeader .logo{display:flex;align-items:center;gap:11px;line-height:1.05;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:#fff;text-decoration:none}
+#siteHeader .logo-mark{position:relative;width:42px;height:42px;border-radius:14px;background:linear-gradient(92deg,#7C3AED 0%,#A21CAF 55%,#D946EF 100%);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 10px 24px rgba(192,38,211,.55);flex:none;transition:transform .35s ease}
+#siteHeader .logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+#siteHeader .logo-mark::after{content:"";position:absolute;inset:-5px;border-radius:18px;border:1.5px solid rgba(240,171,252,.55);animation:xeroLogoPulse 2.6s ease-out infinite}
+#siteHeader .logo small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#C4B5FD;margin-top:2px}
+#siteHeader .menu{display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.18);border-radius:999px;padding:4px;position:static;max-width:none}
+#siteHeader .menu>a,#siteHeader .dropbtn{position:relative;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;color:#DCD6FF;background:none;border:0;min-height:42px;display:inline-flex;align-items:center;gap:6px;transition:color .25s,background .25s,transform .25s;text-decoration:none;font-family:Inter,sans-serif;cursor:pointer}
+#siteHeader .menu>a::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;border-radius:50%;background:linear-gradient(90deg,#38BDF8,#F472B6);transform:translateX(-50%) scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+#siteHeader .menu>a:hover,#siteHeader .dropbtn:hover{color:#fff;background:rgba(167,139,250,.18);transform:translateY(-1px)}
+#siteHeader .menu>a:hover::after,#siteHeader .menu>a.active::after{transform:translateX(-50%) scale(1)}
+#siteHeader .menu>a.active,#siteHeader .dropbtn.active{color:#fff;background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+#siteHeader .dropbtn .chev{transition:transform .3s;font-size:11px}
+#siteHeader .dropdown{position:relative}
+#siteHeader .dropdown:hover .chev,#siteHeader .dropdown.open .chev{transform:rotate(180deg)}
+#siteHeader .drop-panel{position:absolute;top:calc(100% + 18px);left:50%;width:min(680px,94vw);transform:translate(-50%,12px) scale(.98);opacity:0;visibility:hidden;pointer-events:none;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);color:#15103A;border:1px solid #E3DFF7;border-radius:24px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px;box-shadow:0 34px 70px rgba(7,4,35,.5);transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .28s}
+#siteHeader .drop-panel::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg);border-left:1px solid #E3DFF7;border-top:1px solid #E3DFF7}
+#siteHeader .dropdown:hover .drop-panel,#siteHeader .dropdown:focus-within .drop-panel,#siteHeader .dropdown.open .drop-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#siteHeader .drop-panel a{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:16px;transition:background .22s,transform .22s;text-decoration:none;color:#15103A}
+#siteHeader .drop-panel a:hover,#siteHeader .drop-panel a.active{background:#F1EFFF;transform:translateX(3px)}
+#siteHeader .drop-ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7C3AED,#C026D3);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(162,28,175,.35)}
+#siteHeader .drop-ic svg{width:19px;height:19px}
+#siteHeader .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#siteHeader .drop-panel a b{display:block;font-size:14.5px;line-height:1.3}
+#siteHeader .drop-panel a span{font-size:12.5px;color:#5D5A7D;line-height:1.4;display:block}
+#siteHeader .cta-phone{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;background:linear-gradient(92deg,#7C3AED 0%,#A21CAF 55%,#D946EF 100%);color:#fff!important;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 12px 28px rgba(192,38,211,.5);white-space:nowrap;transition:transform .25s,box-shadow .25s;text-decoration:none}
+#siteHeader .cta-phone:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(192,38,211,.65)}
+#siteHeader .cta-phone svg{width:17px;height:17px}
+#siteHeader .burger{display:none;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.28);border-radius:50%;width:46px;height:46px;color:#fff;font-size:19px;flex:none;transition:background .25s,transform .25s;cursor:pointer}
+#siteHeader .burger:hover{background:rgba(167,139,250,.32)}
+#siteHeader .mobile-menu{pointer-events:auto;display:none;margin-top:10px;border:1px solid rgba(196,181,253,.35);border-radius:26px;padding:12px 18px 18px;background:linear-gradient(160deg,rgba(30,12,80,.96),rgba(10,5,42,.96));backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(4,2,24,.55)}
+#siteHeader .mobile-menu.open{display:block;animation:xeroMenuIn .38s cubic-bezier(.22,1,.36,1) both}
+#siteHeader .mobile-menu .mm-label{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#A78BFA;margin:12px 2px 4px}
+#siteHeader .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(167,139,250,.16);font-weight:600;min-height:50px;color:#EDE9FE;transition:color .2s,padding-left .2s;text-decoration:none}
+#siteHeader .mobile-menu a:hover,#siteHeader .mobile-menu a.active{color:#fff;padding-left:8px}
+#siteHeader .mobile-menu a span{color:#F0ABFC}
+#siteHeader .mobile-menu .mm-cta{justify-content:center;border:0;border-radius:999px;background:linear-gradient(92deg,#7C3AED 0%,#A21CAF 55%,#D946EF 100%);color:#fff;margin-top:16px;padding:14px;box-shadow:0 14px 30px rgba(192,38,211,.5)}
+@keyframes xeroNavIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes xeroMenuIn{from{opacity:0;transform:translateY(-14px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes xeroLogoPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+@media(max-width:1240px){#siteHeader .menu{display:none}#siteHeader .burger{display:grid;place-items:center}}
+@media(max-width:560px){#siteHeader .cta-phone{display:none}#siteHeader .logo{font-size:17px}#siteHeader .topbar{padding-left:12px}}
+</style><header id="siteHeader">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="logo" href="/"><span class="logo-mark">X</span><span>Xero Studio<small>Solutions</small></span></a>
+      <nav class="menu" aria-label="Principal">
+        <a href="/" data-nav="inicio">Inicio</a>
+        <div class="dropdown" id="servicesDrop">
+          <button class="dropbtn active" aria-haspopup="true" aria-expanded="false" id="dropBtn">Servicios <span class="chev">▾</span></button>
+          <div class="drop-panel">
+          <a href="/agente-de-voz/" class="active" aria-current="page"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span><span><b>Agente de Voz</b><span>Atiende llamadas, reserva y toma pedidos 24/7</span></span></a>
+          <a href="/agente-de-chat/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Agente de Chat</b><span>Web, WhatsApp, Instagram y Facebook</span></span></a>
+          <a href="/tienda-online/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span><b>Tienda Online</b><span>Vende directo, sin comisiones del 25–30%</span></span></a>
+          <a href="/google-reviews/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span><b>Google Reviews</b><span>Reputación y reseñas automáticas</span></span></a>
+          <a href="/redes-sociales/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><span><b>Redes Sociales</b><span>Manejo de redes y posters incluidos</span></span></a>
+          <a href="/paginas-web/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span><b>Páginas Web</b><span>Web profesional con sistema incluido</span></span></a>
+          </div>
+        </div>
+        <a href="/contacto/" data-nav="contacto">Contacto</a>
+      </nav>
+      <div class="lang-wrap" data-no-i18n>
     <button class="lang-btn" id="langBtn" aria-label="Cambiar idioma" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langFlag" aria-hidden="true">🇪🇸</span><span id="langCurrent">ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="lang-menu" id="langMenu" role="menu" aria-label="Idioma / Language / Langue">
       <button class="lang-opt active" data-lang="es" role="menuitemradio" aria-checked="true"><span class="flag" aria-hidden="true">🇪🇸</span><span class="code">ES</span>Español<span class="check">✓</span></button>
@@ -363,9 +423,38 @@ footer small{color:#7d7da8}
       <button class="lang-opt" data-lang="fr" role="menuitemradio" aria-checked="false"><span class="flag" aria-hidden="true">🇫🇷</span><span class="code">FR</span>Français<span class="check">✓</span></button>
     </div>
   </div>
-  <a class="btn btn-primary nav-cta" href="tel:+15075025956"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Escuchar la demo</a>
-  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</div></nav>
+      <a class="cta-phone" href="tel:+17816507411"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+1 781 650 7411</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Inicio <span>›</span></a>
+      <div class="mm-label">Servicios</div>
+      <a href="/agente-de-voz/" class="active" aria-current="page">Agente de Voz <span>›</span></a>
+      <a href="/agente-de-chat/">Agente de Chat <span>›</span></a>
+      <a href="/tienda-online/">Tienda Online <span>›</span></a>
+      <a href="/google-reviews/">Google Reviews <span>›</span></a>
+      <a href="/redes-sociales/">Redes Sociales <span>›</span></a>
+      <a href="/paginas-web/">Páginas Web <span>›</span></a>
+            <a href="/contacto/">Contacto <span>›</span></a>
+      <a class="mm-cta" href="tel:+17816507411">Llamar al +1 781 650 7411</a>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var header=document.getElementById('siteHeader');
+  var burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){var open=mm.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');burger.textContent=open?'\u2715':'\u2630';});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='\u2630';});});
+  var drop=document.getElementById('servicesDrop'), dropBtn=document.getElementById('dropBtn');
+  dropBtn.addEventListener('click',function(e){e.stopPropagation();var open=drop.classList.toggle('open');dropBtn.setAttribute('aria-expanded',open?'true':'false');});
+  document.addEventListener('click',function(e){if(!drop.contains(e.target)){drop.classList.remove('open');dropBtn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){drop.classList.remove('open');dropBtn.setAttribute('aria-expanded','false');}});
+  function onScrollH(){header.classList.toggle('scrolled',window.scrollY>30);}
+  window.addEventListener('scroll',onScrollH,{passive:true});onScrollH();
+})();
+</script>
+
 
 <header class="hero" id="inicio">
   <div class="orb" style="width:340px;height:340px;background:#7c3aed;top:-90px;right:12%"></div>
@@ -783,19 +872,16 @@ footer small{color:#7d7da8}
   </div>
 </footer>
 
-<div class="mobile-bar">
-  <a class="btn btn-primary" href="tel:+15075025956">Escuchar demo</a>
-  <a class="btn btn-ghost" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20recepcionista%20IA%20para%20mi%20negocio" target="_blank" rel="noopener">WhatsApp</a>
-</div>
+
 
 <script>
 // Nav al hacer scroll
-var nav=document.getElementById('nav');
+var nav=document.getElementById('siteHeader');
 function onScroll(){nav.classList.toggle('scrolled',window.scrollY>30);}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // Menú desplegable (teléfono y tablet): todos los enlaces caben
-var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+var menuBtn=document.getElementById('burger'),navLinks=document.getElementById('mobileMenu');
 function setMenu(open){
   navLinks.classList.toggle('open',open);
   nav.classList.toggle('menu-open',open);
@@ -1302,6 +1388,6 @@ document.addEventListener("keydown",function(e){
 applyLang("es");
 })();
 </script>
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script><style>#xero-menu{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;width:min(1440px,calc(100% - 28px));display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:rgba(13,10,38,.72);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(20,8,60,.45);font-family:Sora,Manrope,system-ui,sans-serif;overflow-x:auto;scrollbar-width:none}#xero-menu::-webkit-scrollbar{display:none}#xero-menu a{color:#e9e2ff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;padding:8px 11px;border-radius:999px;transition:.25s}#xero-menu a:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-1px)}#xero-menu a.active{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff}#xero-menu .brand{font-size:15px;font-weight:800;background:linear-gradient(90deg,#a78bfa,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}#xero-menu .call{margin-left:auto;background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff}body{padding-top:84px}</style>
-<nav id="xero-menu"><a class="brand" href="/">Xero Studio Solutions</a><a class="active" href="/agente-de-voz/">Agente de Voz</a><a href="/agente-de-chat/">Agente de Chat</a><a href="/tienda-online/">Tienda Online</a><a href="/google-reviews/">Google Reviews</a><a href="/redes-sociales/">Redes Sociales</a><a href="/paginas-web/">Páginas Web</a><a class="call" href="tel:+17816507411">+1 781 650 7411</a></nav></body>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
+</body>
 </html>
