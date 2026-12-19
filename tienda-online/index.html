@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tienda Online para tu negocio — Xero Studio Solutions</title>
+<meta name="description" content="Tu propia tienda online con Wix conectada a GoHighLevel: catálogo, pagos seguros, envíos, cupones e inventario. Vende 24/7 sin pagar 25–30% de comisión a las apps. Xero Studio Solutions: +1 (781) 650-7411." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f4f8; --bg2:#eceef4; --surface:#ffffff; --surface2:#f7f8fb;
+    --ink:#0e1226; --ink2:#2a2f47; --muted:#5c6379; --line:#dde0ea;
+    --brand:#6c4dff; --brand2:#0fbfa8; --brand-ink:#ffffff;
+    --gold:#e9a13b; --pink:#e75480;
+    --hero-ink:#f5f6ff; --hero-muted:#c3c8de;
+    --radius:20px; --radius-s:14px;
+    --shadow:0 18px 44px rgba(14,18,38,.10);
+    --shadow-lg:0 30px 70px rgba(14,18,38,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070a17; --bg2:#0a0e20; --surface:#10152b; --surface2:#141a33;
+      --ink:#f1f2fa; --ink2:#d7daf0; --muted:#9aa1bd; --line:#232a49;
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+      --shadow-lg:0 30px 70px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:"Sora","Manrope",sans-serif; line-height:1.12; letter-spacing:-.02em; margin:0}
+  p{margin:0}
+  a{color:inherit}
+  button, a.btn, summary{min-height:48px}
+  .wrap{width:min(1180px,100% - 40px); margin-inline:auto}
+  @media (max-width:560px){ .wrap{width:calc(100% - 32px)} }
+
+  /* top bar */
+  .topbar{position:absolute; inset:0 0 auto 0; z-index:30; color:#fff}
+  .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0}
+  .wordmark{font-family:"Sora",sans-serif; font-weight:800; letter-spacing:.14em; font-size:.82rem; text-transform:uppercase; text-decoration:none; display:flex; align-items:center; gap:10px}
+  .wordmark .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--brand),var(--brand2)); flex:none}
+  .wordmark small{display:block; letter-spacing:.28em; font-size:.6rem; font-weight:600; color:#b9bed6}
+  .navlinks{display:flex; gap:4px; align-items:center}
+  .navlinks a{text-decoration:none; font-weight:600; font-size:.92rem; padding:10px 14px; border-radius:999px; color:#e7e9f5; min-height:44px; display:inline-flex; align-items:center}
+  .navlinks a:hover{background:rgba(255,255,255,.12)}
+  .navlinks a.nav-cta{background:#fff; color:#0e1226; font-weight:800}
+  @media (max-width:820px){ .navlinks a:not(.nav-cta){display:none} }
+
+  /* hero */
+  .hero{position:relative; color:var(--hero-ink); background:#070a17; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:0; background:radial-gradient(720px 420px at 88% -60px, rgba(108,77,255,.38), transparent 65%), radial-gradient(620px 380px at -80px 30%, rgba(15,191,168,.26), transparent 60%), radial-gradient(500px 300px at 55% 110%, rgba(231,84,128,.14), transparent 60%)}
+  .hero-in{position:relative; z-index:2; padding:118px 0 0}
+  .hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:48px; align-items:start}
+  .hero-grid>*{min-width:0}
+  @media (max-width:980px){ .hero-grid{grid-template-columns:minmax(0,1fr)} .hero-in{padding-top:104px} }
+  .pill{display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); backdrop-filter:blur(8px); padding:8px 14px; border-radius:999px; font-size:.83rem; font-weight:700; max-width:100%}
+  .pill .live{flex:none; width:8px;height:8px;border-radius:50%;background:#2ee6a8; box-shadow:0 0 0 0 rgba(46,230,168,.6); animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)} 70%{box-shadow:0 0 0 9px rgba(46,230,168,0)} 100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+  .hero h1{font-size:clamp(2.45rem,5.4vw,4.1rem); font-weight:800; margin:22px 0 18px; max-width:14ch}
+  .hero h1 .grad{background:linear-gradient(92deg,#a78bff 0%,#5eead4 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero .lede{font-size:clamp(1.05rem,1.6vw,1.25rem); color:var(--hero-muted); max-width:54ch; font-weight:500}
+  .hero .lede strong{color:#fff}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin:30px 0 14px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-weight:800; border-radius:999px; padding:14px 24px; font-size:1rem; border:1px solid transparent; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s ease; text-align:center; font-family:inherit}
+  .btn:active{transform:scale(.98)}
+  .btn-call{background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff; box-shadow:0 14px 34px rgba(108,77,255,.42)}
+  .btn-call:hover{transform:translateY(-2px)}
+  .btn-wa{background:#22c064; color:#fff; box-shadow:0 14px 34px rgba(34,192,100,.32)}
+  .btn-wa:hover{transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.3); color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .micro{font-size:.88rem; color:var(--hero-muted)}
+  .micro b{color:#fff}
+  .hero-points{display:flex; flex-wrap:wrap; gap:10px 26px; margin:26px 0 8px; padding:0; list-style:none}
+  .hero-points li{display:flex; gap:9px; align-items:center; font-weight:700; font-size:.95rem; color:#e9ebf7}
+  .hero-points svg{flex:none}
+
+  /* mini store mockup */
+  .store{
+    background:#ffffff; color:#0e1226; border-radius:24px; overflow:hidden;
+    box-shadow:0 34px 80px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.16);
+  }
+  .store-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; background:#f1f2f7; border-bottom:1px solid #e3e5ee}
+  .store-bar i{width:11px;height:11px;border-radius:50%; flex:none}
+  .store-bar .url{flex:1; min-width:0; background:#fff; border:1px solid #e3e5ee; border-radius:999px; font-size:.78rem; font-weight:700; color:#5c6379; padding:6px 14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center}
+  .store-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px 4px}
+  .store-head b{font-family:"Sora"; font-size:1.05rem}
+  .store-head span{display:block; font-size:.8rem; color:#5c6379; font-weight:600}
+  .cartbtn{position:relative; border:1px solid #e3e5ee; background:#f7f8fb; border-radius:999px; padding:9px 16px; font-family:inherit; font-weight:800; font-size:.85rem; cursor:pointer; display:inline-flex; gap:8px; align-items:center; min-height:44px}
+  .cartbtn .n{background:var(--brand); color:#fff; border-radius:999px; min-width:22px; height:22px; display:grid; place-items:center; font-size:.75rem; padding:0 6px}
+  .products{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:14px 20px 6px}
+  @media (max-width:420px){ .products{grid-template-columns:1fr 1fr; gap:10px; padding-inline:14px} .store-head{padding-inline:14px} }
+  .prod{border:1px solid #e7e9f2; border-radius:16px; overflow:hidden; background:#fff}
+  .prod .art{height:86px; display:grid; place-items:center; font-size:2rem}
+  .prod .body{padding:10px 12px 12px}
+  .prod b{display:block; font-size:.86rem; line-height:1.3}
+  .prod .price{font-family:"Sora"; font-weight:800; font-size:.95rem; margin:4px 0 8px}
+  .prod .price s{color:#9aa1bd; font-weight:600; font-size:.8rem; margin-right:6px}
+  .add{width:100%; border:0; border-radius:999px; background:#0e1226; color:#fff; font-family:inherit; font-weight:800; font-size:.82rem; padding:9px 10px; cursor:pointer; min-height:40px}
+  .add:hover{background:var(--brand)}
+  .add.added{background:var(--brand2)}
+  .cartbox{margin:12px 20px 20px; background:#f7f8fb; border:1px solid #e7e9f2; border-radius:16px; padding:14px 16px}
+  @media (max-width:420px){ .cartbox{margin-inline:14px} }
+  .cartbox .row{display:flex; justify-content:space-between; gap:10px; font-size:.88rem; font-weight:600; color:#2a2f47; padding:3px 0}
+  .cartbox .row.total{border-top:1px dashed #cfd3e4; margin-top:8px; padding-top:10px; font-family:"Sora"; font-weight:800; font-size:1rem; color:#0e1226}
+  .cartbox .empty{font-size:.88rem; color:#5c6379; font-weight:600}
+  .checkout{width:100%; margin-top:12px; border:0; border-radius:999px; background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff; font-family:inherit; font-weight:800; font-size:.95rem; padding:12px; cursor:pointer; min-height:48px}
+  .checkout:disabled{opacity:.45; cursor:not-allowed}
+  .order-ok{display:none; margin-top:12px; background:#e7faf3; border:1px solid #9fe8cd; color:#0b6b4f; border-radius:12px; padding:11px 13px; font-size:.87rem; font-weight:700}
+  .order-ok.show{display:block}
+  .store-note{padding:0 20px 18px; font-size:.8rem; color:#5c6379; font-weight:600; text-align:center}
+
+  .hero-strip{position:relative; z-index:2; margin-top:54px; border-top:1px solid rgba(255,255,255,.14); background:rgba(5,7,18,.45); backdrop-filter:blur(8px)}
+  .hero-strip-in{display:grid; grid-template-columns:repeat(4,1fr)}
+  .hero-strip-in>*{min-width:0}
+  .hero-strip div.cell-s{padding:20px 18px; text-align:center}
+  .hero-strip b{display:block; font-family:"Sora"; font-size:1.35rem; color:#fff}
+  .hero-strip span{font-size:.85rem; color:#aeb4cf; font-weight:600}
+  @media (max-width:720px){ .hero-strip-in{grid-template-columns:1fr 1fr} .hero-strip div.cell-s{padding:16px 10px} }
+
+  /* sections */
+  section{padding:84px 0}
+  @media (max-width:640px){ section{padding:60px 0} }
+  .kicker{font-family:"Sora"; font-weight:700; font-size:.8rem; letter-spacing:.22em; text-transform:uppercase; color:var(--brand); margin-bottom:14px; display:flex; align-items:center; gap:12px}
+  .kicker::after{content:""; height:1px; width:44px; background:var(--brand); opacity:.5}
+  @media (prefers-color-scheme: dark){ .kicker{color:#b7a6ff} }
+  h2{font-size:clamp(1.85rem,3.6vw,2.7rem); font-weight:800; max-width:24ch}
+  .sub{color:var(--muted); font-size:1.08rem; max-width:64ch; margin-top:14px}
+  .reveal.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .reveal.d1.in{animation-delay:.08s}.reveal.d2.in{animation-delay:.16s}.reveal.d3.in{animation-delay:.24s}
+  @keyframes rise{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ .reveal.in{animation:none} .pill .live{animation:none} }
+
+  /* problema */
+  .pain{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:42px}
+  .pain>*{min-width:0}
+  @media (max-width:880px){ .pain{grid-template-columns:1fr} }
+  .pain article{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+  .pain .time{font-family:"Sora"; font-weight:800; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:12px}
+  .pain h3{font-size:1.22rem; margin-bottom:10px}
+  .pain p{color:var(--muted); font-size:.98rem}
+  .pain .quote{margin-top:16px; padding:14px 16px; background:var(--surface2); border-radius:var(--radius-s); font-size:.93rem; color:var(--ink2); font-style:italic}
+
+  /* bento */
+  .bento{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:44px}
+  .bento>*{min-width:0}
+  @media (max-width:980px){ .bento{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .bento{grid-template-columns:1fr} }
+  .cell{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)}
+  .cell.wide{grid-column:span 2}
+  @media (max-width:560px){ .cell.wide{grid-column:span 1} }
+  .cell .ic{width:46px;height:46px;border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(108,77,255,.16), rgba(15,191,168,.16)); color:var(--brand); margin-bottom:16px}
+  @media (prefers-color-scheme: dark){ .cell .ic{color:#b7a6ff} }
+  .cell h3{font-size:1.13rem; margin-bottom:8px}
+  .cell p{color:var(--muted); font-size:.95rem}
+  .cell ul{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px}
+  .cell li{display:flex; gap:9px; font-size:.93rem; color:var(--ink2); font-weight:600}
+  .cell li svg{flex:none; margin-top:4px; color:var(--brand2)}
+
+  /* calculadora */
+  .calc-sec{background:var(--bg2)}
+  .calc{display:grid; grid-template-columns:1.05fr .95fr; gap:22px; margin-top:42px; align-items:stretch}
+  .calc>*{min-width:0}
+  @media (max-width:880px){ .calc{grid-template-columns:1fr} }
+  .calc-card{background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:var(--shadow)}
+  .calc-card h3{font-size:1.3rem; margin-bottom:8px}
+  .calc-card p{color:var(--muted); font-size:.97rem}
+  .slider-row{margin-top:26px}
+  .slider-row label{display:flex; justify-content:space-between; gap:12px; font-weight:800; font-family:"Sora"; font-size:.95rem; margin-bottom:10px; flex-wrap:wrap}
+  .slider-row label output{color:var(--brand)}
+  input[type="range"]{width:100%; accent-color:var(--brand); height:36px; cursor:pointer}
+  .ticks{display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); font-weight:700}
+  .calc-out{display:grid; gap:14px}
+  .out-row{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px; box-shadow:var(--shadow)}
+  .out-row small{display:block; font-family:"Sora"; font-weight:700; font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .out-row b{font-family:"Sora"; font-size:1.7rem; letter-spacing:-.02em}
+  .out-row.bad b{color:#d6455a}
+  .out-row.good{border:2px solid var(--brand2); background:linear-gradient(135deg, rgba(15,191,168,.10), rgba(108,77,255,.06))}
+  .out-row.good b{color:#0a9a83}
+  @media (prefers-color-scheme: dark){ .out-row.good b{color:#2ee6c8} .out-row.bad b{color:#ff8296} }
+  .calc-note{font-size:.85rem; color:var(--muted); margin-top:16px}
+
+  /* comparación */
+  .vs{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:42px}
+  .vs>*{min-width:0}
+  @media (max-width:820px){ .vs{grid-template-columns:1fr} }
+  .vs-card{border-radius:24px; padding:30px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow)}
+  .vs-card.win{border:2px solid var(--brand); box-shadow:var(--shadow-lg)}
+  .vs-card .tag{display:inline-block; font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:7px 13px; border-radius:999px; margin-bottom:16px}
+  .vs-card .tag.old{background:var(--surface2); color:var(--muted); border:1px solid var(--line)}
+  .vs-card .tag.new{background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff}
+  .vs-card h3{font-size:1.35rem; margin-bottom:16px}
+  .vs-card ul{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  .vs-card li{display:flex; gap:11px; font-size:.97rem; color:var(--ink2)}
+  .vs-card li svg{flex:none; margin-top:4px}
+  .vs-card li .x{color:#d6455a}
+  .vs-card li .c{color:var(--brand2)}
+
+  /* tabs negocios */
+  .biz{background:var(--ink); color:var(--bg)}
+  @media (prefers-color-scheme: dark){ .biz{background:#0b0f22} }
+  .biz .kicker{color:#5eead4}
+  .biz .kicker::after{background:#5eead4}
+  .biz h2{color:#fff}
+  .biz .sub{color:#b9bdd6}
+  .tabs{display:flex; gap:10px; flex-wrap:wrap; margin:36px 0 26px}
+  .tab{border:1px solid rgba(255,255,255,.25); background:transparent; color:#e8eaf6; font-family:"Sora"; font-weight:700; font-size:.95rem; padding:12px 20px; border-radius:999px; cursor:pointer; transition:all .2s ease}
+  .tab:hover{border-color:rgba(255,255,255,.6)}
+  .tab[aria-selected="true"]{background:#fff; color:#0e1226; border-color:#fff}
+  .panel{display:none; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:34px; align-items:start}
+  .panel.active{display:grid; animation:fadeSlide .5s ease}
+  @keyframes fadeSlide{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ .panel.active{animation:none} }
+  @media (max-width:860px){ .panel{grid-template-columns:minmax(0,1fr)} }
+  .panel .mock{background:#fff; color:#0e1226; border-radius:22px; padding:22px; box-shadow:0 26px 60px rgba(0,0,0,.45)}
+  .panel .mock b{font-family:"Sora"; display:block; margin-bottom:4px}
+  .panel .mock span{font-size:.85rem; color:#5c6379; font-weight:600}
+  .panel .mock .mrow{display:flex; justify-content:space-between; gap:10px; border-top:1px solid #eceef5; padding:11px 0 0; margin-top:11px; font-size:.9rem; font-weight:700}
+  .panel .mock .mrow em{font-style:normal; color:#0a9a83}
+  .panel h3{color:#fff; font-size:1.6rem; margin-bottom:12px}
+  .panel p{color:#c2c7de; margin-bottom:18px}
+  .panel ul{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  .panel li{display:flex; gap:11px; color:#eef0fa; font-weight:600; font-size:.99rem}
+  .panel li svg{flex:none; margin-top:3px}
+
+  /* pasos */
+  .how{background:var(--bg2)}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; counter-reset:step}
+  .steps>*{min-width:0}
+  @media (max-width:880px){ .steps{grid-template-columns:1fr} }
+  .step{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:30px 28px; overflow:hidden}
+  .step::before{content:"0" counter(step); counter-increment:step; position:absolute; top:-16px; right:10px; font-family:"Sora"; font-weight:800; font-size:6.2rem; color:var(--brand); opacity:.09; line-height:1}
+  .step .tag{display:inline-block; font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0a9a83; margin-bottom:12px}
+  @media (prefers-color-scheme: dark){ .step .tag{color:#2ee6c8} }
+  .step h3{font-size:1.28rem; margin-bottom:10px; position:relative}
+  .step p{color:var(--muted); position:relative; font-size:.99rem}
+  .step p b{color:var(--ink)}
+
+  /* ecosistema */
+  .eco{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:42px}
+  .eco>*{min-width:0}
+  @media (max-width:880px){ .eco{grid-template-columns:1fr} }
+  .eco article{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+  .eco .ic{width:46px;height:46px;border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(108,77,255,.16), rgba(15,191,168,.16)); color:var(--brand); margin-bottom:16px}
+  @media (prefers-color-scheme: dark){ .eco .ic{color:#b7a6ff} }
+  .eco h3{font-size:1.18rem; margin-bottom:9px}
+  .eco p{color:var(--muted); font-size:.96rem}
+
+  /* FAQ */
+  .faq-list{margin-top:38px; display:grid; gap:12px; max-width:820px}
+  details{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-s); box-shadow:var(--shadow)}
+  summary{cursor:pointer; font-family:"Sora"; font-weight:700; font-size:1.02rem; padding:18px 22px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none; width:30px; height:30px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:1.15rem; color:var(--brand); transition:transform .25s ease}
+  details[open ] .plus{transform:rotate(45deg)}
+  details p{padding:0 22px 20px; color:var(--muted); font-size:.97rem}
+  details p a{color:var(--brand); font-weight:700}
+
+  /* final */
+  .final{background:#070a17; color:#fff; text-align:center; position:relative; overflow:hidden}
+  .final::before{content:""; position:absolute; inset:0; background:radial-gradient(700px 380px at 50% -80px, rgba(108,77,255,.35), transparent 65%), radial-gradient(500px 300px at 90% 110%, rgba(15,191,168,.22), transparent 60%)}
+  .final .wrap{position:relative}
+  .final h2{color:#fff; margin-inline:auto; max-width:22ch; font-size:clamp(2rem,4.6vw,3.2rem)}
+  .final p{color:#b9bed6; max-width:58ch; margin:16px auto 30px}
+  .final .cta-row{justify-content:center}
+  .big-number{font-family:"Sora"; font-weight:800; font-size:clamp(1.5rem,4vw,2.2rem); text-decoration:none; display:inline-block; margin-top:14px}
+  .big-number:hover{text-decoration:underline}
+  footer{background:#070a17; color:#8f95b3; border-top:1px solid rgba(255,255,255,.1); padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .foot-in{display:flex; flex-wrap:wrap; gap:14px 30px; justify-content:space-between; align-items:center; font-size:.92rem}
+  footer a{color:#d7daee; font-weight:700; text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  .floatbar{position:fixed; left:12px; right:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; display:none; gap:10px}
+  .floatbar a{flex:1; box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  @media (max-width:720px){ .floatbar{display:flex} body{padding-bottom:86px} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="wordmark" href="#inicio" aria-label="Xero Studio Solutions — inicio">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Xero Studio<small>Solutions</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Principal">
+      <a href="#incluye">Qué incluye</a>
+      <a href="#ahorro">Calcula tu ahorro</a>
+      <a href="#negocios">Negocios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="nav-cta" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mi%20tienda%20online" target="_blank" rel="noopener">Quiero mi tienda</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="live" aria-hidden="true"></span> Tienda Online · Wix + GoHighLevel</span>
+        <h1>Tu tienda vende <span class="grad">aunque estés cerrado.</span></h1>
+        <p class="lede">Una tienda online con <strong>tu marca, tu dominio y tus reglas</strong>: catálogo, pagos seguros, envíos y cupones — sin pagar el 25–30% de comisión que se quedan las apps de terceros. Tú recibes el pedido, cobras y el cliente queda guardado en tu CRM.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20crear%20la%20tienda%20online%20de%20mi%20negocio" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.12-.17.15-.35.17-.65.02-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.7 2.26-1.62.5-.92.5-1.7.35-1.87-.15-.17-.55-.27-.85-.42ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41Z"/></svg>
+            Quiero mi tienda online
+          </a>
+          <a class="btn btn-ghost" href="#ahorro">Ver cuánto me ahorro ↓</a>
+        </div>
+        <p class="micro">Escríbenos o llama al <b>+1 (781) 650-7411</b> · <b>agency@xerostudiosolutions.com</b></p>
+        <ul class="hero-points">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Abierta 24/7</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sin comisión del 25–30%</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pagos con tarjeta y billeteras</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> La montamos por ti</li>
+        </ul>
+      </div>
+
+      <!-- MINI TIENDA INTERACTIVA -->
+      <div class="store" aria-label="Ejemplo interactivo de tienda online">
+        <div class="store-bar" aria-hidden="true">
+          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+          <span class="url">tutienda.com — Tu Tienda Online</span>
+        </div>
+        <div class="store-head">
+          <div><b>Mi Tienda</b><span>Ejemplo — pruébala como un cliente</span></div>
+          <button class="cartbtn" type="button" id="cartBtn" aria-label="Ver carrito">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Carrito <span class="n" id="cartCount">0</span>
+          </button>
+        </div>
+        <div class="products" id="products"></div>
+        <div class="cartbox" aria-live="polite">
+          <div id="cartLines"><p class="empty">Tu carrito está vacío. Toca “Agregar” en un producto y mira cómo funciona tu tienda.</p></div>
+          <div class="row total" id="cartTotalRow" style="display:none"><span>Total</span><span id="cartTotal">$0.00</span></div>
+          <button class="checkout" type="button" id="checkoutBtn" disabled>Pagar de forma segura</button>
+          <div class="order-ok" id="orderOk" role="status"></div>
+        </div>
+        <p class="store-note">Así de simple compra tu cliente: elige, paga y tú recibes el pedido al instante.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap hero-strip-in">
+      <div class="cell-s"><b>24 / 7</b><span>Vende de noche, domingos y feriados</span></div>
+      <div class="cell-s"><b>$0</b><span>Comisión por venta a intermediarios</span></div>
+      <div class="cell-s"><b>100%</b><span>Tu marca, tu dominio, tus clientes</span></div>
+      <div class="cell-s"><b>1 panel</b><span>Pedidos, inventario y clientes juntos</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section aria-labelledby="problema-h">
+  <div class="wrap">
+    <p class="kicker reveal">El problema</p>
+    <h2 id="problema-h" class="reveal">Vender por mensajes y apps te está costando ventas — y margen</h2>
+    <p class="sub reveal">Sin tienda propia, cada venta depende de que estés disponible para contestar… o de pagarle a una plataforma por traerte a tu propio cliente.</p>
+    <div class="pain">
+      <article class="reveal">
+        <p class="time">Por WhatsApp e Instagram</p>
+        <h3>El pedido se pierde entre mensajes</h3>
+        <p>Fotos por un lado, precios por otro, “¿todavía te queda?” a las 11 de la noche. Sin catálogo ni pago en línea, el cliente se enfría y no compra.</p>
+        <p class="quote">“Me pidieron el catálogo tres veces y al final compraron en otro lado.”</p>
+      </article>
+      <article class="reveal d1">
+        <p class="time">Por apps de terceros</p>
+        <h3>Hasta 30% de cada venta no es tuyo</h3>
+        <p>Las apps de delivery y marketplaces cobran comisiones altas por cada pedido, controlan la relación con el cliente y mañana pueden subir la tarifa o bajar tu posición.</p>
+        <p class="quote">En $10,000 de ventas al mes, eso son hasta $3,000 que se van en comisiones.</p>
+      </article>
+      <article class="reveal d2">
+        <p class="time">Sin tienda</p>
+        <h3>Google no te puede recomendar</h3>
+        <p>Quien busca “comprar + tu producto + tu ciudad” encuentra a tu competencia con tienda. Sin página de productos, esa venta nunca llega a ti.</p>
+        <p class="quote">Tu tienda aparece en Google con tus productos, precios y reseñas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section id="incluye" style="padding-top:0" aria-labelledby="incluye-h">
+  <div class="wrap">
+    <p class="kicker reveal">Qué incluye</p>
+    <h2 id="incluye-h" class="reveal">Todo lo que una tienda profesional necesita, montado por nosotros</h2>
+    <p class="sub reveal">Construimos tu tienda sobre <strong>Wix</strong>, una de las plataformas de comercio electrónico más usadas del mundo, y la conectamos con tu sistema en <strong>GoHighLevel</strong>: cada cliente y cada pedido quedan en tu CRM.</p>
+    <div class="bento">
+      <article class="cell wide reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h3>Catálogo que se vende solo</h3>
+        <p>Tus productos con fotos, descripciones, variantes (talla, color, sabor), precios y ofertas — organizados por categorías y con buscador, para que el cliente encuentre y compre sin preguntarte nada.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Productos físicos, digitales y servicios</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Variantes, cantidades y productos relacionados</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Se ve perfecta en el celular, donde compra la mayoría</li>
+        </ul>
+      </article>
+      <article class="cell reveal d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3>Pagos seguros</h3>
+        <p>Cobra con tarjeta y métodos digitales desde el primer día, con checkout rápido y confirmación automática al cliente.</p>
+      </article>
+      <article class="cell reveal d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3>Envíos y recogida</h3>
+        <p>Tarifas por zona, envío gratis desde un monto, recogida en tienda y seguimiento del pedido para el cliente.</p>
+      </article>
+      <article class="cell reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+        <h3>Inventario bajo control</h3>
+        <p>Existencias en tiempo real: lo que se agota deja de venderse solo, y recibes aviso antes de quedarte sin producto.</p>
+      </article>
+      <article class="cell reveal d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></div>
+        <h3>Cupones y ofertas</h3>
+        <p>Descuentos por temporada, códigos para tus redes, envío gratis y campañas para recuperar carritos abandonados.</p>
+      </article>
+      <article class="cell reveal d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Hecha para Google</h3>
+        <p>Cada producto con su propia página, títulos y descripciones pensados para que te encuentren cuando buscan comprar.</p>
+      </article>
+      <article class="cell reveal d3">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Chat que ayuda a vender</h3>
+        <p>Conectada con tu agente de chat: responde dudas de productos, tallas y envíos al instante, y guía al cliente hasta el pago.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calc-sec" id="ahorro" aria-labelledby="calc-h">
+  <div class="wrap">
+    <p class="kicker reveal">Haz la cuenta</p>
+    <h2 id="calc-h" class="reveal">Cuánto te ahorras vendiendo en tu propia tienda</h2>
+    <p class="sub reveal">Mueve el control según tus ventas mensuales por apps o marketplaces y mira la diferencia frente a vender directo en tu tienda.</p>
+    <div class="calc">
+      <div class="calc-card reveal">
+        <h3>Tus ventas mensuales en línea</h3>
+        <p>Cuenta lo que hoy vendes por apps de delivery, marketplaces o pedidos que dependen de esas plataformas.</p>
+        <div class="slider-row">
+          <label for="salesRange">Ventas al mes <output id="salesOut">$5,000</output></label>
+          <input type="range" id="salesRange" min="500" max="30000" step="500" value="5000" aria-describedby="calcNote" />
+          <div class="ticks"><span>$500</span><span>$30,000</span></div>
+        </div>
+        <div class="slider-row">
+          <label for="feeRange">Comisión que pagas hoy <output id="feeOut">25%</output></label>
+          <input type="range" id="feeRange" min="10" max="30" step="1" value="25" />
+          <div class="ticks"><span>10%</span><span>30%</span></div>
+        </div>
+        <p class="calc-note" id="calcNote">Estimado ilustrativo: en tu tienda propia pagas solo el costo normal de procesar la tarjeta (referencia 2.9% + $0.30 por transacción, con un ticket promedio de $45). Sin comisión por venta para Xero ni para la plataforma.</p>
+      </div>
+      <div class="calc-out reveal d1" aria-live="polite">
+        <div class="out-row bad">
+          <small>Comisión que pierdes hoy · al mes</small>
+          <b id="outFee">$1,250</b>
+        </div>
+        <div class="out-row">
+          <small>Costo de procesamiento en tu tienda · al mes</small>
+          <b id="outProc">$178</b>
+        </div>
+        <div class="out-row good">
+          <small>Te quedas en tu negocio · al año</small>
+          <b id="outSave">$12,860</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARACIÓN -->
+<section aria-labelledby="vs-h">
+  <div class="wrap">
+    <p class="kicker reveal">La diferencia</p>
+    <h2 id="vs-h" class="reveal">Vender “como se pueda” vs. vender con tienda</h2>
+    <div class="vs">
+      <article class="vs-card reveal">
+        <span class="tag old">Como vendes hoy</span>
+        <h3>Mensajes, screenshots y apps ajenas</h3>
+        <ul>
+          <li><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> El cliente espera a que contestes para poder comprar</li>
+          <li><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Sin pago en línea: transferencias, promesas y pedidos que no se recogen</li>
+          <li><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Comisión de hasta 25–30% por cada venta en apps de terceros</li>
+          <li><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> El cliente es de la plataforma, no tuyo: no tienes su correo ni su historial</li>
+          <li><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Inventario “de memoria”: vendes lo que ya se acabó</li>
+        </ul>
+      </article>
+      <article class="vs-card win reveal d1">
+        <span class="tag new">Con tu tienda Xero</span>
+        <h3>Tu tienda, abierta siempre</h3>
+        <ul>
+          <li><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> El cliente compra solo, a cualquier hora, sin esperarte</li>
+          <li><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pago confirmado en el momento y pedido listo para preparar o enviar</li>
+          <li><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sin comisión por venta: solo el procesamiento normal de la tarjeta</li>
+          <li><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Cada comprador queda en tu CRM para campañas, lealtad y reseñas</li>
+          <li><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Inventario y pedidos en un solo panel, también desde tu celular</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEGOCIOS -->
+<section class="biz" id="negocios" aria-labelledby="biz-h">
+  <div class="wrap">
+    <p class="kicker reveal">Por tipo de negocio</p>
+    <h2 id="biz-h" class="reveal">Si lo puedes entregar o enviar, lo puedes vender en línea</h2>
+    <p class="sub reveal">La tienda se adapta a tu giro. Elige el tuyo:</p>
+    <div class="tabs reveal" role="tablist" aria-label="Tipos de negocio">
+      <button class="tab" role="tab" aria-selected="true" data-tab="belleza" type="button">Belleza y cuidado</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="comida" type="button">Comida y panadería</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ropa" type="button">Ropa y accesorios</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="servicios" type="button">Servicios y cursos</button>
+    </div>
+
+    <div class="panel active" data-panel="belleza" role="tabpanel">
+      <div class="mock" aria-hidden="true">
+        <b>Set de uñas press-on · Floral</b><span>Categoría: Belleza · Variantes: talla y largo</span>
+        <div class="mrow"><span>Precio</span><em>$24.99</em></div>
+        <div class="mrow"><span>Inventario</span><em>En stock · 18 uds.</em></div>
+        <div class="mrow"><span>Envío</span><em>Todo EE. UU. · 3–5 días</em></div>
+        <div class="mrow"><span>Último pedido</span><em>Hoy · Pagado ✓</em></div>
+      </div>
+      <div>
+        <h3>Belleza y cuidado personal</h3>
+        <p>Uñas press-on, cosméticos, productos para el cabello y cuidado de la piel: productos perfectos para enviar por correo y recomprar.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Variantes por talla, tono, largo o presentación</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Fotos de tus redes convertidas en fichas que venden</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Cupones para tus seguidoras y clientas frecuentes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Reseñas en cada producto que generan confianza</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="comida" role="tabpanel">
+      <div class="mock" aria-hidden="true">
+        <b>Pastel de tres leches · Encargo</b><span>Categoría: Panadería · Recogida o delivery local</span>
+        <div class="mrow"><span>Precio</span><em>$38.00</em></div>
+        <div class="mrow"><span>Anticipo en línea</span><em>Pagado ✓</em></div>
+        <div class="mrow"><span>Recogida</span><em>Sábado · 11:00 a. m.</em></div>
+        <div class="mrow"><span>Último pedido</span><em>Hoy · Confirmado ✓</em></div>
+      </div>
+      <div>
+        <h3>Comida, panaderías y repostería</h3>
+        <p>Encargos con anticipo pagado, menú para recoger y productos empacados para enviar — sin depender de las apps que se quedan con tu margen.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Encargos especiales con fecha, hora y anticipo en línea</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pedidos para recoger sin comisión de delivery apps</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Productos de temporada y preventas con cupo limitado</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Confirmación automática por SMS y correo al cliente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="ropa" role="tabpanel">
+      <div class="mock" aria-hidden="true">
+        <b>Vestido de verano · Colección</b><span>Categoría: Ropa · Tallas S · M · L</span>
+        <div class="mrow"><span>Precio</span><em>$59.99</em></div>
+        <div class="mrow"><span>Oferta</span><em>−20% esta semana</em></div>
+        <div class="mrow"><span>Inventario M</span><em>Quedan 3 · Aviso activo</em></div>
+        <div class="mrow"><span>Último pedido</span><em>Hoy · Enviado ✓</em></div>
+      </div>
+      <div>
+        <h3>Ropa, calzado y accesorios</h3>
+        <p>Colecciones por temporada, tallas y colores bajo control, y ofertas que mueven inventario sin regalar tu margen a un marketplace.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tallas y colores con inventario separado por variante</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Rebajas y colecciones sin tocar el resto del catálogo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Guía de tallas y cambios claros en cada ficha</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Carrito abandonado recuperado con mensajes automáticos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="servicios" role="tabpanel">
+      <div class="mock" aria-hidden="true">
+        <b>Tarjeta de regalo · $50</b><span>Categoría: Digital · Entrega por correo</span>
+        <div class="mrow"><span>Precio</span><em>$50.00</em></div>
+        <div class="mrow"><span>Entrega</span><em>Automática · Al instante</em></div>
+        <div class="mrow"><span>Paquetes y membresías</span><em>Activos</em></div>
+        <div class="mrow"><span>Última venta</span><em>Hoy · Pagada ✓</em></div>
+      </div>
+      <div>
+        <h3>Servicios, cursos y tarjetas de regalo</h3>
+        <p>También vendes sin inventario: paquetes de servicios, consultas, cursos, descargas y gift cards que se entregan solas.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Productos digitales con entrega automática</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tarjetas de regalo que traen clientes nuevos</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Paquetes y membresías con cobro ordenado</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Conectado con tu agenda y tu CRM de GoHighLevel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="how" id="como-funciona" aria-labelledby="como-h">
+  <div class="wrap">
+    <p class="kicker reveal">Cómo funciona</p>
+    <h2 id="como-h" class="reveal">De tu lista de productos a vender en línea, en tres pasos</h2>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="tag">Paso 1 · Conversamos</span>
+        <h3>Cuéntanos qué vendes</h3>
+        <p>Nos pasas tu lista de productos, fotos y precios — o los tomamos de tus redes. Definimos <b>envíos, recogida, impuestos y formas de pago</b> según tu negocio y tu zona.</p>
+      </article>
+      <article class="step reveal d1">
+        <span class="tag">Paso 2 · Lo montamos por ti</span>
+        <h3>Construimos tu tienda</h3>
+        <p>Diseñamos la tienda con tu marca en Wix, cargamos el catálogo, configuramos pagos y envíos, y la conectamos con tu <b>CRM de GoHighLevel</b> y tu dominio. Tú solo la revisas.</p>
+      </article>
+      <article class="step reveal d2">
+        <span class="tag">Paso 3 · A vender</span>
+        <h3>Compartes el enlace y cobras</h3>
+        <p>Pones tu tienda en Google, Instagram, Facebook y WhatsApp. Cada pedido llega con el <b>pago confirmado</b> y el cliente guardado para tus campañas y reseñas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSISTEMA -->
+<section aria-labelledby="eco-h">
+  <div class="wrap">
+    <p class="kicker reveal">No va sola</p>
+    <h2 id="eco-h" class="reveal">Tu tienda conectada con todo tu sistema Xero</h2>
+    <p class="sub reveal">La tienda es una pieza más del sistema que hace crecer tu negocio: lo que vende, se registra, se sigue y se convierte en reputación.</p>
+    <div class="eco">
+      <article class="reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div>
+        <h3>CRM GoHighLevel</h3>
+        <p>Cada comprador entra a tu CRM con su historial de pedidos: listo para campañas por SMS y correo, programas de lealtad y recuperación de clientes que dejaron de comprar.</p>
+      </article>
+      <article class="reveal d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Agente de chat vendedor</h3>
+        <p>El chat de tu tienda responde dudas de tallas, envíos y disponibilidad al instante, recomienda productos y acompaña al cliente hasta que paga — también por WhatsApp.</p>
+      </article>
+      <article class="reveal d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Google Reviews automático</h3>
+        <p>Después de cada compra, el sistema pide la reseña en el momento correcto. Más reseñas en Google y en tus productos = más confianza y más ventas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="preguntas" style="padding-top:0" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="kicker reveal">Preguntas frecuentes</p>
+    <h2 id="faq-h" class="reveal">Lo que todo negocio pregunta antes de abrir su tienda</h2>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>¿Necesito saber de tecnología para manejarla?<span class="plus" aria-hidden="true">+</span></summary>
+        <p>No. Nosotros montamos la tienda completa y te enseñamos lo básico: ver pedidos, cambiar un precio, subir un producto. Y si prefieres no tocar nada, los cambios nos los pides a nosotros. Todo se maneja desde una app en tu celular.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Por qué Wix y no otra plataforma?<span class="plus" aria-hidden="true">+</span></summary>
+        <p>Porque es una plataforma de comercio electrónico completa y estable: catálogo, pagos, envíos, cupones, inventario y diseño adaptable al celular en un solo lugar, sin que tengas que pagar ni mantener piezas sueltas. Y la conectamos con tu CRM de GoHighLevel para que ningún cliente se pierda.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿De verdad no pago comisión por venta?<span class="plus" aria-hidden="true">+</span></summary>
+        <p>Correcto: tu tienda no cobra el porcentaje por venta que cobran las apps de delivery y los marketplaces (que llega al 25–30%). Solo pagas el costo normal de procesar cada pago con tarjeta, como en cualquier terminal. Usa la <a href="#ahorro">calculadora de esta página</a> para ver tu caso.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Puedo vender si mi negocio es de comida o servicios?<span class="plus" aria-hidden="true">+</span></summary>
+        <p>Sí. Además de productos para enviar, la tienda sirve para encargos con anticipo, pedidos para recoger, productos digitales, paquetes de servicios y tarjetas de regalo. En la sección de negocios de esta página ves ejemplos por giro.</p>
+      </details>
+      <details class="reveal">
+        <summary>Ya vendo por Instagram y WhatsApp, ¿esto me sirve?<span class="plus" aria-hidden="true">+</span></summary>
+        <p>Es justamente para ti: tus redes siguen siendo tu vitrina, pero el enlace de tu tienda convierte ese interés en compra pagada, sin depender de que contestes el mensaje a tiempo. El cliente compra solo y tú recibes el pedido listo.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿La tienda se conecta con mis otros servicios de Xero?<span class="plus" aria-hidden="true">+</span></summary>
+        <p>Sí. La tienda trabaja junto a tu agente de chat, tu CRM de GoHighLevel, tus campañas de SMS y el sistema de Google Reviews: cada venta alimenta tu lista de clientes y tu reputación. Escríbenos al <a href="tel:+17816507411">+1 (781) 650-7411</a> y armamos el paquete según tu negocio.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h">Tu competencia ya vende en línea. Tu tienda puede abrir esta semana.</h2>
+    <p>Cuéntanos qué vendes y te mostramos cómo se vería tu tienda, qué necesitas y cuánto te ahorrarías frente a las apps. Sin compromiso.</p>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20abrir%20la%20tienda%20online%20de%20mi%20negocio" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      <a class="btn btn-call" href="tel:+17816507411">Llamar ahora</a>
+    </div>
+    <div><a class="big-number" href="tel:+17816507411">+1 (781) 650-7411</a></div>
+    <p style="margin-top:10px"><a href="mailto:agency@xerostudiosolutions.com" style="color:#d7daee; font-weight:700">agency@xerostudiosolutions.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Xero Studio Solutions · Tienda Online para negocios</span>
+    <span><a href="tel:+17816507411">+1 (781) 650-7411</a> · <a href="mailto:agency@xerostudiosolutions.com">agency@xerostudiosolutions.com</a></span>
+  </div>
+</footer>
+
+<div class="floatbar" aria-hidden="false">
+  <a class="btn btn-call" href="tel:+17816507411">Llamar</a>
+  <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mi%20tienda%20online" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Mini tienda interactiva ---------- */
+  var ICONS = {
+    beauty: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c2437e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 13.8 9 20.5 10.2 15.4 14.3 16.9 21 12 17.8 7.1 21 8.6 14.3 3.5 10.2 10.2 9Z"/></svg>',
+    cake: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b97a1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 13c1.5 1.2 3-1 4.5 0S12.5 14.2 14 13s3.5-1.2 5 0"/><path d="M12 9V7"/><path d="M12 4.5a1.3 1.3 0 1 0 0-.01"/></svg>',
+    shirt: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3f66c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.6 16 3a4 4 0 0 1-8 0L3.6 5.6a1 1 0 0 0-.5 1.3L4.6 11a1 1 0 0 0 1.2.7L8 10.9V20a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-9.1l2.2.8a1 1 0 0 0 1.2-.7l1.5-4.1a1 1 0 0 0-.5-1.3Z"/></svg>',
+    gift: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a8a68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8s-4.5.2-6-1.2C4.7 5.5 5.6 3 7.7 3 10 3 12 8 12 8Z"/><path d="M12 8s4.5.2 6-1.2C19.3 5.5 18.4 3 16.3 3 14 3 12 8 12 8Z"/></svg>'
+  };
+  var PRODUCTS = [
+    { id:"set-floral", name:"Set de uñas press-on floral", price:24.99, old:32.99, art:"linear-gradient(135deg,#ffe3ee,#ffd9c2)", icon:ICONS.beauty },
+    { id:"pastel", name:"Pastel tres leches (encargo)", price:38.00, old:null, art:"linear-gradient(135deg,#fff3d6,#ffe0b8)", icon:ICONS.cake },
+    { id:"vestido", name:"Vestido de verano", price:59.99, old:74.99, art:"linear-gradient(135deg,#e3f0ff,#d9e6ff)", icon:ICONS.shirt },
+    { id:"gift", name:"Tarjeta de regalo $50", price:50.00, old:null, art:"linear-gradient(135deg,#e6fbf3,#d3f5e6)", icon:ICONS.gift }
+  ];
+  var cart = {}; /* id -> qty */
+  var grid = document.getElementById("products");
+  var countEl = document.getElementById("cartCount");
+  var linesEl = document.getElementById("cartLines");
+  var totalRow = document.getElementById("cartTotalRow");
+  var totalEl = document.getElementById("cartTotal");
+  var checkoutBtn = document.getElementById("checkoutBtn");
+  var orderOk = document.getElementById("orderOk");
+  var orderNum = 1042;
+
+  function money(n){ return "$" + n.toFixed(2); }
+
+  PRODUCTS.forEach(function(p){
+    var card = document.createElement("div");
+    card.className = "prod";
+    card.innerHTML =
+      '<div class="art" style="background:' + p.art + '" aria-hidden="true">' + p.icon + '</div>' +
+      '<div class="body"><b>' + p.name + '</b>' +
+      '<p class="price">' + (p.old ? "<s>" + money(p.old) + "</s>" : "") + money(p.price) + '</p>' +
+      '<button class="add" type="button" data-add="' + p.id + '">Agregar al carrito</button></div>';
+    grid.appendChild(card);
+  });
+
+  function renderCart(){
+    var ids = Object.keys(cart);
+    var count = 0, total = 0;
+    ids.forEach(function(id){
+      var p = PRODUCTS.filter(function(x){ return x.id === id; })[0];
+      count += cart[id];
+      total += p.price * cart[id];
+    });
+    countEl.textContent = count;
+    if (!ids.length){
+      linesEl.innerHTML = '<p class="empty">Tu carrito está vacío. Toca “Agregar” en un producto y mira cómo funciona tu tienda.</p>';
+      totalRow.style.display = "none";
+      checkoutBtn.disabled = true;
+      return;
+    }
+    linesEl.innerHTML = ids.map(function(id){
+      var p = PRODUCTS.filter(function(x){ return x.id === id; })[0];
+      return '<div class="row"><span>' + p.name + " × " + cart[id] + '</span><span>' + money(p.price * cart[id]) + "</span></div>";
+    }).join("");
+    totalRow.style.display = "flex";
+    totalEl.textContent = money(total);
+    checkoutBtn.disabled = false;
+  }
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-add]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-add");
+    cart[id] = (cart[id] || 0) + 1;
+    orderOk.classList.remove("show");
+    btn.textContent = "✓ Agregado";
+    btn.classList.add("added");
+    setTimeout(function(){ btn.textContent = "Agregar al carrito"; btn.classList.remove("added"); }, 1100);
+    renderCart();
+  });
+
+  document.getElementById("cartBtn").addEventListener("click", function(){
+    document.querySelector(".cartbox").scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+
+  checkoutBtn.addEventListener("click", function(){
+    orderNum += 1;
+    orderOk.textContent = "✓ Pedido #" + orderNum + " confirmado. El cliente recibe su confirmación por correo y SMS, y tú ves el pedido al instante en tu panel y tu CRM.";
+    orderOk.classList.add("show");
+    cart = {};
+    renderCart();
+  });
+
+  renderCart();
+
+  /* ---------- Calculadora de ahorro ---------- */
+  var sales = document.getElementById("salesRange");
+  var fee = document.getElementById("feeRange");
+  var salesOut = document.getElementById("salesOut");
+  var feeOut = document.getElementById("feeOut");
+  var outFee = document.getElementById("outFee");
+  var outProc = document.getElementById("outProc");
+  var outSave = document.getElementById("outSave");
+
+  function fmt(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+
+  function calc(){
+    var s = parseFloat(sales.value);
+    var f = parseFloat(fee.value) / 100;
+    var avgTicket = 45;
+    var orders = s / avgTicket;
+    var feeCost = s * f;
+    var procCost = s * 0.029 + orders * 0.30;
+    var saveYear = (feeCost - procCost) * 12;
+    salesOut.textContent = fmt(s);
+    feeOut.textContent = fee.value + "%";
+    outFee.textContent = fmt(feeCost);
+    outProc.textContent = fmt(procCost);
+    outSave.textContent = fmt(Math.max(saveYear, 0));
+  }
+  sales.addEventListener("input", calc);
+  fee.addEventListener("input", calc);
+  calc();
+
+  /* ---------- Tabs de negocios ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      panels.forEach(function(p){ p.classList.toggle("active", p.getAttribute("data-panel") === tab.getAttribute("data-tab")); });
+    });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+<style>#xero-nav{position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(10,8,25,.92);backdrop-filter:blur(8px);display:flex;gap:14px;align-items:center;padding:10px 16px;overflow-x:auto;font-family:system-ui,sans-serif}#xero-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}#xero-nav a:hover{color:#2dd4bf}#xero-nav .brand{font-size:15px;font-weight:800}body{padding-top:42px}</style>
+<nav id="xero-nav"><a class="brand" href="/">Xero Studio Solutions</a><a href="/agente-de-voz/">Agente de Voz</a><a href="/agente-de-chat/">Agente de Chat</a><a href="/features/">Features GoHighLevel</a><a href="/tienda-online/">Tienda Online</a><a href="/google-reviews/">Google Reviews</a><a href="/redes-sociales/">Redes Sociales</a><a href="/posters/">Posters</a><a href="/paginas-web/">Páginas Web</a><a href="tel:+17816507411">+1 781 650 7411</a></nav></body>
+</html>
