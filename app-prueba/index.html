@@ -199,8 +199,10 @@ tienda:`<label>Tipo de tienda</label><select id="t_tipo" onchange="document.getE
  ${campo('t_pagos','Cómo quieres cobrar','Enlace de pago con tarjeta, Zelle, efectivo al recoger...')}${campo('t_envios','Envíos / recogida','Recogida en tienda, envío local $5')}
  ${campo('t_colores','Colores de tu marca')}${area('t_notas','Notas')}`,
 web:`${campo('w_negocio','Nombre del negocio')}${campo('w_tipo','Tipo de negocio')}
- ${area('w_servicios','Servicios que ofreces')}${campo('w_tel','Teléfono','','tel')}${campo('w_direccion','Dirección')}
- ${campo('w_horarios','Horarios')}${campo('w_colores','Colores que te gustan')}${area('w_notas','Notas / qué quieres destacar')}`
+ ${campo('w_url','URL de tu negocio o página de referencia','https://...','url')}
+ ${area('w_servicios','Servicios que ofreces')}${campo('w_tel','Teléfono / WhatsApp','','tel')}${campo('w_direccion','Dirección')}
+ ${campo('w_horarios','Horarios')}${campo('w_colores','Colores de tu marca')}${area('w_fotos','Fotos que quieres usar (enlaces o descripción)','Logo, foto del local, platos estrella...')}
+ ${area('w_notas','Notas / qué quieres destacar')}`
 };
 const v=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
 
@@ -220,7 +222,33 @@ function textoProducto(modulo,d,extra){
  if(modulo==='reviews')return `PLAN GOOGLE REVIEWS (borrador, no se envió ningún mensaje)\nNegocio: ${d.negocio}\nEnlace de reseñas: ${d.enlace}\nMomento de envío: ${d.cuando}\n\nMENSAJE LISTO:\nHola {nombre}, gracias por tu visita a ${d.negocio}. ¿Nos regalas 30 segundos? Tu reseña nos ayuda muchísimo: ${d.enlace}\n\nFlujo: cliente atendido → mensaje automático → si deja 4-5 estrellas, agradecimiento; si es baja, aviso privado a ti para resolverlo.`;
  if(modulo==='tienda'&&d.tipo==='restaurante')return `VISTA PREVIA — TIENDA DE PEDIDOS DE RESTAURANTE (borrador, no publicada)\nRestaurante: ${d.negocio} · Horario de pedidos: ${d.horario}\nPickup: ${d.pickup?'sí':'no'} · Delivery: ${d.delivery?'sí':'no'} · Cobro: enlace de pago (${d.pagos})\nPOS existente a conectar: ${d.pos||'ninguno (se configura uno)'} — los pedidos caen en tu cocina e impresora actuales.\n\nMENÚ POR CATEGORÍAS:\n${d.menu}\n\nMODIFICADORES:\n${d.modificadores}\n\nFlujo del cliente: ve el menú → elige platos y modificadores → pickup o delivery → paga con enlace seguro → pedido entra a cocina → aviso cuando esté listo. Sin comisión de apps de delivery.`;
  if(modulo==='tienda')return `VISTA PREVIA DE TIENDA (borrador, no publicada)\nTienda: ${d.negocio}\nColores: ${d.colores}\nCobros: ${d.pagos} · Entrega: ${d.envios}\n\nPRODUCTOS:\n${d.productos}\n\nPáginas: Inicio, Catálogo, Producto, Carrito, Pago, Contacto. Al aprobar, montamos la tienda real con tus fotos.`;
- if(modulo==='web')return `VISTA PREVIA DE PÁGINA WEB (borrador, no publicada)\nNegocio: ${d.negocio} (${d.tipo})\nColores: ${d.colores}\n\nSECCIONES:\n1. Inicio: ${d.negocio} — ${d.servicios.split('\n')[0]||''} [Botón Llamar] [Botón WhatsApp]\n2. Servicios:\n${d.servicios}\n3. Horarios: ${d.horarios}\n4. Contacto: ${d.tel} · ${d.direccion}\nNotas: ${d.notas}`;
+ if(modulo==='web')return `PROMPT MAESTRO PARA AI STUDIO — LANDING PAGE DE ${d.negocio}
+(Copia este prompt completo y pégalo en AI Studio; el resultado final para el cliente es el enlace de vista previa de su landing, y luego su dominio propio.)
+
+Crea una landing page profesional en español para ${d.negocio}, un negocio de tipo ${d.tipo}.
+${d.url?'Usa esta URL como referencia de estructura y estilo (inspiración, no copia exacta): '+d.url+'\n':''}Servicios que ofrece:
+${d.servicios}
+Teléfono / WhatsApp: ${d.tel}
+Dirección: ${d.direccion}
+Horarios: ${d.horarios}
+Colores de marca: ${d.colores}
+Fotos a usar: ${d.fotos||'genera imágenes acordes al negocio'}
+Destacar: ${d.notas}
+
+La landing debe incluir:
+1. Inicio con titular claro, foto principal y botones fijos de Llamar y WhatsApp al ${d.tel}.
+2. Sección de servicios con precios si se indican arriba.
+3. Horarios y dirección con mapa o enlace de cómo llegar.
+4. SU PROPIO formulario de contacto incrustado en la landing, conectado al CRM, para que cada envío cree el contacto del cliente en su subcuenta. IMPORTANTE: crea un formulario NUEVO para este cliente; no reutilices el formulario de Xero ni el de ningún otro cliente.
+5. SU PROPIO calendario de citas incrustado en la landing, para agendar directamente desde la página. IMPORTANTE: crea un calendario NUEVO para este cliente, con sus horarios (${d.horarios}); no reutilices el calendario de Xero ni el de ningún otro cliente.
+6. Diseño móvil primero, rápido, con llamada a la acción visible en cada sección.
+
+PASOS PARA PUBLICARLA:
+1. Pegar este prompt en AI Studio y generar la landing.
+2. Revisar textos, fotos y colores.
+3. Crear el formulario de contacto NUEVO de este cliente y conectarlo en la landing (verificar que el envío entra al CRM).
+4. Crear el calendario NUEVO de este cliente e incrustarlo en la landing.
+5. Publicar y enviar al cliente el enlace de vista previa para su aprobación; al aprobar, conectar su dominio propio.`;
  return '';
 }
 function datosModulo(m){
@@ -228,7 +256,7 @@ function datosModulo(m){
  if(m==='chat')return{negocio:v('c_negocio'),nombre:v('c_nombre'),servicios:v('c_servicios'),horarios:v('c_horarios'),direccion:v('c_direccion'),tel:v('c_tel'),tono:v('c_tono')};
  if(m==='reviews')return{negocio:v('g_negocio'),enlace:v('g_enlace'),tel:v('g_tel'),cuando:v('g_cuando'),notas:v('g_notas')};
  if(m==='tienda')return{negocio:v('t_negocio'),tipo:v('t_tipo'),menu:v('t_menu'),modificadores:v('t_modificadores'),pickup:document.getElementById('t_pickup')?.checked,delivery:document.getElementById('t_delivery')?.checked,horario:v('t_horario'),pos:v('t_pos'),productos:v('t_productos'),pagos:v('t_pagos'),envios:v('t_envios'),colores:v('t_colores'),notas:v('t_notas')};
- if(m==='web')return{negocio:v('w_negocio'),tipo:v('w_tipo'),servicios:v('w_servicios'),tel:v('w_tel'),direccion:v('w_direccion'),horarios:v('w_horarios'),colores:v('w_colores'),notas:v('w_notas')};
+ if(m==='web')return{negocio:v('w_negocio'),tipo:v('w_tipo'),url:v('w_url'),servicios:v('w_servicios'),tel:v('w_tel'),direccion:v('w_direccion'),horarios:v('w_horarios'),colores:v('w_colores'),fotos:v('w_fotos'),notas:v('w_notas')};
  return{};
 }
 async function enviar(url,body){
@@ -243,6 +271,7 @@ window.conectarRed=async red=>{
   out.textContent=d.error==='codigo_incorrecto'?'Código de acceso incorrecto (ponlo en Inicio).':'✅ Solicitud registrada. Te enviamos el enlace seguro para autorizar '+red+'; tu contraseña nunca pasa por nosotros.';
  }catch(e){out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
 };
+window.copiarPrompt=async()=>{try{await navigator.clipboard.writeText(estado.resultados.web||'');alert('Prompt maestro copiado ✅');}catch(e){alert('No se pudo copiar automático; selecciona el texto y cópialo manual.');}};
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
  btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.textContent='Generando tu producto...';
@@ -278,7 +307,7 @@ window.crearServicio=async m=>{
        posters.map((p,i)=>`<div class="poster"><div class="dia">${esc(p.dia)}</div><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p><label><input type="checkbox" checked> Aprobar</label></div>`).join('')+
        '</div><p>Plan enviado por correo para tu aprobación final. Solo se publicará lo aprobado, tras conectar tus redes.</p>';
    }else{
-     out.innerHTML='<span class="borrador">PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO</span>\n'+esc(producto)+'\n\n✅ Copia enviada por correo para aprobación.';
+     out.innerHTML='<span class="borrador">'+(m==='web'?'PROMPT MAESTRO LISTO PARA AI STUDIO — NADA PUBLICADO AÚN':'PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO')+'</span>\n'+esc(producto)+'\n\n✅ Copia enviada por correo para aprobación.'+(m==='web'?'\n\n<button class="btn" type="button" onclick="copiarPrompt()">📋 Copiar prompt maestro</button>':'');
    }
    }
   }
