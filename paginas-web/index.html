@@ -330,20 +330,148 @@
   .sum-total .val small{font-size:.85rem; color:var(--muted); font-weight:600}
   .summary .btn{width:100%}
   .summary .note{font-size:.84rem; color:var(--muted); text-align:center; margin-top:12px}
+
+  /* ============ mejora visual: menú moderno, hero con imagen, animaciones ============ */
+  .wrap{width:min(1400px,100% - 56px)}
+  @media (max-width:640px){ .wrap{width:calc(100% - 28px)} }
+  ::selection{background:var(--brand); color:#fff}
+  .scroll-progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:80; background:linear-gradient(90deg,var(--brand),var(--brand2)); border-radius:0 3px 3px 0}
+
+  /* menú superior flotante de cristal */
+  .topbar{position:fixed; inset:14px 0 auto 0; z-index:70; color:#fff; pointer-events:none}
+  .topbar-in{pointer-events:auto; display:flex; align-items:center; gap:18px; padding:10px 12px 10px 20px;
+    background:linear-gradient(120deg, rgba(16,20,44,.82), rgba(10,13,32,.72));
+    border:1px solid rgba(255,255,255,.16); border-radius:999px;
+    backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    box-shadow:0 18px 44px rgba(3,5,16,.38), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:box-shadow .3s ease, background .3s ease, transform .3s ease}
+  .topbar.scrolled .topbar-in{background:linear-gradient(120deg, rgba(14,18,40,.94), rgba(8,11,28,.9)); box-shadow:0 24px 54px rgba(3,5,16,.5), inset 0 1px 0 rgba(255,255,255,.16)}
+  .wordmark{gap:11px; flex:none}
+  .wordmark .dot{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; color:#fff; font-size:1rem; letter-spacing:0; box-shadow:0 8px 20px rgba(108,77,255,.45)}
+  .navlinks{flex:1; justify-content:center; gap:2px; flex-wrap:nowrap}
+  .navlinks a{position:relative; font-size:.88rem; padding:10px 11px; color:#d9dcef; transition:color .2s ease, background .2s ease; white-space:nowrap}
+  .navlinks a::after{content:""; position:absolute; left:50%; bottom:5px; width:0; height:2px; border-radius:2px; transform:translateX(-50%); background:linear-gradient(90deg,#a78bff,#5eead4); transition:width .25s ease}
+  .navlinks a:hover{color:#fff; background:rgba(255,255,255,.09)}
+  .navlinks a:hover::after{width:55%}
+  .navlinks a.active{color:#fff; background:linear-gradient(120deg, rgba(108,77,255,.55), rgba(15,191,168,.4)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .navlinks a.active::after{width:55%}
+  .navlinks a.nav-cta{flex:none; background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff; padding:12px 20px; box-shadow:0 10px 26px rgba(108,77,255,.45); transition:transform .2s ease, box-shadow .2s ease}
+  .navlinks a.nav-cta::after{display:none}
+  .navlinks a.nav-cta:hover{background:linear-gradient(120deg,#7d5cff,#9a7fff); transform:translateY(-1px); box-shadow:0 14px 30px rgba(108,77,255,.55)}
+  .burger{display:none; flex:none; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; place-items:center}
+  .mobile-menu{display:none}
+  @media (max-width:1240px){
+    .navlinks a:not(.nav-cta){display:none}
+    .navlinks{flex:none; margin-left:auto}
+    .burger{display:grid}
+    .mobile-menu{display:none; gap:4px; margin-top:10px; padding:14px; border-radius:24px;
+      background:linear-gradient(160deg, rgba(16,20,44,.97), rgba(8,11,28,.96)); border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(18px); box-shadow:0 30px 60px rgba(3,5,16,.55);
+      transform-origin:top right}
+    .mobile-menu.open{display:grid; pointer-events:auto; animation:menuIn .28s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes menuIn{from{opacity:0; transform:translateY(-10px) scale(.98)} to{opacity:1; transform:none}}
+    .mobile-menu a{display:flex; align-items:center; justify-content:space-between; text-decoration:none; font-weight:700; font-size:1rem; color:#e7e9f5; padding:13px 16px; border-radius:14px; min-height:50px}
+    .mobile-menu a:hover{background:rgba(255,255,255,.09); color:#fff}
+    .mobile-menu a.active{background:linear-gradient(120deg, rgba(108,77,255,.55), rgba(15,191,168,.4)); color:#fff}
+    .mobile-menu a .arr{color:#5eead4; font-weight:800}
+  }
+  @media (max-width:560px){
+    .topbar{inset:10px 0 auto 0}
+    .topbar-in{padding:8px 8px 8px 14px; gap:10px}
+    .navlinks a.nav-cta{padding:11px 15px; font-size:.86rem}
+    .wordmark{font-size:.74rem}
+  }
+
+  /* hero mejorada */
+  .hero-in{padding:158px 0 0}
+  @media (max-width:940px){ .hero-in{padding-top:132px} }
+  .hero-grid{grid-template-columns:1.04fr .96fr; gap:56px; align-items:center}
+  @media (max-width:940px){ .hero-grid{grid-template-columns:minmax(0,1fr); gap:40px} }
+  .hero::before,.hero::after{content:""; position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none; z-index:1}
+  .hero::before{width:480px; height:480px; right:-120px; top:-140px; background:rgba(108,77,255,.5); animation:drift 14s ease-in-out infinite alternate}
+  .hero::after{width:380px; height:380px; left:-140px; bottom:40px; background:rgba(15,191,168,.32); animation:drift 18s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)} to{transform:translate(-46px,38px) scale(1.12)}}
+  .hero h1{font-size:clamp(2.6rem,5.2vw,4.5rem)}
+  .hero h1 .grad{background:linear-gradient(92deg,#a78bff,#5eead4,#a78bff); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; animation:gradSlide 6s ease-in-out infinite}
+  @keyframes gradSlide{0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}}
+  .hero-copy>*{animation:heroIn .85s cubic-bezier(.2,.75,.25,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.1s}.hero-copy>*:nth-child(3){animation-delay:.2s}
+  .hero-copy>*:nth-child(4){animation-delay:.32s}.hero-copy>*:nth-child(5){animation-delay:.42s}.hero-copy>*:nth-child(6){animation-delay:.52s}
+  @keyframes heroIn{from{opacity:0; transform:translateY(28px)} to{opacity:1; transform:none}}
+  .btn{position:relative; overflow:hidden}
+  .btn::after{content:""; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); transform:skewX(-20deg); transition:left .55s ease}
+  .btn:hover::after{left:130%}
+
+  /* imagen protagonista a la derecha */
+  .hero-visual{position:relative; margin-bottom:52px; animation:heroIn 1s .25s cubic-bezier(.2,.75,.25,1) both; perspective:1100px}
+  .hero-visual::before{content:""; position:absolute; inset:8% -4% -4% 10%; border-radius:32px; background:linear-gradient(140deg, rgba(108,77,255,.55), rgba(15,191,168,.45)); filter:blur(34px); z-index:0}
+  .callcard{position:relative; z-index:2; padding:20px; border-radius:28px; transition:transform .35s ease; will-change:transform}
+  .preview{border-radius:20px}
+  .preview-hero img{height:clamp(230px,26vw,330px); animation:imgZoom 16s ease-in-out infinite alternate}
+  @keyframes imgZoom{from{transform:scale(1)} to{transform:scale(1.09)}}
+  .float-badge{position:absolute; z-index:3; display:flex; align-items:center; gap:10px; padding:11px 15px; border-radius:16px;
+    background:rgba(13,17,36,.88); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(12px);
+    box-shadow:0 22px 44px rgba(0,0,0,.45); color:#fff; font-size:.85rem; font-weight:700; line-height:1.25; max-width:230px}
+  .float-badge small{display:block; color:#aeb4cf; font-weight:600; font-size:.76rem}
+  .float-badge .fb-ic{flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:#fff}
+  .fb-1{top:-38px; right:-8px; animation:floaty 5.5s ease-in-out infinite}
+  .fb-2{bottom:-54px; left:-10px; animation:floaty 6.5s .8s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-11px)}}
+  @media (max-width:560px){ .fb-2{left:2px; bottom:-48px} .fb-1{right:2px; top:-34px} .float-badge{font-size:.8rem; padding:9px 12px} }
+
+  /* micro-interacciones en toda la página */
+  .pain article,.cell,.step,.price,.summary,details{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+  .pain article:hover,.cell:hover,.step:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(108,77,255,.4)}
+  .price:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg)}
+  .cell.photo img,.panel img,.demo-cta img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .cell.photo:hover img{transform:scale(1.06)}
+  .chip{transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease}
+  .chips .chip:hover{transform:translateY(-3px); border-color:rgba(108,77,255,.45)}
+  .tab{transition:all .25s ease}
+  .tab:hover{transform:translateY(-2px)}
+  .hero-strip div{transition:background .3s ease}
+  .hero-strip div:hover{background:rgba(255,255,255,.06)}
+  .reveal{will-change:opacity,transform}
+  @media (prefers-reduced-motion: reduce){
+    .hero::before,.hero::after,.hero h1 .grad,.hero-copy>*,.hero-visual,.float-badge,.preview-hero img{animation:none}
+    .btn::after{display:none}
+    .pain article:hover,.cell:hover,.step:hover,.price:hover,.chips .chip:hover,.tab:hover{transform:none}
+  }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="wordmark" href="#inicio" aria-label="Xero Studio Solutions — inicio"><span class="dot"></span><span>Xero Studio<small>Solutions</small></span></a>
-    <nav class="navlinks" aria-label="Principal">
-      <a href="#incluye">Qué incluye</a>
-      <a href="#ejemplos">Ejemplos</a>
-      <a href="#cotizador">Cotizador</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#precio">Precio</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <div class="topbar-in">
+      <a class="wordmark" href="https://xerostudiosolutions.com/" aria-label="Xero Studio Solutions — inicio"><span class="dot" aria-hidden="true">X</span><span>Xero Studio<small>Solutions</small></span></a>
+      <nav class="navlinks" aria-label="Servicios de Xero Studio Solutions">
+      <a href="https://xerostudiosolutions.com/">Inicio</a>
+      <a href="https://xerostudiosolutions.com/agente-de-voz/">Agente de Voz</a>
+      <a href="https://xerostudiosolutions.com/agente-de-chat/">Agente de Chat</a>
+      <a href="https://xerostudiosolutions.com/features/">Funciones</a>
+      <a href="https://xerostudiosolutions.com/tienda-online/">Tienda Online</a>
+      <a href="https://xerostudiosolutions.com/google-reviews/">Google Reviews</a>
+      <a href="https://xerostudiosolutions.com/redes-sociales/">Redes Sociales</a>
+      <a href="https://xerostudiosolutions.com/posters/">Pósters</a>
+      <a href="https://xerostudiosolutions.com/paginas-web/" class="active" aria-current="page">Páginas Web</a>
       <a class="nav-cta" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar mi web</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú de servicios">
+      <a href="https://xerostudiosolutions.com/">Inicio<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/agente-de-voz/">Agente de Voz<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/agente-de-chat/">Agente de Chat<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/features/">Funciones<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/tienda-online/">Tienda Online<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/google-reviews/">Google Reviews<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/redes-sociales/">Redes Sociales<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/posters/">Pósters<span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://xerostudiosolutions.com/paginas-web/" class="active" aria-current="page">Páginas Web<span class="arr" aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
@@ -356,7 +484,7 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="pill"><span class="live" aria-hidden="true"></span> Creación de páginas web para negocios</span>
           <h1>Tu página web, <span class="grad">hecha a la medida</span> de tu negocio</h1>
           <p class="lede">Nada de plantillas genéricas que se ven como las de todos. Diseñamos la web de tu negocio <strong>con tu marca, tus fotos, tus servicios y tus precios</strong> — y conectada para que cada visita se convierta en llamada, mensaje o reserva.</p>
@@ -376,7 +504,10 @@
           </ul>
         </div>
 
-        <div class="callcard" aria-label="Ejemplo de una página web creada por Xero">
+        <div class="hero-visual">
+          <div class="float-badge fb-1" aria-hidden="true"><span class="fb-ic" style="background:linear-gradient(135deg,#0fbfa8,#22c064)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span><span>Nueva reserva en línea<small>desde tu página web</small></span></div>
+          <div class="float-badge fb-2" aria-hidden="true"><span class="fb-ic" style="background:linear-gradient(135deg,#6c4dff,#8a6cff)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span>Contacto nuevo en tu CRM<small>sin perder ni un cliente</small></span></div>
+        <div class="callcard" id="heroCard" aria-label="Ejemplo de una página web creada por Xero">
           <div class="callcard-head">
             <div class="caller">
               <span class="avatar" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
@@ -411,6 +542,7 @@
             </span>
             <a class="replay" href="#cotizador">Armar mi web</a>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -887,6 +1019,49 @@
     render();
   })();
 </script>
-<style>#xero-nav{position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(10,8,25,.92);backdrop-filter:blur(8px);display:flex;gap:14px;align-items:center;padding:10px 16px;overflow-x:auto;font-family:system-ui,sans-serif}#xero-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}#xero-nav a:hover{color:#2dd4bf}#xero-nav .brand{font-size:15px;font-weight:800}body{padding-top:42px}</style>
-<nav id="xero-nav"><a class="brand" href="/">Xero Studio Solutions</a><a href="/agente-de-voz/">Agente de Voz</a><a href="/agente-de-chat/">Agente de Chat</a><a href="/features/">Features GoHighLevel</a><a href="/tienda-online/">Tienda Online</a><a href="/google-reviews/">Google Reviews</a><a href="/redes-sociales/">Redes Sociales</a><a href="/posters/">Posters</a><a href="/paginas-web/">Páginas Web</a><a href="tel:+17816507411">+1 781 650 7411</a></nav><script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script></body>
+
+<script>
+  (function(){
+    var bar = document.getElementById('topbar');
+    var prog = document.getElementById('scrollProgress');
+    var burger = document.getElementById('burger');
+    var menu = document.getElementById('mobileMenu');
+    function onScroll(){
+      var y = window.scrollY || 0;
+      if (bar) bar.classList.toggle('scrolled', y > 24);
+      if (prog) {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    if (burger && menu) {
+      burger.addEventListener('click', function(){
+        var open = menu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      });
+      menu.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          menu.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    var card = document.getElementById('heroCard');
+    if (card && window.matchMedia('(hover: hover)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var wrap = card.parentElement;
+      wrap.addEventListener('mousemove', function(e){
+        var r = wrap.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = 'rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+      });
+      wrap.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+    }
+  })();
+</script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script></body>
 </html>
