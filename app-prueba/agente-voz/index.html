@@ -194,6 +194,38 @@ window.conectarRed=async red=>{
   out.textContent=d.error==='codigo_incorrecto'?'Código de acceso incorrecto (ponlo en Inicio).':'✅ Solicitud registrada. Te enviamos el enlace seguro para autorizar '+red+'; tu contraseña nunca pasa por nosotros.';
  }catch(e){out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
 };
+const URL_RESULTADO='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-resultado-status';
+window.copiarEnlace=async url=>{try{await navigator.clipboard.writeText(url);alert('Copiado ✅');}catch(e){alert(url);}};
+const PASOS_VOZ=[['datos','Datos del negocio obtenidos'],['agente','Recepcionista de voz creada'],['conocimiento','Base de conocimiento'],['calendario','Calendario de citas creado'],['numero','Número de teléfono asignado'],['listo','Listo para probar']];
+function bloqueVoz(pasos){
+ pasos=pasos||{};let enCurso=PASOS_VOZ.findIndex(([k])=>!pasos[k]);
+ return '<div class="creando"><div class="pulso">📞</div><div class="spinner"></div>'+
+ '<h3>Construyendo tu recepcionista de voz…</h3>'+
+ '<p>Estamos creando tu agente con los datos de tu negocio, en tiempo real. Espera aquí, no cierres esta página: al terminar verás el número que debes llamar para probarlo.</p>'+
+ '<div class="pasos">'+PASOS_VOZ.map(([k,p],i)=>'<div class="'+(pasos[k]?'hecho':i===enCurso?'en-curso':'')+'">'+(pasos[k]?'✅ ':i===enCurso?'⏳ ':'⬜ ')+p+(pasos[k]?' ✓':'')+'</div>').join('')+'</div></div>';
+}
+async function esperarVoz(out,solicitudId,extra){
+ const inicio=Date.now();out.innerHTML=bloqueVoz({datos:true,agente:true})+extra;
+ while(Date.now()-inicio<20*60*1000){
+  await new Promise(r=>setTimeout(r,12000));
+  try{
+   const r=await fetch(URL_RESULTADO+'?id='+encodeURIComponent(solicitudId));
+   const j=await r.json().catch(()=>({}));const d=j.data||j;
+   const pasos=Object.assign({datos:true,agente:true},d.pasos||{});
+   if(d.listo&&d.telefono){pasos.listo=true;
+    const tel=d.telefono,dig=tel.replace(/[^+0-9]/g,'');
+    estado.resultados.vozTelefono=tel;guardar();
+    out.innerHTML='<div class="creando"><div class="pulso">🎉</div><h3>TU RECEPCIONISTA DE VOZ ESTÁ LISTA ✅</h3>'+
+    '<div class="pasos">'+PASOS_VOZ.map(([k,p])=>'<div class="hecho">✅ '+p+' ✓</div>').join('')+'</div>'+
+    '<p>Llama ahora a este número para probar tu agente:</p>'+
+    '<p><a class="enlace-landing" style="font-size:1.6em" href="tel:'+esc(dig)+'">'+esc(tel)+'</a></p>'+
+    '<p><a class="btn" href="tel:'+esc(dig)+'">📞 Llamar ahora</a> <button class="btn sec" type="button" onclick="copiarEnlace(\''+esc(tel)+'\')">📋 Copiar número</button></p></div>'+extra;
+    return;}
+   out.innerHTML=bloqueVoz(pasos)+extra;
+  }catch(e){}
+ }
+ out.innerHTML='<div class="creando"><div class="pulso">📞</div><h3>Seguimos construyendo tu recepcionista…</h3><p>Está tardando un poco más de lo normal. Te avisaremos con el número en cuanto esté lista.</p></div>'+extra;
+}
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
  btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.textContent='Generando tu producto...';
