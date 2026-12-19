@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Creación de Páginas Web para Negocios — Xero Studio Solutions</title>
-<meta name="description" content="Páginas web personalizadas para negocios locales: diseño a la medida, listas para celular, con WhatsApp, formularios, reservas y SEO local. $997 pago único + $97/mes con CRM incluido. Xero Studio Solutions." />
+<meta name="description" content="Páginas web personalizadas para negocios locales: diseño a la medida, listas para celular, con WhatsApp, formularios, reservas y SEO local, con sistema incluido. Xero Studio Solutions." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#f3f4f8; --bg2:#eceef4; --surface:#ffffff; --surface2:#f7f8fb;
@@ -47,21 +47,6 @@
   .wrap{width:min(1180px,100% - 40px); margin-inline:auto}
   @media (max-width:560px){ .wrap{width:calc(100% - 32px)} }
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    position:absolute; inset:0 0 auto 0; z-index:30; color:#fff;
-  }
-  .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0}
-  .wordmark{font-family:"Sora",sans-serif; font-weight:800; letter-spacing:.14em; font-size:.82rem; text-transform:uppercase; text-decoration:none; display:flex; align-items:center; gap:10px}
-  .wordmark .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--brand),var(--brand2)); flex:none}
-  .wordmark small{display:block; letter-spacing:.28em; font-size:.6rem; font-weight:600; color:#b9bed6}
-  .navlinks{display:flex; gap:4px; align-items:center}
-  .navlinks a{ text-decoration:none; font-weight:600; font-size:.92rem; padding:10px 14px; border-radius:999px; color:#e7e9f5; min-height:44px; display:inline-flex; align-items:center}
-  .navlinks a:hover{background:rgba(255,255,255,.12)}
-  .navlinks a.nav-cta{background:#fff; color:#0e1226; font-weight:800}
-  .navlinks a.nav-cta:hover{background:#e9e7ff}
-  @media (max-width:820px){ .navlinks a:not(.nav-cta){display:none} }
-
   /* ---------- hero ---------- */
   .hero{position:relative; color:var(--hero-ink); background:#070a17; overflow:hidden}
   .hero-bg{position:absolute; inset:0}
@@ -70,7 +55,7 @@
   .hero-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,7,18,.62) 0%, rgba(5,7,18,.55) 34%, rgba(5,7,18,.86) 78%, #070a17 100%), linear-gradient(100deg, rgba(5,7,18,.88) 0%, rgba(5,7,18,.45) 55%, rgba(5,7,18,.15) 100%)}
   .hero-in{position:relative; z-index:2; padding:118px 0 0}
   .hero-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:48px; align-items:start}
-  .hero-grid>*, .panel>*, .steps>*, .pain>*, .bento>*, .price-grid>*, .hero-strip-in>*{min-width:0}
+  .hero-grid>*, .panel>*, .steps>*, .pain>*, .bento>*, .hero-strip-in>*{min-width:0}
   @media (max-width:940px){ .hero-grid{grid-template-columns:minmax(0,1fr)} .hero-in{padding-top:104px} }
   .pill{display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); backdrop-filter:blur(8px); padding:8px 14px; border-radius:999px; font-size:.83rem; font-weight:700; letter-spacing:.02em; max-width:100%}
   .pill .live{flex:none}
@@ -210,27 +195,6 @@
   .panel li{display:flex; gap:11px; color:#eef0fa; font-weight:600; font-size:.99rem}
   .panel li svg{flex:none; margin-top:3px}
 
-  /* precios */
-  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:46px; align-items:stretch}
-  @media (max-width:940px){ .price-grid{grid-template-columns:1fr; max-width:520px; margin-inline:auto; width:100%} }
-  .price{background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:32px 28px; display:flex; flex-direction:column; box-shadow:var(--shadow); position:relative}
-  .price.featured{border:2px solid var(--brand); box-shadow:var(--shadow-lg)}
-  .badge{position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff; font-family:"Sora"; font-weight:800; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; padding:8px 16px; border-radius:999px; white-space:nowrap}
-  .price h3{font-size:1.25rem}
-  .price .for{color:var(--muted); font-size:.94rem; margin-top:6px; min-height:3.1em}
-  .amount{display:flex; align-items:baseline; gap:6px; margin:18px 0 4px}
-  .amount b{font-family:"Sora"; font-size:2.9rem; font-weight:800; letter-spacing:-.03em}
-  .amount span{color:var(--muted); font-weight:700}
-  .free{font-size:.9rem; font-weight:800; color:var(--brand2); margin-bottom:20px}
-  .price ul{list-style:none; margin:0 0 28px; padding:20px 0 0; border-top:1px solid var(--line); display:grid; gap:12px; flex:1}
-  .price li{display:flex; gap:10px; font-size:.96rem; color:var(--ink2)}
-  .price li svg{flex:none; margin-top:4px; color:var(--brand2)}
-  .price li.off{color:var(--muted); opacity:.75}
-  .price li.off svg{color:var(--muted)}
-  .price .btn{width:100%}
-  .price-note{text-align:center; color:var(--muted); margin-top:26px; font-size:.96rem}
-  .price-note b{color:var(--ink)}
-
   /* más servicios */
   .more{background:var(--bg2)}
   .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:34px}
@@ -267,11 +231,6 @@
   footer a{color:#d7daee; font-weight:700; text-decoration:none}
   footer a:hover{text-decoration:underline}
 
-  /* flotante móvil */
-  .floatbar{position:fixed; left:12px; right:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; display:none; gap:10px}
-  .floatbar a{flex:1; box-shadow:0 16px 36px rgba(0,0,0,.35)}
-  @media (max-width:720px){ .floatbar{display:flex} body{padding-bottom:86px} }
-
   /* ---------- elementos propios de esta página, en el mismo lenguaje ---------- */
   .tab{min-height:48px}
   .replay{display:inline-flex; align-items:center; text-decoration:none; min-height:44px}
@@ -298,13 +257,10 @@
   .steps{grid-template-columns:repeat(4,1fr)}
   @media (max-width:1020px){ .steps{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .steps{grid-template-columns:1fr} }
-  .price-grid{grid-template-columns:1fr 1fr; max-width:880px}
-  @media (max-width:760px){ .price-grid{grid-template-columns:1fr; max-width:520px} }
-  .price .for{min-height:0}
   details .a{padding:0 22px 20px; color:var(--muted); font-size:.97rem}
   details .a b{color:var(--ink)}
   .final .big-number{margin-top:18px}
-  /* cotizador */
+  /* arma tu web */
   .builder-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:34px; margin-top:42px; align-items:start}
   .builder-grid>*{min-width:0}
   @media (max-width:900px){ .builder-grid{grid-template-columns:minmax(0,1fr)} }
@@ -322,12 +278,6 @@
   .sum-list{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:9px}
   .sum-list li{display:flex; gap:10px; font-size:.96rem; font-weight:600; color:var(--ink2)}
   .sum-list li svg{flex:none; margin-top:3px}
-  .sum-total{border-top:1px dashed var(--line); padding-top:16px; margin-bottom:20px}
-  .sum-total .row{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
-  .sum-total .row + .row{margin-top:4px}
-  .sum-total .lbl{color:var(--muted); font-size:.92rem; font-weight:600}
-  .sum-total .val{font-family:"Sora"; font-weight:800; font-size:1.3rem}
-  .sum-total .val small{font-size:.85rem; color:var(--muted); font-weight:600}
   .summary .btn{width:100%}
   .summary .note{font-size:.84rem; color:var(--muted); text-align:center; margin-top:12px}
 
@@ -336,51 +286,6 @@
   @media (max-width:640px){ .wrap{width:calc(100% - 28px)} }
   ::selection{background:var(--brand); color:#fff}
   .scroll-progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:80; background:linear-gradient(90deg,var(--brand),var(--brand2)); border-radius:0 3px 3px 0}
-
-  /* menú superior flotante de cristal */
-  .topbar{position:fixed; inset:14px 0 auto 0; z-index:70; color:#fff; pointer-events:none}
-  .topbar-in{pointer-events:auto; display:flex; align-items:center; gap:18px; padding:10px 12px 10px 20px;
-    background:linear-gradient(120deg, rgba(16,20,44,.82), rgba(10,13,32,.72));
-    border:1px solid rgba(255,255,255,.16); border-radius:999px;
-    backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
-    box-shadow:0 18px 44px rgba(3,5,16,.38), inset 0 1px 0 rgba(255,255,255,.14);
-    transition:box-shadow .3s ease, background .3s ease, transform .3s ease}
-  .topbar.scrolled .topbar-in{background:linear-gradient(120deg, rgba(14,18,40,.94), rgba(8,11,28,.9)); box-shadow:0 24px 54px rgba(3,5,16,.5), inset 0 1px 0 rgba(255,255,255,.16)}
-  .wordmark{gap:11px; flex:none}
-  .wordmark .dot{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; color:#fff; font-size:1rem; letter-spacing:0; box-shadow:0 8px 20px rgba(108,77,255,.45)}
-  .navlinks{flex:1; justify-content:center; gap:2px; flex-wrap:nowrap}
-  .navlinks a{position:relative; font-size:.88rem; padding:10px 11px; color:#d9dcef; transition:color .2s ease, background .2s ease; white-space:nowrap}
-  .navlinks a::after{content:""; position:absolute; left:50%; bottom:5px; width:0; height:2px; border-radius:2px; transform:translateX(-50%); background:linear-gradient(90deg,#a78bff,#5eead4); transition:width .25s ease}
-  .navlinks a:hover{color:#fff; background:rgba(255,255,255,.09)}
-  .navlinks a:hover::after{width:55%}
-  .navlinks a.active{color:#fff; background:linear-gradient(120deg, rgba(108,77,255,.55), rgba(15,191,168,.4)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-  .navlinks a.active::after{width:55%}
-  .navlinks a.nav-cta{flex:none; background:linear-gradient(120deg,var(--brand),#8a6cff); color:#fff; padding:12px 20px; box-shadow:0 10px 26px rgba(108,77,255,.45); transition:transform .2s ease, box-shadow .2s ease}
-  .navlinks a.nav-cta::after{display:none}
-  .navlinks a.nav-cta:hover{background:linear-gradient(120deg,#7d5cff,#9a7fff); transform:translateY(-1px); box-shadow:0 14px 30px rgba(108,77,255,.55)}
-  .burger{display:none; flex:none; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; place-items:center}
-  .mobile-menu{display:none}
-  @media (max-width:1240px){
-    .navlinks a:not(.nav-cta){display:none}
-    .navlinks{flex:none; margin-left:auto}
-    .burger{display:grid}
-    .mobile-menu{display:none; gap:4px; margin-top:10px; padding:14px; border-radius:24px;
-      background:linear-gradient(160deg, rgba(16,20,44,.97), rgba(8,11,28,.96)); border:1px solid rgba(255,255,255,.16);
-      backdrop-filter:blur(18px); box-shadow:0 30px 60px rgba(3,5,16,.55);
-      transform-origin:top right}
-    .mobile-menu.open{display:grid; pointer-events:auto; animation:menuIn .28s cubic-bezier(.2,.75,.25,1) both}
-    @keyframes menuIn{from{opacity:0; transform:translateY(-10px) scale(.98)} to{opacity:1; transform:none}}
-    .mobile-menu a{display:flex; align-items:center; justify-content:space-between; text-decoration:none; font-weight:700; font-size:1rem; color:#e7e9f5; padding:13px 16px; border-radius:14px; min-height:50px}
-    .mobile-menu a:hover{background:rgba(255,255,255,.09); color:#fff}
-    .mobile-menu a.active{background:linear-gradient(120deg, rgba(108,77,255,.55), rgba(15,191,168,.4)); color:#fff}
-    .mobile-menu a .arr{color:#5eead4; font-weight:800}
-  }
-  @media (max-width:560px){
-    .topbar{inset:10px 0 auto 0}
-    .topbar-in{padding:8px 8px 8px 14px; gap:10px}
-    .navlinks a.nav-cta{padding:11px 15px; font-size:.86rem}
-    .wordmark{font-size:.74rem}
-  }
 
   /* hero mejorada */
   .hero-in{padding:158px 0 0}
@@ -420,9 +325,8 @@
   @media (max-width:560px){ .fb-2{left:2px; bottom:-48px} .fb-1{right:2px; top:-34px} .float-badge{font-size:.8rem; padding:9px 12px} }
 
   /* micro-interacciones en toda la página */
-  .pain article,.cell,.step,.price,.summary,details{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+  .pain article,.cell,.step,.summary,details{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
   .pain article:hover,.cell:hover,.step:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:rgba(108,77,255,.4)}
-  .price:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg)}
   .cell.photo img,.panel img,.demo-cta img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .cell.photo:hover img{transform:scale(1.06)}
   .chip{transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease}
@@ -435,39 +339,111 @@
   @media (prefers-reduced-motion: reduce){
     .hero::before,.hero::after,.hero h1 .grad,.hero-copy>*,.hero-visual,.float-badge,.preview-hero img{animation:none}
     .btn::after{display:none}
-    .pain article:hover,.cell:hover,.step:hover,.price:hover,.chips .chip:hover,.tab:hover{transform:none}
+    .pain article:hover,.cell:hover,.step:hover,.chips .chip:hover,.tab:hover{transform:none}
+  }
+
+  /* ============ menú superior idéntico al de la página principal ============ */
+  #siteHeader{position:fixed; top:0; left:0; right:0; z-index:90; padding-top:14px; pointer-events:none; font-family:"Inter",system-ui,sans-serif}
+  #siteHeader .wrap{width:100%; max-width:1470px; margin-inline:auto; padding-left:clamp(16px,2.4vw,34px); padding-right:clamp(16px,2.4vw,34px); pointer-events:none}
+  #siteHeader .topbar{pointer-events:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 12px 10px 16px; border-radius:999px;
+    background:linear-gradient(120deg,rgba(38,16,96,.78),rgba(13,7,51,.72) 55%,rgba(74,14,88,.72));
+    border:1px solid rgba(196,181,253,.38);
+    backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5);
+    box-shadow:0 18px 44px rgba(4,2,24,.45);
+    transition:background .3s ease, padding .3s ease, box-shadow .3s ease}
+  #siteHeader.scrolled .topbar{padding:8px 10px 8px 14px;
+    background:linear-gradient(120deg,rgba(38,16,96,.94),rgba(13,7,51,.92) 55%,rgba(74,14,88,.92));
+    box-shadow:0 22px 50px rgba(4,2,24,.55)}
+  #siteHeader .logo{display:flex; align-items:center; gap:11px; text-decoration:none; color:#fff; font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:19px; line-height:1.05; flex:none}
+  #siteHeader .logo-mark{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; font-size:22px; color:#fff;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF); box-shadow:0 10px 24px rgba(162,28,175,.45)}
+  #siteHeader .logo small{display:block; font-family:"Inter",sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:#C4B5FD; margin-top:2px}
+  #siteHeader nav.menu{display:flex; align-items:center; gap:2px; background:rgba(255,255,255,.05); border:1px solid rgba(196,181,253,.18); border-radius:999px; padding:4px}
+  #siteHeader nav.menu>a, #siteHeader .menu-btn{display:inline-flex; align-items:center; gap:5px; padding:9px 15px; border-radius:999px; font-family:"Inter",sans-serif; font-size:15px; font-weight:600; color:#DCD6FF; min-height:42px; text-decoration:none; background:transparent; border:0; cursor:pointer; white-space:nowrap; transition:color .2s ease, background .2s ease}
+  #siteHeader nav.menu>a:hover, #siteHeader .menu-btn:hover{color:#fff; background:rgba(167,139,250,.18)}
+  #siteHeader nav.menu>a.active, #siteHeader .menu-btn.active{color:#fff; background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+  #siteHeader .menu-btn .chev{font-size:11px; transition:transform .25s ease}
+  #siteHeader .dropdown{position:relative}
+  #siteHeader .dropdown.open .chev, #siteHeader .dropdown:hover .chev{transform:rotate(180deg)}
+  #siteHeader .drop-panel{position:absolute; top:calc(100% + 18px); left:50%; width:min(680px,94vw); transform:translate(-50%,8px);
+    background:rgba(255,255,255,.97); border-radius:24px; padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:4px;
+    box-shadow:0 34px 80px rgba(4,2,24,.45); border:1px solid rgba(196,181,253,.4);
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .22s ease, transform .22s ease, visibility .22s}
+  #siteHeader .drop-panel::before{content:""; position:absolute; top:-18px; left:0; right:0; height:18px}
+  #siteHeader .dropdown:hover .drop-panel, #siteHeader .dropdown:focus-within .drop-panel, #siteHeader .dropdown.open .drop-panel{opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0)}
+  #siteHeader .drop-item{display:flex; align-items:center; gap:12px; padding:12px; border-radius:16px; text-decoration:none; transition:background .18s ease}
+  #siteHeader .drop-item:hover{background:#F6F3FF}
+  #siteHeader .drop-item.active{background:#F1EFFF}
+  #siteHeader .drop-ic{flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,#7C3AED,#C026D3)}
+  #siteHeader .drop-item b{display:block; font-size:14.5px; font-weight:700; color:#1E1B3A; line-height:1.25}
+  #siteHeader .drop-item span.desc{display:block; font-size:12.5px; color:#5D5A7D; line-height:1.35; margin-top:2px}
+  #siteHeader .cta-phone{display:inline-flex; align-items:center; gap:9px; flex:none; text-decoration:none; color:#fff; font-weight:700; font-size:15px; padding:12px 20px; border-radius:999px; min-height:48px;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF); box-shadow:0 14px 32px rgba(162,28,175,.45); transition:transform .2s ease, box-shadow .2s ease}
+  #siteHeader .cta-phone:hover{transform:translateY(-1px); box-shadow:0 18px 38px rgba(162,28,175,.55)}
+  #siteHeader .burger{display:none; flex:none; width:46px; height:46px; border-radius:50%; border:1px solid rgba(167,139,250,.28); background:rgba(167,139,250,.16); color:#fff; font-size:19px; cursor:pointer; place-items:center; font-family:"Inter",sans-serif}
+  #siteHeader .mobile-menu{display:none; pointer-events:auto; margin-top:10px; border-radius:26px; padding:12px 18px 18px;
+    background:linear-gradient(160deg,rgba(30,12,80,.96),rgba(10,5,42,.96)); border:1px solid rgba(196,181,253,.35);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 30px 64px rgba(4,2,24,.55);
+    max-height:calc(100dvh - 110px); overflow-y:auto}
+  #siteHeader .mobile-menu.open{display:block; animation:mmIn .28s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes mmIn{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
+  #siteHeader .mobile-menu a{display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; font-weight:600; font-size:16px; color:#EDE9FE; padding:12px 2px; min-height:50px; border-bottom:1px solid rgba(167,139,250,.16)}
+  #siteHeader .mobile-menu a::after{content:"›"; color:#F0ABFC; font-weight:800; font-size:20px}
+  #siteHeader .mobile-menu a.active{color:#fff}
+  #siteHeader .mm-label{font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#A78BFA; padding:16px 2px 4px}
+  #siteHeader .mobile-menu a.mm-cta{justify-content:center; margin-top:16px; padding:14px 20px; border-bottom:0; border-radius:999px; color:#fff; font-weight:700;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF); box-shadow:0 14px 32px rgba(162,28,175,.45)}
+  #siteHeader .mobile-menu a.mm-cta::after{content:none}
+  @media (max-width:1120px){
+    #siteHeader nav.menu{display:none}
+    #siteHeader .burger{display:grid}
+  }
+  @media (max-width:560px){
+    #siteHeader .cta-phone{display:none}
+    #siteHeader .logo{font-size:17px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #siteHeader .mobile-menu.open{animation:none}
+    #siteHeader .drop-panel{transition:none}
   }
 </style>
 </head>
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<header class="topbar" id="topbar">
+<header id="siteHeader">
   <div class="wrap">
-    <div class="topbar-in">
-      <a class="wordmark" href="/" aria-label="Xero Studio Solutions — inicio"><span class="dot" aria-hidden="true">X</span><span>Xero Studio<small>Solutions</small></span></a>
-      <nav class="navlinks" aria-label="Servicios de Xero Studio Solutions">
+    <div class="topbar">
+      <a class="logo" href="/" aria-label="Xero Studio Solutions — inicio"><span class="logo-mark" aria-hidden="true">X</span><span>Xero Studio<small>Solutions</small></span></a>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <div class="dropdown" id="servicesDropdown">
+          <button class="menu-btn active" id="servicesBtn" type="button" aria-expanded="false" aria-haspopup="true">Servicios <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="drop-panel">
+            <a class="drop-item" href="/agente-de-voz/"><span class="drop-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><span><b>Agente de Voz</b><span class="desc">Atiende llamadas, reserva y toma pedidos 24/7</span></span></a>
+            <a class="drop-item" href="/agente-de-chat/"><span class="drop-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span><b>Agente de Chat</b><span class="desc">Web, WhatsApp, Instagram y Facebook</span></span></a>
+            <a class="drop-item" href="/tienda-online/"><span class="drop-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span><span><b>Tienda Online</b><span class="desc">Vende directo, sin comisiones del 25–30%</span></span></a>
+            <a class="drop-item" href="/google-reviews/"><span class="drop-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span><b>Google Reviews</b><span class="desc">Reputación y reseñas automáticas</span></span></a>
+            <a class="drop-item" href="/redes-sociales/"><span class="drop-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><span><b>Redes Sociales</b><span class="desc">Manejo de redes y posters incluidos</span></span></a>
+            <a class="drop-item active" href="/paginas-web/" aria-current="page"><span class="drop-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span><b>Páginas Web</b><span class="desc">Web profesional con sistema incluido</span></span></a>
+          </div>
+        </div>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+      <a class="cta-phone" href="tel:+17816507411"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+1 781 650 7411</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
       <a href="/">Inicio</a>
+      <p class="mm-label">Servicios</p>
       <a href="/agente-de-voz/">Agente de Voz</a>
       <a href="/agente-de-chat/">Agente de Chat</a>
       <a href="/tienda-online/">Tienda Online</a>
       <a href="/google-reviews/">Google Reviews</a>
       <a href="/redes-sociales/">Redes Sociales</a>
       <a href="/paginas-web/" class="active" aria-current="page">Páginas Web</a>
-      <a class="nav-cta" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar mi web</a>
-      </nav>
-      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-      </button>
-    </div>
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú de servicios">
-      <a href="/">Inicio<span class="arr" aria-hidden="true">→</span></a>
-      <a href="/agente-de-voz/">Agente de Voz<span class="arr" aria-hidden="true">→</span></a>
-      <a href="/agente-de-chat/">Agente de Chat<span class="arr" aria-hidden="true">→</span></a>
-      <a href="/tienda-online/">Tienda Online<span class="arr" aria-hidden="true">→</span></a>
-      <a href="/google-reviews/">Google Reviews<span class="arr" aria-hidden="true">→</span></a>
-      <a href="/redes-sociales/">Redes Sociales<span class="arr" aria-hidden="true">→</span></a>
-      <a href="/paginas-web/" class="active" aria-current="page">Páginas Web<span class="arr" aria-hidden="true">→</span></a>
+      <a href="/contacto/">Contacto</a>
+      <a class="mm-cta" href="tel:+17816507411">Llamar al +1 781 650 7411</a>
     </nav>
   </div>
 </header>
@@ -487,11 +463,11 @@
           <div class="cta-row">
             <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20personalizada%20para%20mi%20negocio" target="_blank" rel="noopener">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.12-.17.15-.35.17-.65.02-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.7 2.26-1.62.5-.92.5-1.7.35-1.87-.15-.17-.55-.27-.85-.42ZM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41Z"/></svg>
-              Cotizar por WhatsApp
+              Hablar por WhatsApp
             </a>
-            <a class="btn btn-ghost" href="#cotizador">Armar mi web paso a paso</a>
+            <a class="btn btn-ghost" href="#arma-tu-web">Armar mi web paso a paso</a>
           </div>
-          <p class="micro">Diseño completo por <b>$997 pago único</b>. Sin pagos por adelantado escondidos: primero ves el diseño, luego decides.</p>
+          <p class="micro">Diseño completo <b>a tu medida</b>, con sistema incluido. Primero ves el diseño, luego decides.</p>
           <ul class="hero-points">
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 100% personalizada, sin plantillas</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Perfecta en el celular</li>
@@ -534,9 +510,9 @@
           <div class="callcard-foot">
             <span class="done">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              $997 pago único · $97/mes hosting y CRM
+              Diseño a tu medida · Hosting y CRM incluidos
             </span>
-            <a class="replay" href="#cotizador">Armar mi web</a>
+            <a class="replay" href="#arma-tu-web">Armar mi web</a>
           </div>
         </div>
         </div>
@@ -544,10 +520,10 @@
     </div>
     <div class="hero-strip">
       <div class="wrap hero-strip-in">
-        <div><b>$997</b><span>Diseño completo, pago único</span></div>
-        <div><b>$97/mes</b><span>Hosting, cuidado y CRM</span></div>
+        <div><b>A tu medida</b><span>Diseño completo, sin plantillas</span></div>
+        <div><b>Hosting + CRM</b><span>Cuidado y contactos incluidos</span></div>
         <div><b>2 idiomas</b><span>Español e inglés en la misma web</span></div>
-        <div><b>100%</b><span>A tu medida, sin plantillas</span></div>
+        <div><b>24/7</b><span>Tu web vendiendo a toda hora</span></div>
       </div>
     </div>
   </div>
@@ -719,12 +695,12 @@
     </div>
   </section>
 
-  <!-- COTIZADOR -->
-  <section id="cotizador">
+  <!-- ARMA TU WEB -->
+  <section id="arma-tu-web">
     <div class="wrap">
-      <p class="kicker reveal">Cotizador rápido</p>
-      <h2 class="reveal">Arma tu web aquí mismo y pide tu cotización exacta</h2>
-      <p class="sub reveal">Elige lo que necesita tu negocio. El precio base no cambia: las funciones extra se confirman contigo por WhatsApp antes de empezar, sin sorpresas.</p>
+      <p class="kicker reveal">Arma tu web</p>
+      <h2 class="reveal">Elige lo que necesita tu negocio y te lo armamos</h2>
+      <p class="sub reveal">Marca lo que necesita tu negocio y envíanos tu selección por WhatsApp. Conversamos de tu proyecto sin compromiso.</p>
       <div class="builder-grid">
         <div class="reveal">
           <div class="b-group">
@@ -767,15 +743,12 @@
           <h3>Tu web, en resumen</h3>
           <p class="for">Esto es lo que le vas a pedir a Xero:</p>
           <ul class="sum-list" id="sumList"></ul>
-          <div class="sum-total">
-            <div class="row"><span class="lbl">Diseño y construcción</span><span class="val">$997 <small>pago único</small></span></div>
-            <div class="row"><span class="lbl">Hosting, mantenimiento y CRM</span><span class="val">$97<small>/mes</small></span></div>
-          </div>
+
           <a class="btn btn-wa" id="waQuote" href="#" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4ZM12 22a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10 10 0 1 1 12 22Zm0-21.8A11.8 11.8 0 0 0 1.9 17.8L.1 24l6.4-1.7A11.8 11.8 0 1 0 12 .2Z"/></svg>
-            Pedir mi cotización exacta
+            Enviar mi selección por WhatsApp
           </a>
-          <p class="note">Te respondemos por WhatsApp con el precio cerrado de tus funciones extra. Sin compromiso.</p>
+          <p class="note">Te respondemos por WhatsApp para conversar de tu proyecto. Sin compromiso.</p>
         </aside>
       </div>
     </div>
@@ -795,46 +768,6 @@
     </div>
   </section>
 
-  <!-- PRECIO -->
-  <section id="precio">
-    <div class="wrap">
-      <p class="kicker reveal">Precio claro</p>
-      <h2 class="reveal">Un pago por tu web. Una mensualidad que la mantiene vendiendo.</h2>
-      <div class="price-grid">
-        <article class="price reveal">
-          <h3>Tu página web</h3>
-          <p class="for">El diseño y la construcción completa, una sola vez.</p>
-          <div class="amount"><b>$997</b><span>pago único</span></div>
-          <p class="free">Diseño a tu medida · Sin plantillas</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Diseño personalizado con tu marca y tus fotos</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Versión perfecta para celular, tablet y computadora</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Botones de llamada, WhatsApp y Google Maps</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Formulario de contacto conectado a tu CRM</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> SEO local y conexión con tu perfil de Google</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Revisión contigo antes de publicar</li>
-          </ul>
-          <a class="btn btn-call" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web%20por%20%24997" target="_blank" rel="noopener">Quiero mi web</a>
-        </article>
-        <article class="price featured reveal d1">
-          <span class="badge">Mantiene tu web viva</span>
-          <h3>Hosting, cuidado y CRM</h3>
-          <p class="for">Para que tu web nunca se caiga, nunca se desactualice y cada contacto quede guardado.</p>
-          <div class="amount"><b>$97</b><span>/ mes</span></div>
-          <p class="free">Hosting, mantenimiento y CRM incluidos</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Hosting rápido y certificado de seguridad HTTPS</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> CRM completo: todos tus contactos y mensajes en un solo lugar</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Actualizaciones de textos, fotos y precios cuando las necesites</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Copias de respaldo y monitoreo de la página</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Soporte directo por WhatsApp, en español</li>
-          </ul>
-          <a class="btn btn-call" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web%20con%20el%20plan%20de%20%2497%2Fmes" target="_blank" rel="noopener">Empezar con el plan completo</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- DEMO CTA -->
   <section style="padding-top:0" aria-labelledby="demo-h">
     <div class="wrap">
@@ -843,8 +776,8 @@
         <div class="shade" aria-hidden="true"></div>
         <div class="inner">
           <h2 id="demo-h">No lo imagines. Ármala.</h2>
-          <p>Elige tu tipo de negocio y las funciones que necesitas en el cotizador, y te confirmamos el precio cerrado por WhatsApp. Sin compromiso y en español.</p>
-          <a class="btn btn-call" href="#cotizador">Armar mi web paso a paso</a>
+          <p>Elige tu tipo de negocio y las funciones que necesitas, o escríbenos directo por WhatsApp y te mostramos cómo se vería tu web. Sin compromiso y en español.</p>
+          <a class="btn btn-call" href="#arma-tu-web">Armar mi web paso a paso</a>
           <div><a class="big-number" href="tel:+17816507411">+1 (781) 650-7411</a></div>
         </div>
       </div>
@@ -856,7 +789,7 @@
     <div class="wrap">
       <p class="kicker reveal">Y esto es solo el inicio</p>
       <h2 id="more-h" class="reveal">Tu web se conecta con todo Xero</h2>
-      <p class="sub reveal">¿Quieres más que la web sola? Tu página se conecta con el resto de Xero Studio Solutions. Pregunta por los paquetes mensuales Esencial, Completo y Premium cuando pidas tu cotización:</p>
+      <p class="sub reveal">¿Quieres más que la web sola? Tu página se conecta con el resto de Xero Studio Solutions:</p>
       <div class="chips reveal">
         <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Agente de voz IA 24/7</span>
         <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Agente de chat para tu web</span>
@@ -879,7 +812,7 @@
       <div class="faq-list">
         <details class="reveal">
           <summary>¿La página web es mía o de Xero?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a"><p><b>Tuya.</b> El dominio se registra a tu nombre y el contenido es de tu negocio. El plan mensual cubre el hosting, el mantenimiento y el CRM mientras lo tengas activo; si un día decides irte, te entregamos tu contenido.</p></div>
+          <div class="a"><p><b>Tuya.</b> El dominio se registra a tu nombre y el contenido es de tu negocio. Nuestro servicio cubre el hosting, el mantenimiento y el CRM mientras lo tengas activo; si un día decides irte, te entregamos tu contenido.</p></div>
         </details>
         <details class="reveal">
           <summary>¿Qué necesito darles para empezar?<span class="plus" aria-hidden="true">+</span></summary>
@@ -887,7 +820,7 @@
         </details>
         <details class="reveal">
           <summary>¿Puedo vender en línea desde mi página?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a"><p>Sí. Podemos sumar <b>tienda en línea con pagos</b> o pedidos por WhatsApp, según cómo venda tu negocio. Es una función extra: la cotizamos contigo antes de empezar, con el precio cerrado por escrito.</p></div>
+          <div class="a"><p>Sí. Podemos sumar <b>tienda en línea con pagos</b> o pedidos por WhatsApp, según cómo venda tu negocio. Es una función extra que conversamos contigo antes de empezar.</p></div>
         </details>
         <details class="reveal">
           <summary>Ya tengo una web en Wix o WordPress, ¿la pueden renovar?<span class="plus" aria-hidden="true">+</span></summary>
@@ -899,7 +832,7 @@
         </details>
         <details class="reveal">
           <summary>¿Y si después quiero cambiar un precio o una foto?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a"><p>Nos escribes por WhatsApp y lo actualizamos: <b>eso está incluido en el plan de $97/mes</b>. Menús, horarios, fotos nuevas, promociones de temporada — tu web se mantiene al día sin que toques nada técnico.</p></div>
+          <div class="a"><p>Nos escribes por WhatsApp y lo actualizamos: <b>eso está incluido en tu servicio de mantenimiento</b>. Menús, horarios, fotos nuevas, promociones de temporada — tu web se mantiene al día sin que toques nada técnico.</p></div>
         </details>
       </div>
     </div>
@@ -909,7 +842,7 @@
   <section class="final" aria-labelledby="final-h">
     <div class="wrap">
       <h2 id="final-h" class="reveal">Tu competencia ya tiene página. La tuya puede ser mejor.</h2>
-      <p class="reveal">Cuéntanos de tu negocio por WhatsApp o por teléfono y te decimos con honestidad cómo se vería tu web y cuánto costaría exactamente. Sin compromiso y en español.</p>
+      <p class="reveal">Cuéntanos de tu negocio por WhatsApp o por teléfono y te contamos con honestidad cómo se vería tu web. Sin compromiso y en español.</p>
       <div class="cta-row reveal">
         <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20crear%20la%20p%C3%A1gina%20web%20de%20mi%20negocio" target="_blank" rel="noopener">Hablar por WhatsApp</a>
         <a class="btn btn-ghost" href="mailto:agency@xerostudiosolutions.com">agency@xerostudiosolutions.com</a>
@@ -930,10 +863,6 @@
   </div>
 </footer>
 
-<div class="floatbar" aria-label="Acciones rápidas">
-  <a class="btn btn-call" href="tel:+17816507411">Llamar</a>
-  <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar mi web</a>
-</div>
 
 <script>
   // ---------- reveal on scroll ----------
@@ -962,7 +891,7 @@
     });
   })();
 
-  // ---------- cotizador ----------
+  // ---------- arma tu web ----------
   (function(){
     var state = { tipo: 'Restaurante', extras: [], estado: 'Necesito dominio y logo' };
     var check = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0fbfa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -978,17 +907,15 @@
       list.innerHTML = items.map(function(t){ return '<li>' + check + '<span>' + t + '</span></li>'; }).join('');
 
       var lines = [
-        'Hola, quiero cotizar la página web de mi negocio.',
+        'Hola, quiero una página web para mi negocio.',
         '• Tipo de negocio: ' + state.tipo,
-        '• Diseño y construcción: $997 pago único',
-        '• Plan mensual (hosting, mantenimiento y CRM): $97/mes'
       ];
       if (state.extras.length) {
-        lines.push('• Funciones extra que me interesan:');
+        lines.push('• Funciones que me interesan:');
         state.extras.forEach(function(x){ lines.push('   – ' + x); });
       }
       lines.push('• Mi situación: ' + state.estado);
-      lines.push('¿Me confirmas el precio cerrado con las funciones extra?');
+      lines.push('¿Me cuentan cómo empezamos?');
       wa.href = 'https://wa.me/17816507411?text=' + encodeURIComponent(lines.join('\n'));
     }
 
@@ -1018,13 +945,15 @@
 
 <script>
   (function(){
-    var bar = document.getElementById('topbar');
+    var header = document.getElementById('siteHeader');
     var prog = document.getElementById('scrollProgress');
     var burger = document.getElementById('burger');
     var menu = document.getElementById('mobileMenu');
+    var dropdown = document.getElementById('servicesDropdown');
+    var servicesBtn = document.getElementById('servicesBtn');
     function onScroll(){
       var y = window.scrollY || 0;
-      if (bar) bar.classList.toggle('scrolled', y > 24);
+      if (header) header.classList.toggle('scrolled', y > 30);
       if (prog) {
         var h = document.documentElement.scrollHeight - window.innerHeight;
         prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
@@ -1032,17 +961,40 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    function closeMobile(){
+      if (!menu || !burger) return;
+      menu.classList.remove('open');
+      burger.textContent = '☰';
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Abrir menú');
+    }
     if (burger && menu) {
       burger.addEventListener('click', function(){
         var open = menu.classList.toggle('open');
+        burger.textContent = open ? '✕' : '☰';
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
         burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
       });
       menu.querySelectorAll('a').forEach(function(a){
-        a.addEventListener('click', function(){
-          menu.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
-        });
+        a.addEventListener('click', closeMobile);
+      });
+    }
+    function closeDropdown(){
+      if (!dropdown || !servicesBtn) return;
+      dropdown.classList.remove('open');
+      servicesBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (dropdown && servicesBtn) {
+      servicesBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = dropdown.classList.toggle('open');
+        servicesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function(e){
+        if (!dropdown.contains(e.target)) closeDropdown();
+      });
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') { closeDropdown(); closeMobile(); }
       });
     }
     var card = document.getElementById('heroCard');
