@@ -51,6 +51,15 @@ textarea{min-height:100px;resize:vertical}
 .resultado{display:none;margin-top:22px;border-radius:16px;padding:22px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
 .resultado.ok{display:block;background:#052e1b;border:1px solid #22C55E}
 .resultado.error{display:block;background:#3b0a1e;border:1px solid #F472B6}
+.creando{text-align:center;padding:10px 0}
+.spinner{width:74px;height:74px;margin:8px auto 16px;border-radius:50%;border:8px solid #34347a;border-top-color:#D946EF;animation:girar 1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.pulso{font-size:44px;animation:pulsar 1.6s ease-in-out infinite}
+@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.pasos{text-align:left;max-width:420px;margin:16px auto 0;line-height:2}
+.pasos .hecho{color:#4ADE80;font-weight:700}
+.pasos .en-curso{color:#FDE68A;font-weight:700}
+.enlace-landing{font-size:20px;font-weight:800;word-break:break-all}
 .borrador{background:#3a2a05;border:1px solid #a16207;color:#FDE68A;border-radius:10px;padding:8px 12px;font-weight:700;display:inline-block;margin-bottom:14px}
 .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;white-space:normal}
 .poster{background:linear-gradient(150deg,#1e1b4b,#4a044e);border:1px solid #6d28d9;border-radius:16px;padding:16px;min-height:170px}
@@ -273,10 +282,42 @@ window.conectarRed=async red=>{
   out.textContent=d.error==='codigo_incorrecto'?'Código de acceso incorrecto (ponlo en Inicio).':'✅ Solicitud registrada. Te enviamos el enlace seguro para autorizar '+red+'; tu contraseña nunca pasa por nosotros.';
  }catch(e){out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
 };
+
+const URL_RESULTADO='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-resultado-status';
+function bloqueCreando(paso){
+ const pasos=['Agente de chat creado','Creando tu página web / landing page','Formulario de contacto y calendario nuevos','Publicando tu landing'];
+ return '<div class="creando"><div class="pulso">🌐</div><div class="spinner"></div>'+
+ '<h3>Creando tu página web / landing page para ti…</h3>'+
+ '<p>Estamos procesando tu petición. Espera aquí, no cierres esta página: tu enlace aparecerá en esta misma pantalla en cuanto esté publicada.</p>'+
+ '<div class="pasos">'+pasos.map((p,i)=>'<div class="'+(i<paso?'hecho':i===paso?'en-curso':'')+'">'+(i<paso?'✅ ':i===paso?'⏳ ':'⬜ ')+p+'</div>').join('')+'</div></div>';
+}
+window.copiarEnlace=async url=>{try{await navigator.clipboard.writeText(url);alert('Enlace copiado ✅');}catch(e){alert(url);}};
+async function esperarLanding(out,solicitudId,extra){
+ let paso=1;const inicio=Date.now();
+ out.innerHTML=bloqueCreando(paso)+extra;
+ const timer=setInterval(()=>{if(paso<3){paso++;out.innerHTML=bloqueCreando(paso)+extra;}},90000);
+ while(Date.now()-inicio<20*60*1000){
+  await new Promise(r=>setTimeout(r,15000));
+  try{
+   const r=await fetch(URL_RESULTADO+'?id='+encodeURIComponent(solicitudId));
+   const j=await r.json().catch(()=>({}));const d=j.data||j;
+   if(d.listo&&d.url){clearInterval(timer);
+    estado.resultados.webUrl=d.url;guardar();
+    out.innerHTML='<div class="creando"><div class="pulso">🎉</div><h3>TU LANDING ESTÁ LISTA ✅</h3>'+
+    '<p>Este es el enlace de vista previa de tu landing page, para revisarla y aprobarla:</p>'+
+    '<p><a class="enlace-landing" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.url)+'</a></p>'+
+    '<p><button class="btn" type="button" onclick="copiarEnlace(\''+esc(d.url)+'\')">📋 Copiar enlace</button></p></div>'+extra;
+    return;}
+  }catch(e){}
+ }
+ clearInterval(timer);
+ out.innerHTML='<div class="creando"><div class="pulso">🌐</div><h3>Seguimos trabajando en tu landing…</h3><p>Está tardando un poco más de lo normal. No te preocupes: te avisaremos con el enlace en cuanto esté publicada.</p></div>'+extra;
+}
+
 window.copiarPrompt=async()=>{try{await navigator.clipboard.writeText(estado.resultados.web||'');alert('Prompt maestro copiado ✅');}catch(e){alert('No se pudo copiar automático; selecciona el texto y cópialo manual.');}};
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
- btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.textContent='Generando tu producto...';
+ btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.innerHTML=m==='web'?bloqueCreando(0):'Generando tu producto...';
  try{
   if(m==='voz'){
    const tipo=v('v_tipo');
@@ -311,7 +352,12 @@ window.crearServicio=async m=>{
        '</div><p>Plan enviado por correo para tu aprobación final. Solo se publicará lo aprobado, tras conectar tus redes.</p>';
    }else{
      const agenteWeb=m==='web'?`AGENTE DE CHAT DE LA LANDING CREADO ✅\nNombre: ${d.agente.name||''}\nID: ${d.agente.id}\nNegocio: ${datos.negocio}\nModo: sugerido (suggestive) · Canal: Live Chat\nSiguiente paso: crear el widget NUEVO de este cliente, asignarle este agente y pegar su código en la landing de AI Studio como ícono flotante antes de publicar.\n\n`:'';
-     out.innerHTML='<span class="borrador">'+(m==='web'?'AGENTE DE CHAT CREADO + PROMPT MAESTRO LISTO PARA AI STUDIO — NADA PUBLICADO AÚN':'PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO')+'</span>\n'+esc(agenteWeb+producto)+'\n\n✅ Copia enviada por correo para aprobación.'+(m==='web'?'\n\n<button class="btn" type="button" onclick="copiarPrompt()">📋 Copiar prompt maestro</button>':'');
+     if(m==='web'){
+       const extra='\n\n<span class="borrador">AGENTE DE CHAT CREADO ✅ · ID de solicitud: '+esc(d.solicitudId||'')+'</span>\n'+esc(agenteWeb)+'\n<button class="btn sec" type="button" onclick="copiarPrompt()">📋 Copiar prompt maestro</button>';
+       esperarLanding(out,d.solicitudId,extra);
+     }else{
+       out.innerHTML='<span class="borrador">PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO</span>\n'+esc(producto)+'\n\n✅ Copia enviada por correo para aprobación.';
+     }
    }
    }
   }
