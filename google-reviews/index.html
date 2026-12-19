@@ -14,7 +14,8 @@
   :root{
     --bg:#f3f4f8; --bg2:#eceef4; --surface:#ffffff; --surface2:#f7f8fb;
     --ink:#0e1226; --ink2:#2a2f47; --muted:#5c6379; --line:#dde0ea;
-    --brand:#6c4dff; --brand2:#0fbfa8; --gold:#f2a007; --gold-soft:#fef3c7;
+    --brand:#6c4dff; --brand2:#0fbfa8; --brand-ink:#ffffff;
+    --gold:#e9a13b; --gold-soft:#fef3c7;
     --hero-ink:#f5f6ff; --hero-muted:#c3c8de;
     --radius:20px; --radius-s:14px;
     --shadow:0 18px 44px rgba(14,18,38,.10); --shadow-lg:0 30px 70px rgba(14,18,38,.18);
@@ -40,88 +41,88 @@
   .navlinks a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:999px;color:#e7e9f5;min-height:44px;display:inline-flex;align-items:center}
   .navlinks a:hover{background:rgba(255,255,255,.12)}
   .navlinks a.nav-cta{background:#fff;color:#0e1226;font-weight:800}
+  .navlinks a.nav-cta:hover{background:#e9e7ff}
   @media (max-width:820px){.navlinks a:not(.nav-cta){display:none}}
 
   .hero{position:relative;color:var(--hero-ink);background:#070a17;overflow:hidden}
-  .hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,18,.68) 0%,rgba(5,7,18,.58) 34%,rgba(5,7,18,.90) 82%,#070a17 100%),linear-gradient(100deg,rgba(5,7,18,.92) 0%,rgba(5,7,18,.52) 58%,rgba(5,7,18,.22) 100%)}
+  .hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;transform:scale(1.06);animation:heroZoom 22s ease-out forwards}
+  @keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,18,.62) 0%,rgba(5,7,18,.55) 34%,rgba(5,7,18,.86) 78%,#070a17 100%),linear-gradient(100deg,rgba(5,7,18,.88) 0%,rgba(5,7,18,.45) 55%,rgba(5,7,18,.15) 100%)}
   .hero-in{position:relative;z-index:2;padding:118px 0 0}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
-  .hero-grid>*,.steps>*,.pain>*,.bento>*,.price-grid>*{min-width:0}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:start}
+  .hero-grid>*,.panel>*,.steps>*,.pain>*,.bento>*,.price-grid>*,.hero-strip-in>*{min-width:0}
   @media (max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-in{padding-top:104px}}
-  .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;font-size:.83rem;font-weight:700;max-width:100%}
+  .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;font-size:.83rem;font-weight:700;letter-spacing:.02em;max-width:100%}
   .pill .live{width:8px;height:8px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 0 rgba(46,230,168,.6);animation:pulse 2s infinite;flex:none}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)}70%{box-shadow:0 0 0 9px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
-  .hero h1{font-size:clamp(2.45rem,5.4vw,4.1rem);font-weight:800;margin:22px 0 18px;max-width:14ch}
-  .hero h1 .grad{background:linear-gradient(92deg,#fbbf24 0%,#f59e0b 55%,#5eead4 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--hero-muted);max-width:56ch;font-weight:500}
+  .hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);font-weight:800;margin:22px 0 18px;max-width:13.5ch}
+  .hero h1 .grad{background:linear-gradient(92deg,#a78bff 0%,#5eead4 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lede{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--hero-muted);max-width:54ch;font-weight:500}
   .hero .lede strong{color:#fff}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 14px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 24px;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;text-align:center;font-family:inherit}
   .btn:active{transform:scale(.98)}
-  .btn-gold{background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#1a1200;box-shadow:0 14px 34px rgba(245,158,11,.38)}
-  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-call{background:linear-gradient(120deg,var(--brand),#8a6cff);color:#fff;box-shadow:0 14px 34px rgba(108,77,255,.42)} .btn-call:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(108,77,255,.5)}
   .btn-wa{background:#22c064;color:#fff;box-shadow:0 14px 34px rgba(34,192,100,.32)} .btn-wa:hover{transform:translateY(-2px)}
-  .btn-call{background:linear-gradient(120deg,var(--brand),#8a6cff);color:#fff;box-shadow:0 14px 34px rgba(108,77,255,.42)} .btn-call:hover{transform:translateY(-2px)}
   .btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-dark{background:var(--ink);color:var(--bg)}
+  .btn-light{background:#fff;color:#0e1226}
   .micro{font-size:.88rem;color:var(--hero-muted)} .micro b{color:#fff}
-  .hero-points{display:flex;flex-wrap:wrap;gap:10px 24px;margin:24px 0 8px;padding:0;list-style:none}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 8px;padding:0;list-style:none}
   .hero-points li{display:flex;gap:9px;align-items:center;font-weight:700;font-size:.95rem;color:#e9ebf7}
   .hero-points svg{flex:none}
 
   /* Google card */
-  .gcard{background:#fff;color:#0e1226;border-radius:24px;padding:22px;box-shadow:0 34px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.4)}
-  @media (prefers-color-scheme: dark){.gcard{background:#12172e;color:#f1f2fa;border-color:#232a49}}
+  .gcard{background:rgba(13,17,36,.78);color:var(--hero-ink);border-radius:24px;padding:22px;box-shadow:0 34px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px)}
   .gcard-top{display:flex;gap:14px;align-items:flex-start}
   .g-logo{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #e5e7eb;display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:1.35rem;flex:none;color:var(--google-blue);line-height:1}
   .gcard h3{font-size:1.08rem;line-height:1.25}
-  .gcard .cat{font-size:.86rem;color:var(--muted);margin-top:2px}
+  .gcard .cat{font-size:.86rem;color:#aeb4cf;margin-top:2px}
   .rating-row{display:flex;align-items:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
   .rating-num{font-family:"Sora";font-weight:800;font-size:2rem;line-height:1}
   .stars{display:inline-flex;gap:2px;color:var(--gold)}
   .stars svg{width:22px;height:22px}
   .stars.sm svg{width:16px;height:16px}
-  .review-count{font-weight:700;color:var(--muted);font-size:.92rem}
+  .review-count{font-weight:700;color:#aeb4cf;font-size:.92rem}
   .g-badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-  .g-badge{font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
-  .g-badge.green{background:#dcfce7;border-color:#bbf7d0;color:#166534}
-  @media (prefers-color-scheme: dark){.g-badge.green{background:#052e16;color:#86efac;border-color:#14532d}}
-  .review-item{border-top:1px solid var(--line);padding:14px 0 0;margin-top:14px}
+  .g-badge{font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e7e9f5}
+  .g-badge.green{background:rgba(46,230,168,.12);border-color:rgba(46,230,168,.4);color:#2ee6a8}
+  .review-item{border-top:1px solid rgba(255,255,255,.12);padding:14px 0 0;margin-top:14px}
   .review-item:first-of-type{margin-top:6px}
   .review-head{display:flex;gap:10px;align-items:center}
   .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;flex:none}
   .review-head b{font-size:.92rem;display:block;line-height:1.2}
-  .review-head span{font-size:.78rem;color:var(--muted)}
-  .review-item p{font-size:.92rem;color:var(--ink2);margin-top:8px;line-height:1.5}
-  .owner-reply{margin-top:10px;background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--ink2)}
-  .owner-reply b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:3px}
-  .gcard-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;font-weight:700}
-  .gcard-foot .up{color:#16a34a}
+  .review-head span{font-size:.78rem;color:#aeb4cf}
+  .review-item p{font-size:.92rem;color:#d7daf0;margin-top:8px;line-height:1.5}
+  .owner-reply{margin-top:10px;background:rgba(108,77,255,.22);border:1px solid rgba(167,139,255,.35);border-radius:12px;padding:10px 12px;font-size:.86rem;color:#eef0fa}
+  .owner-reply b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#b7a6ff;display:block;margin-bottom:3px}
+  .gcard-foot{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;font-weight:700;color:#c9cee6}
+  .gcard-foot .up{color:#2ee6a8}
 
-  .hero-strip{position:relative;z-index:2;margin-top:52px;border-top:1px solid rgba(255,255,255,.14);background:rgba(5,7,18,.45);backdrop-filter:blur(8px)}
+  .hero-strip{position:relative;z-index:2;margin-top:54px;border-top:1px solid rgba(255,255,255,.14);background:rgba(5,7,18,.45);backdrop-filter:blur(8px)}
   .hero-strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
-  .hero-strip div{padding:20px 16px;text-align:center}
-  .hero-strip b{display:block;font-family:"Sora";font-size:1.28rem;color:#fff}
-  .hero-strip span{font-size:.84rem;color:#aeb4cf;font-weight:600}
-  @media (max-width:720px){.hero-strip-in{grid-template-columns:1fr 1fr}}
+  .hero-strip div{padding:20px 18px;text-align:center}
+  .hero-strip b{display:block;font-family:"Sora";font-size:1.35rem;color:#fff}
+  .hero-strip span{font-size:.85rem;color:#aeb4cf;font-weight:600}
+  @media (max-width:720px){.hero-strip-in{grid-template-columns:1fr 1fr}.hero-strip div{padding:16px 10px}}
 
   section{padding:84px 0} @media (max-width:640px){section{padding:60px 0}}
   .kicker{font-family:"Sora";font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:14px;display:flex;align-items:center;gap:12px}
   .kicker::after{content:"";height:1px;width:44px;background:var(--brand);opacity:.5}
-  .kicker.gold{color:#d97706} .kicker.gold::after{background:#d97706}
-  h2{font-size:clamp(1.85rem,3.6vw,2.7rem);font-weight:800;max-width:24ch}
-  .sub{color:var(--muted);font-size:1.08rem;max-width:64ch;margin-top:14px}
+  h2{font-size:clamp(1.85rem,3.6vw,2.7rem);font-weight:800;max-width:22ch}
+  .sub{color:var(--muted);font-size:1.08rem;max-width:62ch;margin-top:14px}
   .reveal.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-  .reveal.d1.in{animation-delay:.08s}.reveal.d2.in{animation-delay:.16s}
+  .reveal.d1.in{animation-delay:.08s}.reveal.d2.in{animation-delay:.16s}.reveal.d3.in{animation-delay:.24s}
   @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: reduce){.reveal.in{animation:none}.pill .live{animation:none}}
+  @media (prefers-reduced-motion: reduce){.reveal.in{animation:none}.hero-bg img{animation:none}.pill .live{animation:none}}
 
   .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
   @media (max-width:880px){.pain{grid-template-columns:1fr}}
   .pain article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-  .pain .label{font-family:"Sora";font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#d97706;margin-bottom:12px}
-  .pain h3{font-size:1.2rem;margin-bottom:10px}
-  .pain p{color:var(--muted);font-size:.97rem}
+  .pain .label{font-family:"Sora";font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .pain h3{font-size:1.22rem;margin-bottom:10px}
+  .pain p{color:var(--muted);font-size:.98rem}
   .pain .quote{margin-top:16px;padding:14px 16px;background:var(--surface2);border-radius:var(--radius-s);font-size:.93rem;color:var(--ink2);font-style:italic}
 
   /* Simulador */
@@ -132,9 +133,9 @@
   .sim-wrap .sub{color:#a9aec9}
   .sim-steps{display:grid;gap:10px;margin-top:26px}
   .sim-step{display:flex;gap:14px;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;text-align:left;color:inherit;font-family:inherit;width:100%;align-items:flex-start}
-  .sim-step.active{border-color:#fbbf24;background:rgba(251,191,36,.10)}
+  .sim-step.active{border-color:#a78bff;background:rgba(108,77,255,.16)}
   .sim-step .n{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-family:"Sora";font-weight:800;flex:none;font-size:.9rem}
-  .sim-step.active .n{background:#f59e0b;color:#1a1200}
+  .sim-step.active .n{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
   .sim-step b{display:block;font-family:"Sora";font-size:1rem;color:#fff}
   .sim-step span{font-size:.9rem;color:#c2c7de;line-height:1.45;display:block;margin-top:3px}
   .phone{background:#0b0f1e;border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);position:sticky;top:20px}
@@ -162,11 +163,11 @@
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;counter-reset:step}
   @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.steps{grid-template-columns:1fr}}
-  .step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;overflow:hidden}
-  .step::before{content:"0" counter(step);counter-increment:step;position:absolute;top:-14px;right:8px;font-family:"Sora";font-weight:800;font-size:5.4rem;color:var(--brand);opacity:.09;line-height:1}
-  .step .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0e9a82;margin-bottom:12px}
-  .step h3{font-size:1.18rem;margin-bottom:10px;position:relative}
-  .step p{color:var(--muted);position:relative;font-size:.96rem}
+  .step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;overflow:hidden}
+  .step::before{content:"0" counter(step);counter-increment:step;position:absolute;top:-16px;right:10px;font-family:"Sora";font-weight:800;font-size:6.2rem;color:var(--brand);opacity:.09;line-height:1}
+  .step .tag{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand2);margin-bottom:12px}
+  .step h3{font-size:1.28rem;margin-bottom:10px;position:relative}
+  .step p{color:var(--muted);position:relative;font-size:.99rem}
   .step p b{color:var(--ink)}
 
   .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
@@ -174,11 +175,11 @@
   @media (max-width:560px){.bento{grid-template-columns:1fr}}
   .cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
   .cell.wide{grid-column:span 2}@media (max-width:560px){.cell.wide{grid-column:span 1}}
-  .cell .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(15,191,168,.16));color:#d97706;margin-bottom:16px}
-  @media (prefers-color-scheme: dark){.cell .ic{color:#fbbf24}}
-  .cell h3{font-size:1.12rem;margin-bottom:8px}
+  .cell .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(108,77,255,.16),rgba(15,191,168,.16));color:var(--brand);margin-bottom:16px}
+  @media (prefers-color-scheme: dark){.cell .ic{color:#b7a6ff}}
+  .cell h3{font-size:1.13rem;margin-bottom:8px}
   .cell p{color:var(--muted);font-size:.95rem}
-  .cell.photo{padding:0;overflow:hidden;min-height:240px;position:relative}
+  .cell.photo{padding:0;overflow:hidden;min-height:230px;position:relative}
   .cell.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .cell.photo .cap{position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;background:linear-gradient(180deg,transparent,rgba(5,7,18,.88));color:#fff}
   .cell.photo .cap b{font-family:"Sora";font-size:1.02rem;display:block}
@@ -206,8 +207,10 @@
   .biz{background:var(--ink);color:var(--bg)}
   @media (prefers-color-scheme: dark){.biz{background:#0b0f22}}
   .biz .kicker{color:#5eead4}.biz h2{color:#fff}.biz .sub{color:#a9aec9}
+  @media (prefers-color-scheme: light){.biz .sub{color:#b9bdd6}}
   .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 26px}
-  .tab{border:1px solid rgba(255,255,255,.25);background:transparent;color:#e8eaf6;font-family:"Sora";font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:999px;cursor:pointer}
+  .tab{border:1px solid rgba(255,255,255,.25);background:transparent;color:#e8eaf6;font-family:"Sora";font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+  .tab:hover{border-color:rgba(255,255,255,.6)}
   .tab[aria-selected="true"]{background:#fff;color:#0e1226;border-color:#fff}
   .panel{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
   .panel.active{display:grid;animation:fadeSlide .5s ease}
@@ -224,46 +227,53 @@
   .checklist{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:36px;list-style:none;padding:0}
   @media (max-width:720px){.checklist{grid-template-columns:1fr}}
   .checklist li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-  .checklist .ck{width:28px;height:28px;border-radius:50%;background:#dcfce7;color:#166534;display:grid;place-items:center;flex:none;margin-top:2px}
-  @media (prefers-color-scheme: dark){.checklist .ck{background:#052e16;color:#86efac}}
+  .checklist .ck{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,rgba(108,77,255,.16),rgba(15,191,168,.16));color:var(--brand);display:grid;place-items:center;flex:none;margin-top:2px}
+  @media (prefers-color-scheme: dark){.checklist .ck{color:#b7a6ff}}
   .checklist b{display:block;font-family:"Sora";font-size:.99rem}
   .checklist span{font-size:.92rem;color:var(--muted);line-height:1.5;display:block;margin-top:3px}
 
   .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;align-items:stretch}
   @media (max-width:940px){.price-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto;width:100%}}
   .price{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
-  .price.featured{border:2px solid var(--gold);box-shadow:var(--shadow-lg)}
-  .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#1a1200;font-family:"Sora";font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;white-space:nowrap}
+  .price.featured{border:2px solid var(--brand);box-shadow:var(--shadow-lg)}
+  .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--brand),#8a6cff);color:#fff;font-family:"Sora";font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;white-space:nowrap}
   .price h3{font-size:1.25rem}.price .for{color:var(--muted);font-size:.94rem;margin-top:6px;min-height:3.1em}
   .amount{display:flex;align-items:baseline;gap:6px;margin:18px 0 4px}
   .amount b{font-family:"Sora";font-size:2.9rem;font-weight:800;letter-spacing:-.03em}
   .amount span{color:var(--muted);font-weight:700}
-  .free{font-size:.9rem;font-weight:800;color:#0e9a82;margin-bottom:20px}
+  .free{font-size:.9rem;font-weight:800;color:var(--brand2);margin-bottom:20px}
   .price ul{list-style:none;margin:0 0 28px;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:12px;flex:1}
   .price li{display:flex;gap:10px;font-size:.96rem;color:var(--ink2)}
-  .price li svg{flex:none;margin-top:4px;color:#0e9a82}
+  .price li svg{flex:none;margin-top:4px;color:var(--brand2)}
   .price li.off{color:var(--muted);opacity:.75}.price li.off svg{color:var(--muted)}
   .price .btn{width:100%}
   .price-note{text-align:center;color:var(--muted);margin-top:26px;font-size:.96rem}.price-note b{color:var(--ink)}
+
+  .more{background:var(--bg2)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:700;font-size:.95rem;display:inline-flex;gap:9px;align-items:center;box-shadow:var(--shadow)}
+  .chip svg{color:var(--brand)}
+  @media (prefers-color-scheme: dark){.chip svg{color:#b7a6ff}}
 
   .demo-cta{position:relative;border-radius:28px;overflow:hidden;color:#fff;box-shadow:var(--shadow-lg)}
   .demo-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .demo-cta .shade{position:absolute;inset:0;background:linear-gradient(95deg,rgba(5,7,18,.93) 30%,rgba(5,7,18,.55) 75%,rgba(5,7,18,.35))}
   .demo-cta .inner{position:relative;padding:clamp(34px,6vw,64px);max-width:640px}
   .demo-cta h2{color:#fff}.demo-cta p{color:#c9cee6;margin:14px 0 26px;font-size:1.05rem}
-  .big-number{font-family:"Sora";font-weight:800;font-size:clamp(1.6rem,4.5vw,2.4rem);text-decoration:none;display:inline-block;margin-top:8px}
+  .big-number{font-family:"Sora";font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.01em;text-decoration:none;display:inline-block;margin-top:6px}
   .big-number:hover{text-decoration:underline}
 
   .faq-list{margin-top:38px;display:grid;gap:12px;max-width:820px}
   details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);box-shadow:var(--shadow)}
   summary{cursor:pointer;font-family:"Sora";font-weight:700;font-size:1.02rem;padding:18px 22px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
   summary::-webkit-details-marker{display:none}
-  summary .plus{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.15rem;color:var(--brand)}
+  summary .plus{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.15rem;color:var(--brand);transition:transform .25s ease}
+  details[open] .plus{transform:rotate(45deg)}
   details p{padding:0 22px 20px;color:var(--muted);font-size:.97rem}
 
   .final{background:#070a17;color:#fff;text-align:center;position:relative;overflow:hidden}
-  .final h2{color:#fff;margin-inline:auto;max-width:22ch;font-size:clamp(2rem,4.6vw,3.1rem)}
-  .final p{color:#b9bed6;max-width:58ch;margin:16px auto 30px}
+  .final h2{color:#fff;margin-inline:auto;max-width:20ch;font-size:clamp(2rem,4.6vw,3.2rem)}
+  .final p{color:#b9bed6;max-width:56ch;margin:16px auto 30px}
   .final .cta-row{justify-content:center}
   footer{background:#070a17;color:#8f95b3;border-top:1px solid rgba(255,255,255,.1);padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot-in{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;font-size:.92rem}
@@ -281,6 +291,7 @@
     <nav class="navlinks" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#simulador">Simulador</a>
+      <a href="#negocios">Negocios</a>
       <a href="#paquetes">Paquetes</a>
       <a href="#preguntas">Preguntas</a>
       <a class="nav-cta" href="tel:+17816507411">+1 (781) 650-7411</a>
@@ -298,7 +309,7 @@
         <h1>Que tus clientes felices te consigan <span class="grad">más clientes.</span></h1>
         <p class="lede">Antes de llamar, casi todo el mundo busca tu negocio en Google. Si tienes pocas reseñas — o nadie responde las malas — el cliente elige al de al lado. Nuestro sistema <strong>pide la reseña en el momento justo, responde por ti y te avisa al instante</strong> si algo va mal.</p>
         <div class="cta-row">
-          <a class="btn btn-gold" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mejorar%20mis%20rese%C3%B1as%20de%20Google%20y%20mi%20reputaci%C3%B3n" target="_blank" rel="noopener">Quiero más reseñas de 5 estrellas</a>
+          <a class="btn btn-call" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mejorar%20mis%20rese%C3%B1as%20de%20Google%20y%20mi%20reputaci%C3%B3n" target="_blank" rel="noopener">Quiero más reseñas de 5 estrellas</a>
           <a class="btn btn-ghost" href="#simulador">Ver cómo funciona ↓</a>
         </div>
         <p class="micro">Sin pedir reseñas a mano. Sin acordarte de responder. <b>Automático, todos los días.</b></p>
@@ -336,7 +347,7 @@
         </div>
         <div class="review-item">
           <div class="review-head">
-            <span class="avatar" style="background:#6c4dff" aria-hidden="true">M</span>
+            <span class="avatar" style="background:linear-gradient(135deg,var(--brand),var(--brand2))" aria-hidden="true">M</span>
             <div><b>María G.</b><span>Hace 2 horas · Google</span></div>
             <span class="stars sm" style="margin-left:auto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           </div>
@@ -363,7 +374,7 @@
 <!-- PROBLEMA -->
 <section aria-labelledby="problema-h">
   <div class="wrap">
-    <p class="kicker gold reveal">El problema</p>
+    <p class="kicker reveal">El problema</p>
     <h2 id="problema-h" class="reveal">Tus clientes felices no dejan reseña. Los molestos, sí.</h2>
     <p class="sub reveal">Ese es el desequilibrio que hunde a negocios buenos: el cliente contento se va sin decir nada, y el único que escribe es el que tuvo un mal día. Sin un sistema, tu nota en Google no refleja tu trabajo real.</p>
     <div class="pain">
@@ -394,7 +405,7 @@
   <div class="wrap">
     <div class="sim-wrap reveal">
       <div>
-        <p class="kicker" style="color:#fbbf24">Pruébalo aquí</p>
+        <p class="kicker" style="color:#5eead4">Pruébalo aquí</p>
         <h2 id="sim-h">Así se pide una reseña, sin que muevas un dedo</h2>
         <p class="sub">Toca cada paso y mira el teléfono del cliente. Todas las calificaciones reciben la <em>misma</em> invitación a reseñar en Google — y, además, el cliente siempre tiene un canal privado para contarte cualquier detalle directamente a ti.</p>
         <div class="sim-steps" role="tablist" aria-label="Pasos del flujo de reseñas">
@@ -424,7 +435,7 @@
           <div class="bubble cust" id="bubbleThanks" style="display:none"><b>Cliente</b>¡Listo! Ya dejé mi reseña ⭐</div>
         </div>
         <div class="sim-actions">
-          <button class="btn btn-gold" type="button" id="resetSim" style="min-height:48px">↻ Reiniciar simulación</button>
+          <button class="btn btn-call" type="button" id="resetSim" style="min-height:48px">↻ Reiniciar simulación</button>
         </div>
       </div>
     </div>
@@ -449,7 +460,7 @@
 <!-- FUNCIONES -->
 <section aria-labelledby="cap-h">
   <div class="wrap">
-    <p class="kicker gold reveal">Qué incluye</p>
+    <p class="kicker reveal">Qué incluye</p>
     <h2 id="cap-h" class="reveal">Todo el manejo de tu reputación, en un solo sistema</h2>
     <p class="sub reveal">No es solo “pedir estrellitas”. Es pedirlas bien, responderlas bien y convertirlas en clientes nuevos.</p>
     <div class="bento">
@@ -521,7 +532,7 @@
         </div>
       </div>
       <div class="calc-result reveal d1" aria-live="polite">
-        <p style="font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:10px">En 90 días, con el sistema activo</p>
+        <p style="font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5eead4;margin-bottom:10px">En 90 días, con el sistema activo</p>
         <p class="big"><span id="projRating">4.4</span> <small>★ promedio proyectado</small></p>
         <div class="calc-grid">
           <div><b id="projCount">102 reseñas</b><span>Total acumulado en tu perfil</span></div>
@@ -553,10 +564,10 @@
         <h3>Restaurantes y panaderías</h3>
         <p>La reseña se pide al cerrar la cuenta o al entregar el pedido — y el QR vive en la mesa y en la caja.</p>
         <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> SMS automático tras la reserva o el pedido</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> QR en mesas, recibos y bolsas para llevar</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Inconformidades atendidas el mismo día, con seguimiento directo al cliente</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tus mejores reseñas alimentan tu web y tus redes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> SMS automático tras la reserva o el pedido</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> QR en mesas, recibos y bolsas para llevar</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Inconformidades atendidas el mismo día, con seguimiento directo al cliente</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Tus mejores reseñas alimentan tu web y tus redes</li>
         </ul>
       </div>
     </div>
@@ -566,10 +577,10 @@
         <h3>Talleres de autos</h3>
         <p>En un taller, la confianza lo es todo. La reseña se pide cuando entregas el auto funcionando y el cliente respira tranquilo.</p>
         <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Petición automática al cerrar la orden de trabajo</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Alerta inmediata si un cliente queda inconforme con un precio o diagnóstico</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Respuestas que muestran garantía y profesionalismo</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Más reseñas que el taller de la esquina en “mecánico cerca de mí”</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Petición automática al cerrar la orden de trabajo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Alerta inmediata si un cliente queda inconforme con un precio o diagnóstico</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Respuestas que muestran garantía y profesionalismo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Más reseñas que el taller de la esquina en “mecánico cerca de mí”</li>
         </ul>
       </div>
     </div>
@@ -579,10 +590,10 @@
         <h3>Salones, barberías y clínicas</h3>
         <p>Negocios de cita y de confianza: la reseña se pide al terminar la cita, cuando el cliente se ve — o se siente — mejor que cuando entró.</p>
         <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Mensaje automático al completar la cita en la agenda</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Clientes frecuentes que por fin dejan su opinión</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Seguimiento directo y discreto ante cualquier inconformidad</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Perfil con fotos y servicios siempre actualizados</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Mensaje automático al completar la cita en la agenda</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Clientes frecuentes que por fin dejan su opinión</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Seguimiento directo y discreto ante cualquier inconformidad</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Perfil con fotos y servicios siempre actualizados</li>
         </ul>
       </div>
     </div>
@@ -592,10 +603,10 @@
         <h3>Servicios locales y tiendas</h3>
         <p>Plomeros, electricistas, tiendas, gimnasios: si el cliente te encontró en Google una vez, la próxima tiene que encontrarte primero a ti.</p>
         <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Petición al cerrar la factura o el trabajo</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Enlace corto para WhatsApp y tarjetas de presentación</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Todas tus ubicaciones monitoreadas desde un panel</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Reporte mensual comparándote con tu propia tendencia</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Petición al cerrar la factura o el trabajo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Enlace corto para WhatsApp y tarjetas de presentación</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Todas tus ubicaciones monitoreadas desde un panel</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Reporte mensual comparándote con tu propia tendencia</li>
         </ul>
       </div>
     </div>
@@ -605,7 +616,7 @@
 <!-- PERFIL GOOGLE -->
 <section aria-labelledby="perfil-h">
   <div class="wrap">
-    <p class="kicker gold reveal">Perfil de Google</p>
+    <p class="kicker reveal">Perfil de Google</p>
     <h2 id="perfil-h" class="reveal">Y de paso, dejamos tu perfil de Google impecable</h2>
     <p class="sub reveal">Las reseñas rinden el doble cuando el perfil está completo. Al activar el servicio revisamos y corregimos esto contigo:</p>
     <ul class="checklist reveal">
@@ -654,7 +665,7 @@
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Agente de voz y chat con IA 24/7</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Reporte mensual de reputación</li>
         </ul>
-        <a class="btn btn-gold" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Completo%20de%20%24697%2Fmes%20con%20rese%C3%B1as%20de%20Google" target="_blank" rel="noopener">Quiero el Completo</a>
+        <a class="btn btn-call" href="https://wa.me/17816507411?text=Hola%2C%20me%20interesa%20el%20paquete%20Completo%20de%20%24697%2Fmes%20con%20rese%C3%B1as%20de%20Google" target="_blank" rel="noopener">Quiero el Completo</a>
       </article>
       <article class="price reveal d2">
         <h3>Premium</h3>
@@ -684,7 +695,7 @@
       <div class="inner">
         <h2 id="demo-h">Tu próximo cliente ya te está buscando en Google.</h2>
         <p>La pregunta es qué va a encontrar: ¿pocas reseñas viejas y una crítica sin responder, o un negocio vivo, bien calificado y que responde? Hablemos de tu caso concreto.</p>
-        <a class="btn btn-gold" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20una%20revisi%C3%B3n%20de%20mi%20reputaci%C3%B3n%20en%20Google" target="_blank" rel="noopener">Pedir revisión de mi reputación</a>
+        <a class="btn btn-call" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20una%20revisi%C3%B3n%20de%20mi%20reputaci%C3%B3n%20en%20Google" target="_blank" rel="noopener">Pedir revisión de mi reputación</a>
         <div><a class="big-number" href="tel:+17816507411">+1 (781) 650-7411</a></div>
       </div>
     </div>
@@ -692,9 +703,26 @@
 </section>
 
 <!-- FAQ -->
-<section id="preguntas" style="padding-top:0" aria-labelledby="faq-h">
+<section class="more" aria-labelledby="more-h">
   <div class="wrap">
-    <p class="kicker gold reveal">Preguntas frecuentes</p>
+    <p class="kicker reveal">Y esto es solo el inicio</p>
+    <h2 id="more-h" class="reveal">Xero Studio hace mucho más por tu negocio</h2>
+    <div class="chips reveal">
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Recepcionista IA 24/7</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Páginas web que venden</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="m7 14 4-4 3 3 5-6"/></svg> CRM y automatizaciones a medida</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Pedidos directos, sin pagar 25–30% a apps de delivery</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Agente de chat y campañas por SMS y WhatsApp</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg> Recuperación de clientes inactivos</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Recordatorios que reducen ausencias</span>
+      <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Tienda online e integración con tu punto de venta</span>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding-top:20px" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="kicker reveal">Preguntas frecuentes</p>
     <h2 id="faq-h" class="reveal">Lo que todo dueño pregunta antes de empezar</h2>
     <div class="faq-list">
       <details class="reveal"><summary>¿Esto cumple las reglas de Google? <span class="plus" aria-hidden="true">+</span></summary><p>Sí. Todas las personas reciben la misma invitación y el mismo enlace directo a tu perfil de Google, pongan la nota que pongan: sin pagar por opiniones, sin reseñas falsas, sin filtrar por calificación y sin bloquear a nadie. El canal privado de feedback es un extra opcional que se ofrece además — nunca en vez de — la reseña pública. Las reseñas que violan las políticas de Google se reportan por la vía oficial.</p></details>
@@ -711,14 +739,14 @@
 <!-- FINAL -->
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
-    <p class="kicker reveal" style="justify-content:center;color:#fbbf24">Empieza esta semana</p>
+    <p class="kicker reveal" style="justify-content:center;color:#5eead4">Empieza esta semana</p>
     <h2 id="final-h" class="reveal">Tu trabajo ya es bueno. Que Google lo demuestre.</h2>
     <p class="reveal">Instalación gratis, sin pago inicial y sin pedir una sola reseña a mano. Escríbenos, revisamos tu perfil actual y te decimos exactamente qué mejorar primero.</p>
     <div class="cta-row reveal">
+      <a class="btn btn-call" href="tel:+17816507411">Llamar al +1 (781) 650-7411</a>
       <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20mejorar%20mi%20reputaci%C3%B3n%20en%20Google" target="_blank" rel="noopener">Hablar por WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+17816507411">Llamar al +1 (781) 650-7411</a>
+      <a class="btn btn-ghost" href="mailto:agency@xerostudiosolutions.com">agency@xerostudiosolutions.com</a>
     </div>
-    <p class="reveal" style="margin-top:10px"><a href="mailto:agency@xerostudiosolutions.com" style="color:#d7daee;font-weight:700">agency@xerostudiosolutions.com</a></p>
   </div>
 </section>
 
@@ -729,9 +757,9 @@
   </div>
 </footer>
 
-<div class="floatbar" aria-hidden="false">
-  <a class="btn btn-gold" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20m%C3%A1s%20rese%C3%B1as%20de%20Google" target="_blank" rel="noopener">WhatsApp</a>
+<div class="floatbar" aria-label="Acciones rápidas">
   <a class="btn btn-call" href="tel:+17816507411">Llamar</a>
+  <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20m%C3%A1s%20rese%C3%B1as%20de%20Google" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 <script>

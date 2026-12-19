@@ -3,262 +3,556 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="light"/>
+<meta name="theme-color" content="#070423"/>
 <link rel="icon" href="data:,"/>
 <title>Xero Studio Solutions — Agencia de Automatización e IA para Negocios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ===== THEME — tomado de la página del Agente de Voz =====
+   Hero/secciones oscuras azul marino con grid fino y glow morado-magenta,
+   secciones claras lavanda, titulares extrabold con degradado
+   azul → violeta → rosa, botones pill en degradado morado→magenta,
+   tarjetas blancas redondeadas con sombra suave, iconos en degradado,
+   cinta magenta inclinada, timeline vertical y panel final oscuro. */
 :root{
-  --bg:#0B0F19; --bg2:#0F1626; --surface:#131B2E; --surface2:#1A2438;
-  --line:#24314D; --text:#EEF2FF; --muted:#9AA8C3; --muted2:#C7D0E6;
-  --accent:#6C5CFF; --accent2:#00C2A8; --accent3:#FFB020;
-  --radius:20px;
+  --navy:#070423; --navy2:#0D0733; --ink:#15103A; --muted:#5D5A7D; --muted-dark:#B9B4D9;
+  --lav:#F1EFFF; --lav2:#E9E5FF; --surface:#FFFFFF; --line:#E3DFF7; --line-dark:rgba(167,139,250,.28);
+  --purple:#7C3AED; --violet:#9333EA; --magenta:#C026D3; --pink:#F472B6; --blue:#38BDF8; --green:#22C55E;
+  --grad-text:linear-gradient(92deg,#38BDF8 0%,#818CF8 38%,#C084FC 68%,#F472B6 100%);
+  --grad-btn:linear-gradient(92deg,#7C3AED 0%,#A21CAF 55%,#D946EF 100%);
+  --grad-icon:linear-gradient(135deg,#7C3AED,#C026D3);
+  --radius:22px;
+  --shadow:0 18px 42px rgba(76,29,149,.11);
 }
-@media (prefers-color-scheme: light){
-  :root{ --bg:#F6F7FB; --bg2:#EEF1F8; --surface:#FFFFFF; --surface2:#F1F3FA; --line:#DDE3F0; --text:#0B1220; --muted:#5B6B8A; --muted2:#33415E; }
-}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
-a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer;min-height:44px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-/* HEADER */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
-.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-weight:800}
-.logo small{display:block;font-family:Inter;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.menu{display:flex;gap:6px;align-items:center}
-.menu a,.dropbtn{padding:10px 12px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted2);background:none;border:0;min-height:44px;display:inline-flex;align-items:center}
-.menu a:hover,.dropbtn:hover{background:var(--surface2);color:var(--text)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--lav);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:800}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.grad{font-style:normal;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== HEADER (oscuro, como la referencia) ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(7,4,35,.92);backdrop-filter:blur(14px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.logo{line-height:1.05;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.logo small{display:block;font-family:Inter;font-weight:600;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#C4B5FD;margin-top:2px}
+.menu{display:flex;gap:4px;align-items:center}
+.menu>a,.dropbtn{padding:10px 13px;border-radius:999px;font-size:15px;font-weight:600;color:#EDE9FE;background:none;border:0;min-height:44px;display:inline-flex;align-items:center;gap:5px}
+.menu>a:hover,.dropbtn:hover{color:#fff;background:rgba(167,139,250,.16)}
 .dropdown{position:relative}
-.drop-panel{position:absolute;top:calc(100% + 8px);left:0;width:320px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;display:none;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.drop-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:340px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:8px;display:none;box-shadow:0 28px 60px rgba(7,4,35,.4)}
 .dropdown:focus-within .drop-panel,.dropdown:hover .drop-panel{display:block}
-.drop-panel a{display:flex;gap:10px;padding:10px;border-radius:12px;align-items:flex-start}
-.drop-panel a b{display:block;font-size:14px;color:var(--text)} .drop-panel a span{font-size:13px;color:var(--muted);font-weight:400;line-height:1.4}
-.cta-phone{background:var(--text);color:var(--bg)!important;padding:10px 16px!important}
-.burger{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--text);font-size:20px}
-.mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 20px 18px;background:var(--bg)}
-.mobile-menu.open{display:block} .mobile-menu a{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--line);font-weight:600;min-height:48px;align-items:center}
-@media(max-width:860px){.menu{display:none}.burger{display:grid;place-items:center}}
-/* HERO */
-.hero{padding:56px 0 28px;background:radial-gradient(700px 380px at 15% 0%, rgba(108,92,255,.28), transparent 60%),radial-gradient(600px 300px at 90% 10%, rgba(0,194,168,.18), transparent 60%)}
-.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2)}
-.hero h1{font-size:clamp(38px,6vw,64px);max-width:820px;margin:18px 0 16px}
-.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text}
-.lead{font-size:18px;color:var(--muted);max-width:680px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;min-height:50px;border:1px solid transparent}
-.btn-primary{background:var(--accent);color:#fff} .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--text)} .btn-wa{background:#22C55E;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px} .stat b{font-size:22px;display:block;font-family:"Plus Jakarta Sans"} .stat span{font-size:13px;color:var(--muted)}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-/* SECTIONS */
-section{padding:52px 0} .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:700}
-.sec-head{max-width:720px;margin-bottom:28px} .sec-head h2{font-size:clamp(28px,4vw,40px);margin:10px 0 10px} .sec-head p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}} @media(max-width:560px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
-.card:hover{border-color:var(--accent)}
-.icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--surface2);border:1px solid var(--line)}
-.card h3{font-size:19px} .card p{color:var(--muted);font-size:14.5px;margin:0;flex:1}
-.card ul{margin:0;padding-left:18px;color:var(--muted2);font-size:14px}
-.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.price{font-weight:800;font-family:"Plus Jakarta Sans"} .price small{font-weight:500;color:var(--muted)}
-.linkbtn{background:none;border:0;color:var(--accent);font-weight:700;padding:8px 0;min-height:44px}
-.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,194,168,.14);color:var(--accent2);padding:4px 8px;border-radius:999px;width:fit-content}
-/* PACKAGES */
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} @media(max-width:860px){.packs{grid-template-columns:1fr}}
-.pack{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
-.pack.featured{border:2px solid var(--accent);position:relative}
-.pack .amount{font-size:42px;font-family:"Plus Jakarta Sans";font-weight:800} .pack ul{padding-left:18px;color:var(--muted2)} .pack li{margin:6px 0}
-.badge{position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
-/* PROCESS + FAQ */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px} @media(max-width:800px){.steps{grid-template-columns:1fr 1fr}} @media(max-width:480px){.steps{grid-template-columns:1fr}}
-.step{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px} .step b{font-size:28px;color:var(--accent)}
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px} summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:48px;display:flex;align-items:center} details p{color:var(--muted);padding-bottom:14px;margin:0}
-/* CONTACT */
-.contact{background:linear-gradient(135deg,var(--accent),#4F46E5);border-radius:24px;padding:32px;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
-@media(max-width:700px){.contact{grid-template-columns:1fr}} .contact p{opacity:.92}
-.contact a{background:#fff;color:#111827;padding:12px 16px;border-radius:999px;font-weight:700;display:inline-flex;min-height:48px;align-items:center;margin:4px 6px 4px 0}
-footer{padding:28px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-/* CHAT WIDGET */
-.chat-fab{position:fixed;right:18px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);z-index:60;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:26px;box-shadow:0 14px 30px rgba(0,0,0,.35);display:grid;place-items:center}
-.chat-fab::after{content:"1";position:absolute;top:-2px;right:-2px;background:#EF4444;color:#fff;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg)}
-.chat-panel{position:fixed;right:18px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px);z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,70vh);background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.drop-panel a{display:block;padding:10px 12px;border-radius:12px}
+.drop-panel a:hover{background:var(--lav)}
+.drop-panel a b{display:block;font-size:14.5px}
+.drop-panel a span{font-size:13px;color:var(--muted);line-height:1.4}
+.menu>a.cta-phone{background:var(--grad-btn);color:#fff!important;padding:11px 18px!important;box-shadow:0 10px 26px rgba(192,38,211,.45);white-space:nowrap}
+.burger{display:none;background:rgba(167,139,250,.14);border:1px solid var(--line-dark);border-radius:12px;width:46px;height:46px;color:#fff;font-size:20px}
+.mobile-menu{display:none;border-top:1px solid var(--line-dark);padding:10px 24px 18px;background:var(--navy)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid rgba(167,139,250,.18);font-weight:600;min-height:50px;align-items:center;color:#EDE9FE}
+@media(max-width:920px){.menu{display:none}.burger{display:grid;place-items:center}}
+
+/* ===== HERO OSCURO ===== */
+.hero{position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(820px 520px at 88% -10%,rgba(192,38,211,.5),transparent 62%),
+    radial-gradient(700px 480px at -8% 30%,rgba(37,99,235,.42),transparent 60%),
+    radial-gradient(560px 380px at 55% 115%,rgba(124,58,237,.4),transparent 65%),
+    var(--navy)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:74px 74px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 24px 92px}
+.pill{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line-dark);background:rgba(255,255,255,.06);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.22);flex:none}
+.hero h1{font-size:clamp(40px,5.4vw,68px);margin:22px 0 20px}
+.lead{font-size:18px;color:var(--muted-dark);max-width:600px;margin:0}
+.lead b{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15.5px;min-height:54px;border:1px solid transparent;text-align:center}
+.btn-primary{background:var(--grad-btn);color:#fff;box-shadow:0 14px 34px rgba(192,38,211,.45)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-outline{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.4);color:#fff}
+.btn-outline:hover{border-color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--purple)}
+.check-pills{display:flex;flex-wrap:wrap;gap:10px}
+.check-pills span{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line-dark);background:rgba(255,255,255,.05);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600}
+.check-pills i{color:var(--green);font-style:normal;font-weight:800}
+
+/* Visual del hero: arco con anillos + tarjetas flotantes (como la referencia) */
+.hero-visual{position:relative;min-height:560px}
+.arch{position:absolute;inset:0 34px 0 64px;border-radius:240px 240px 30px 30px;border:1px solid rgba(192,132,252,.5);
+  background:radial-gradient(420px 320px at 50% 18%,rgba(217,70,239,.55),transparent 65%),linear-gradient(180deg,#2A1065,#12073D 70%);
+  box-shadow:0 34px 80px rgba(124,58,237,.5),inset 0 0 60px rgba(192,38,211,.35);overflow:hidden}
+.arch::before,.arch::after{content:"";position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(216,180,254,.55)}
+.arch::before{width:330px;height:330px}
+.arch::after{width:250px;height:250px;border-style:solid;border-color:rgba(216,180,254,.35)}
+.orb{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;
+  background:var(--grad-btn);display:grid;place-items:center;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:56px;color:#fff;
+  box-shadow:0 0 0 14px rgba(192,38,211,.22),0 22px 50px rgba(192,38,211,.55)}
+.arch-name{position:absolute;left:0;right:0;top:47%;text-align:center;padding:0 20px}
+.arch-name b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:21px;display:block}
+.arch-name span{color:var(--muted-dark);font-size:14px}
+.wave{position:absolute;left:50%;top:60%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;height:34px}
+.wave i{width:5px;border-radius:99px;background:linear-gradient(180deg,#F0ABFC,#A21CAF)}
+.arch-services{position:absolute;left:26px;right:26px;bottom:36px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.arch-services span{border:1px solid rgba(216,180,254,.35);background:rgba(255,255,255,.07);backdrop-filter:blur(6px);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;text-align:center}
+.chip{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;background:rgba(18,8,54,.82);border:1px solid var(--line-dark);backdrop-filter:blur(10px);border-radius:999px;padding:9px 16px 9px 9px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.chip .ci{width:36px;height:36px;border-radius:50%;background:var(--grad-icon);display:grid;place-items:center;color:#fff;flex:none}
+.chip .ci svg{width:18px;height:18px}
+.chip b{display:block;font-size:14px;line-height:1.25}
+.chip span{font-size:12px;color:var(--muted-dark);line-height:1.25;display:block}
+.chip-a{top:7%;left:0}
+.chip-b{top:36%;right:0}
+.chip-c{bottom:33%;left:0}
+.float-card{position:absolute;z-index:3;right:0;bottom:-46px;background:rgba(18,8,54,.88);border:1px solid var(--line-dark);backdrop-filter:blur(10px);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 20px 44px rgba(0,0,0,.45);max-width:280px}
+.float-card .ci{width:38px;height:38px;border-radius:50%;background:var(--grad-icon);display:grid;place-items:center;color:#fff;flex:none}
+.float-card .ci svg{width:19px;height:19px}
+.float-card b{display:block;font-size:14.5px}
+.float-card span{font-size:12.5px;color:var(--muted-dark);line-height:1.45;display:block}
+.badge-247{position:absolute;z-index:3;top:2%;right:2%;width:96px;height:96px;border-radius:50%;border:2px dashed rgba(240,171,252,.8);background:rgba(18,8,54,.75);display:grid;place-content:center;text-align:center}
+.badge-247 b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;line-height:1}
+.badge-247 span{font-size:9.5px;letter-spacing:.18em;color:var(--muted-dark);text-transform:uppercase;margin-top:3px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;padding-top:48px}.hero-visual{max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:520px){.hero-visual{min-height:520px}.arch{inset:0 6px 0 6px}.chip b{font-size:12.5px}.chip span{font-size:11px}.chip{padding:7px 12px 7px 7px}.float-card{max-width:235px}.badge-247{width:80px;height:80px}.arch-services span{font-size:12px;padding:8px 6px}}
+
+/* Cinta magenta inclinada */
+.marquee-band{background:var(--lav);overflow:hidden;padding:6px 0 0}
+.marquee{transform:rotate(-1.1deg) scale(1.03);background:linear-gradient(92deg,#7C3AED,#C026D3 55%,#E879F9);color:#fff;overflow:hidden;box-shadow:0 16px 36px rgba(192,38,211,.35)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite;padding:13px 0}
+.marquee-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700;font-size:16.5px;white-space:nowrap}
+.marquee-track i{font-style:normal;opacity:.85;font-size:13px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ===== SECCIONES ===== */
+section{padding:76px 0}
+.band-light{background:radial-gradient(760px 420px at 8% 0%,rgba(167,139,250,.22),transparent 60%),radial-gradient(680px 400px at 96% 12%,rgba(56,189,248,.16),transparent 60%),var(--lav)}
+.band-dark{position:relative;color:#fff;overflow:hidden;
+  background:radial-gradient(820px 500px at 90% -6%,rgba(192,38,211,.48),transparent 62%),radial-gradient(680px 460px at -6% 90%,rgba(37,99,235,.4),transparent 60%),var(--navy)}
+.sec-head{max-width:840px;margin:0 auto 44px;text-align:center}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--violet);background:var(--lav2);padding:8px 18px;border-radius:999px}
+.band-dark .kicker{background:rgba(255,255,255,.07);border:1px solid var(--line-dark);color:#EDE9FE}
+.sec-head h2{font-size:clamp(31px,4.4vw,48px);margin:20px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px;margin:0}
+.band-dark .sec-head p{color:var(--muted-dark)}
+
+/* Stats: tarjetas blancas, número en degradado */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:76px}
+.stat{background:#fff;border-radius:20px;padding:26px 24px;box-shadow:var(--shadow)}
+.stat b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:34px;display:block;line-height:1.1;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:14.5px;color:var(--muted)}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}}
+
+/* Tarjetas de servicios */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #ECE8FC;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card:hover{border-color:#C4B5FD}
+.card .icon{width:52px;height:52px;border-radius:15px;background:var(--grad-icon);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(162,28,175,.35)}
+.card h3{font-size:20px}
+.card p{color:var(--muted);font-size:15px;margin:0;flex:1}
+.card ul{margin:0;padding:0;list-style:none;color:var(--ink);font-size:14.5px;font-weight:500}
+.card li{padding:4px 0 4px 28px;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;top:3px;width:19px;height:19px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font-size:11px;font-weight:800;display:grid;place-items:center}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.price{font-weight:800;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px}
+.price small{font-weight:500;color:var(--muted);font-size:13px}
+.linkbtn{background:none;border:0;color:var(--violet);font-weight:700;font-size:15px;padding:8px 0}
+.linkbtn:hover{color:var(--magenta)}
+.tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--lav2);color:var(--violet);padding:5px 12px;border-radius:999px;width:fit-content}
+/* Primera tarjeta destacada en degradado morado (elemento de la referencia) */
+.card.featured-service{grid-column:span 2;background:linear-gradient(120deg,#4C1D95,#7C3AED 55%,#A21CAF);color:#fff;border:0}
+.card.featured-service p{color:#E9D5FF}
+.card.featured-service ul{color:#fff}
+.card.featured-service li::before{border-color:#F0ABFC;color:#F0ABFC}
+.card.featured-service .tag{background:rgba(255,255,255,.18);color:#fff}
+.card.featured-service .icon{background:rgba(255,255,255,.18);box-shadow:none}
+.card.featured-service .card-foot{border-top-color:rgba(255,255,255,.28)}
+.card.featured-service .price small{color:#E9D5FF}
+.card.featured-service .linkbtn{color:#fff}
+@media(max-width:600px){.card.featured-service{grid-column:span 1}}
+
+/* Tarjetas en sección oscura */
+.band-dark .card{background:rgba(255,255,255,.05);border:1px solid var(--line-dark);box-shadow:none;backdrop-filter:blur(6px)}
+.band-dark .card p{color:var(--muted-dark)}
+.band-dark .card h3{color:#fff}
+
+/* Paquetes */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+@media(max-width:900px){.packs{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.pack{background:#fff;border:1px solid #ECE8FC;border-radius:26px;padding:32px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pack h3{font-size:22px;margin:14px 0 6px}
+.pack .desc{color:var(--muted);margin:0 0 8px}
+.pack .amount{font-size:48px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;line-height:1.05;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pack .amount small{font-size:16px;-webkit-text-fill-color:var(--muted);color:var(--muted)}
+.pack ul{list-style:none;padding:0;margin:16px 0 26px;flex:1}
+.pack li{padding:6px 0 6px 30px;position:relative;font-weight:500;font-size:15px}
+.pack li::before{content:"✓";position:absolute;left:0;top:8px;width:19px;height:19px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font-size:11px;font-weight:800;display:grid;place-items:center}
+.pack .btn{width:100%}
+.pack.featured{background:linear-gradient(155deg,#4C1D95,#7C3AED 55%,#A21CAF);color:#fff;border:0;box-shadow:0 28px 60px rgba(124,58,237,.45)}
+.pack.featured .desc{color:#E9D5FF}
+.pack.featured .amount{background:none;-webkit-background-clip:initial;color:#fff}
+.pack.featured .amount small{-webkit-text-fill-color:#E9D5FF;color:#E9D5FF}
+.pack.featured li::before{border-color:#F0ABFC;color:#F0ABFC}
+.pack.featured .tag{background:rgba(255,255,255,.2);color:#fff}
+.pack-note{text-align:center;color:var(--muted);font-size:14.5px;margin:26px auto 0;max-width:760px}
+.checks-row{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;margin:34px 0 6px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.checks-row span i{color:var(--violet);font-style:normal;margin-right:7px}
+
+/* Proceso: timeline vertical con línea en degradado */
+.steps{position:relative;max-width:1060px;margin:0 auto}
+.steps::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:3px;transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,#38BDF8,#818CF8,#C084FC,#F472B6)}
+.step{position:relative;width:calc(50% - 52px);background:#fff;border-radius:20px;padding:26px 28px;box-shadow:var(--shadow);margin-bottom:30px}
+.step:nth-child(even){margin-left:auto}
+.step::after{content:"";position:absolute;top:30px;width:18px;height:18px;border-radius:50%;background:var(--violet);border:4px solid var(--lav);box-shadow:0 0 0 2px #C4B5FD}
+.step:nth-child(odd)::after{right:-61px}
+.step:nth-child(even)::after{left:-61px}
+.step b{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:800}
+.step h3{font-size:20px;margin:7px 0 8px}
+.step p{color:var(--muted);margin:0;font-size:15px}
+@media(max-width:760px){
+  .steps::before{left:15px}
+  .step{width:auto;margin-left:46px!important}
+  .step::after{left:-40px!important;right:auto!important}
+}
+
+/* FAQ */
+.faq-list{max-width:840px;margin:0 auto}
+details{background:#fff;border:1px solid #ECE8FC;border-radius:18px;padding:4px 24px;margin-bottom:14px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;padding:18px 0;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--lav2);color:var(--violet);display:grid;place-items:center;font-size:20px;font-weight:800}
+details[open] summary::after{content:"–";background:var(--grad-icon);color:#fff}
+details p{color:var(--muted);padding-bottom:20px;margin:0}
+
+/* Contacto: panel oscuro grande redondeado */
+.contact{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:38px;padding:64px 32px;
+  background:radial-gradient(720px 420px at 50% -18%,rgba(217,70,239,.55),transparent 65%),radial-gradient(560px 360px at 4% 110%,rgba(37,99,235,.45),transparent 60%),var(--navy2)}
+.contact h2{font-size:clamp(32px,4.6vw,52px);margin:20px 0 14px}
+.contact p{color:var(--muted-dark);max-width:640px;margin:0 auto;font-size:17px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:32px 0 22px}
+.contact .small{font-size:14px}
+.contact .small b{color:#fff}
+
+footer{background:var(--navy);color:var(--muted-dark);padding:36px 0 118px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff}
+footer a:hover{color:#fff}
+
+/* ===== AGENTE FLOTANTE ===== */
+.chat-fab{position:fixed;right:20px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 20px);z-index:60;width:62px;height:62px;border-radius:50%;border:0;background:var(--grad-btn);color:#fff;box-shadow:0 16px 36px rgba(162,28,175,.55);display:grid;place-items:center}
+.chat-fab svg{width:28px;height:28px}
+.chat-fab::after{content:"1";position:absolute;top:-2px;right:-2px;background:#EF4444;color:#fff;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+.chat-panel{position:fixed;right:20px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 94px);z-index:60;width:min(384px,calc(100vw - 24px));height:min(564px,72vh);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 30px 70px rgba(7,4,35,.45)}
 .chat-panel.open{display:flex}
-.chat-head{background:linear-gradient(135deg,var(--accent),#4338CA);color:#fff;padding:16px;display:flex;gap:12px;align-items:center}
-.avatar{width:42px;height:42px;border-radius:50%;background:#fff;color:#4338CA;display:grid;place-items:center;font-weight:800}
-.chat-head b{display:block} .chat-head span{font-size:12.5px;opacity:.9}
-.chat-body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
-.msg{max-width:86%;padding:11px 13px;border-radius:16px;font-size:14.5px;line-height:1.5}
-.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
-.msg.user{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
-.quick button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 11px;font-size:13px;font-weight:600;min-height:38px}
-.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
-.chat-input input{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:0 14px;min-height:46px;font-size:15px}
-.chat-input button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:700}
-.typing{font-size:13px;color:var(--muted);padding:0 14px 8px;display:none}
+.chat-head{background:linear-gradient(120deg,#4C1D95,#A21CAF);color:#fff;padding:16px;display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--purple);display:grid;place-items:center;font-weight:800;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px;flex:none}
+.chat-head b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.chat-head span{font-size:12.5px;opacity:.92}
+.chat-close{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:38px;height:38px;min-height:38px;flex:none}
+.chat-body{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--lav)}
+.msg{max-width:87%;padding:11px 14px;border-radius:17px;font-size:14.5px;line-height:1.55;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.user{background:var(--grad-btn);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:11px 12px;border-top:1px solid var(--line);background:#fff}
+.quick button{border:1.5px solid #C4B5FD;background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;min-height:38px}
+.quick button:hover{border-color:var(--violet);color:var(--violet)}
+.chat-input{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line);background:#fff}
+.chat-input input{flex:1;min-width:0;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 16px;min-height:47px;font-size:15px;font-family:inherit}
+.chat-input button{background:var(--grad-btn);color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700}
+.typing{font-size:13px;color:var(--muted);padding:0 16px 9px;display:none;background:var(--lav)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#inicio"><span class="logo-mark">X</span><span>Xero Studio<small>Solutions · Agencia</small></span></a>
+    <a class="logo" href="#inicio">Xero Studio<small>Solutions</small></a>
     <nav class="menu" aria-label="Principal">
       <a href="#inicio">Inicio</a>
       <div class="dropdown">
         <button class="dropbtn" aria-haspopup="true">Servicios ▾</button>
         <div class="drop-panel">
-          <a href="#servicios" data-ask="voz"><span>🎙️</span><span><b>Agente de Voz IA</b><span>Atiende llamadas, reserva y toma pedidos 24/7</span></span></a>
-          <a href="#servicios" data-ask="chat"><span>💬</span><span><b>Agente de Chat</b><span>Web, WhatsApp, Instagram y Facebook</span></span></a>
-          <a href="#servicios" data-ask="ghl"><span>⚡</span><span><b>GoHighLevel · CRM</b><span>Todo tu negocio en una sola plataforma</span></span></a>
-          <a href="#servicios" data-ask="web"><span>🌐</span><span><b>Creación de Páginas Web</b><span>$997 + $97/mes con CRM incluido</span></span></a>
-          <a href="#servicios" data-ask="tienda"><span>🛒</span><span><b>Tienda Online Wix</b><span>Vende directo, sin comisiones del 25–30%</span></span></a>
-          <a href="#servicios" data-ask="reviews"><span>⭐</span><span><b>Google Reviews</b><span>Reputación y reseñas automáticas</span></span></a>
-          <a href="#servicios" data-ask="redes"><span>📱</span><span><b>Manejo de Redes Sociales</b><span>Contenido constante para tu negocio</span></span></a>
-          <a href="#servicios" data-ask="posters"><span>🎨</span><span><b>Posters para Redes</b><span>Diseños listos para publicar</span></span></a>
+          <a href="#servicios" data-ask="voz"><b>Agente de Voz IA</b><span>Atiende llamadas, reserva y toma pedidos 24/7</span></a>
+          <a href="#servicios" data-ask="chat"><b>Agente de Chat</b><span>Web, WhatsApp, Instagram y Facebook</span></a>
+          <a href="#servicios" data-ask="ghl"><b>GoHighLevel · CRM</b><span>Todo tu negocio en una sola plataforma</span></a>
+          <a href="#servicios" data-ask="web"><b>Creación de Páginas Web</b><span>$997 + $97/mes con CRM incluido</span></a>
+          <a href="#servicios" data-ask="tienda"><b>Tienda Online Wix</b><span>Vende directo, sin comisiones del 25–30%</span></a>
+          <a href="#servicios" data-ask="reviews"><b>Google Reviews</b><span>Reputación y reseñas automáticas</span></a>
+          <a href="#servicios" data-ask="redes"><b>Manejo de Redes Sociales</b><span>Contenido constante para tu negocio</span></a>
+          <a href="#servicios" data-ask="posters"><b>Posters para Redes</b><span>Diseños listos para publicar</span></a>
         </div>
       </div>
       <a href="#paquetes">Paquetes</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#faq">Preguntas</a>
-      <a class="cta-phone" href="tel:+17816507411">📞 +1 781 650 7411</a>
+      <a class="cta-phone" href="tel:+17816507411">+1 781 650 7411</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#servicios">🎙️ Agente de Voz IA <span>›</span></a>
-    <a href="#servicios">💬 Agente de Chat <span>›</span></a>
-    <a href="#servicios">⚡ GoHighLevel · CRM <span>›</span></a>
-    <a href="#servicios">🌐 Páginas Web <span>›</span></a>
-    <a href="#servicios">🛒 Tienda Online Wix <span>›</span></a>
-    <a href="#servicios">⭐ Google Reviews <span>›</span></a>
-    <a href="#servicios">📱 Redes Sociales <span>›</span></a>
-    <a href="#servicios">🎨 Posters para Redes <span>›</span></a>
-    <a href="#paquetes">💲 Paquetes y precios <span>›</span></a>
-    <a href="#contacto">✉️ Contacto <span>›</span></a>
+    <a href="#servicios">Agente de Voz IA <span>›</span></a>
+    <a href="#servicios">Agente de Chat <span>›</span></a>
+    <a href="#servicios">GoHighLevel · CRM <span>›</span></a>
+    <a href="#servicios">Páginas Web <span>›</span></a>
+    <a href="#servicios">Tienda Online Wix <span>›</span></a>
+    <a href="#servicios">Google Reviews <span>›</span></a>
+    <a href="#servicios">Redes Sociales <span>›</span></a>
+    <a href="#servicios">Posters para Redes <span>›</span></a>
+    <a href="#paquetes">Paquetes y precios <span>›</span></a>
+    <a href="#contacto">Contacto <span>›</span></a>
   </div>
 </header>
 
 <main id="inicio">
-  <div class="wrap hero">
-    <span class="pill"><span class="dot"></span> Agencia de automatización e IA · Miami, FL</span>
-    <h1>Tu negocio atendido, vendiendo y creciendo — <em>incluso cuando no estás.</em></h1>
-    <p class="lead">Xero Studio Solutions reúne en un solo lugar tu página web, tu CRM, tus agentes de voz y chat con IA, tu tienda online, tus redes sociales y tu reputación en Google. Una sola agencia, un solo sistema, cero llamadas perdidas.</p>
-    <div class="hero-actions">
-      <a class="btn btn-wa" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Xero%20Studio%20Solutions" target="_blank" rel="noopener">Hablar por WhatsApp</a>
-      <a class="btn btn-primary" href="#servicios">Ver todos los servicios</a>
-      <button class="btn btn-ghost" id="heroChatBtn">Probar el agente de la página →</button>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Agencia de automatización e IA · Miami, FL</span>
+        <h1>Tu negocio atendido, vendiendo y creciendo — <em class="grad">incluso cuando no estás.</em></h1>
+        <p class="lead">Xero Studio Solutions reúne en un solo lugar tu página web, tu CRM, tus <b>agentes de voz y chat con IA</b>, tu tienda online, tus redes sociales y tu reputación en Google. <b>Una sola agencia, un solo sistema, cero llamadas perdidas.</b></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Xero%20Studio%20Solutions" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+          <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+          <button class="btn btn-outline" id="heroChatBtn">Probar el agente de la página →</button>
+        </div>
+        <div class="check-pills">
+          <span><i>✓</i> Atención IA 24/7</span>
+          <span><i>✓</i> 8 servicios integrados</span>
+          <span><i>✓</i> Instalación gratis</span>
+          <span><i>✓</i> Sin pago inicial</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="arch">
+          <div class="orb">X</div>
+          <div class="arch-name"><b>Agente principal · Xero Studio</b><span>“Hola, ¿en qué puedo ayudarte hoy?”</span></div>
+          <div class="wave"><i style="height:10px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:30px"></i><i style="height:14px"></i></div>
+          <div class="arch-services">
+            <span>Agente de voz</span><span>Agente de chat</span>
+            <span>CRM GoHighLevel</span><span>Página web</span>
+            <span>Tienda online</span><span>Google Reviews</span>
+          </div>
+        </div>
+        <div class="chip chip-a"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span><b>Multilenguaje</b><span>en la misma llamada</span></span></div>
+        <div class="badge-247"><b>24/7</b><span>Sin buzón</span></div>
+        <div class="chip chip-b"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>Reservas y citas</b><span>verifica disponibilidad</span></span></div>
+        <div class="chip chip-c"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Chat y WhatsApp</b><span>y SMS de confirmación</span></span></div>
+        <div class="float-card"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Reserva confirmada</b><span>Viernes 7:00 p. m. · Terraza · 4 personas · SMS enviado</span></span></div>
+      </div>
     </div>
+  </div>
+
+  <!-- Cinta inclinada -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="band-light"><div class="wrap">
     <div class="stats">
       <div class="stat"><b>24/7</b><span>Atención con agentes de IA, sin horarios</span></div>
       <div class="stat"><b>8 servicios</b><span>Integrados en una sola plataforma</span></div>
       <div class="stat"><b>$0</b><span>Instalación y pago inicial en paquetes</span></div>
       <div class="stat"><b>1 número</b><span>+1 781 650 7411 para todo</span></div>
     </div>
-  </div>
-
-  <section id="servicios"><div class="wrap">
-    <div class="sec-head"><div class="kicker">Todos los servicios · Un solo menú</div><h2>Todo lo que tu negocio necesita, en un solo lugar</h2><p>Antes el agente de voz era la página principal. Ahora es un servicio más dentro de la agencia — junto a los otros siete. Toca “Preguntar al agente” en cualquier tarjeta y el asistente flotante te responde al instante.</p></div>
+    <div class="sec-head">
+      <span class="kicker">Todos los servicios · Un solo menú</span>
+      <h2>Todo lo que tu negocio necesita, <em class="grad">en un solo lugar</em></h2>
+      <p>Antes el agente de voz era la página principal. Ahora es un servicio más dentro de la agencia — junto a los otros siete. Toca “Preguntar al agente” en cualquier tarjeta y el asistente flotante te responde al instante.</p>
+    </div>
     <div class="grid" id="serviceGrid"></div>
   </div></section>
 
-  <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-    <div class="sec-head"><div class="kicker">Plataforma central</div><h2>Todo conectado con GoHighLevel</h2><p>Los ocho servicios no trabajan sueltos: comparten el mismo CRM. Un cliente que entra por tu web, llama por teléfono o escribe por Instagram queda en el mismo historial, con seguimiento automático por SMS y email.</p></div>
-    <div class="grid">
-      <div class="card"><div class="icon">👥</div><h3>CRM y contactos</h3><p>Historial completo de cada cliente: llamadas, chats, pedidos, citas y pagos en una sola ficha.</p></div>
-      <div class="card"><div class="icon">🔁</div><h3>Automatizaciones</h3><p>Recordatorios, campañas de reactivación, petición de reseñas y seguimiento sin trabajo manual.</p></div>
-      <div class="card"><div class="icon">📅</div><h3>Citas y reservas</h3><p>Calendarios conectados con tus agentes: lo que se agenda por voz o chat aparece al instante.</p></div>
-      <div class="card"><div class="icon">💳</div><h3>Pagos y facturas</h3><p>Links de pago por SMS, facturas y cobros integrados con tu operación diaria.</p></div>
-      <div class="card"><div class="icon">📲</div><h3>App móvil</h3><p>Controla conversaciones, citas y ventas desde tu teléfono, estés donde estés.</p></div>
-      <div class="card"><div class="icon">📈</div><h3>Reportes claros</h3><p>Cuántas llamadas atendió la IA, cuántas citas generó y cuánto vendiste, sin planillas.</p></div>
+  <!-- PLATAFORMA -->
+  <section class="band-dark"><div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Plataforma central</span>
+      <h2>Todo conectado con <em class="grad">GoHighLevel</em></h2>
+      <p>Los ocho servicios no trabajan sueltos: comparten el mismo CRM. Un cliente que entra por tu web, llama por teléfono o escribe por Instagram queda en el mismo historial, con seguimiento automático por SMS y email.</p>
     </div>
+    <div class="grid" id="platformGrid"></div>
   </div></section>
 
-  <section id="paquetes"><div class="wrap">
-    <div class="sec-head"><div class="kicker">Paquetes mensuales</div><h2>Precios claros, sin pago inicial</h2><p>Instalación gratis y sin pago por adelantado en los tres paquetes. La página web se contrata aparte: $997 + $97/mes con CRM.</p></div>
+  <!-- PAQUETES -->
+  <section id="paquetes" class="band-light"><div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Paquetes mensuales</span>
+      <h2>Precios claros, <em class="grad">sin pago inicial</em></h2>
+      <p>Instalación gratis y sin pago por adelantado en los tres paquetes. La página web se contrata aparte: $997 + $97/mes con CRM.</p>
+    </div>
     <div class="packs">
-      <article class="pack"><h3>Esencial</h3><div class="amount">$497<small style="font-size:16px;color:var(--muted)">/mes</small></div><p style="color:var(--muted)">La base digital de tu negocio, ordenada y automática.</p><ul><li>CRM GoHighLevel completo</li><li>Página web y formularios</li><li>Citas, recordatorios y campañas</li><li>Google Reviews automático</li><li>Soporte de la agencia</li></ul><a class="btn btn-ghost" style="width:100%" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Esencial%20%24497" target="_blank" rel="noopener">Elegir Esencial</a></article>
-      <article class="pack featured"><span class="badge">RECOMENDADO</span><h3>Completo</h3><div class="amount">$697<small style="font-size:16px;color:var(--muted)">/mes</small></div><p style="color:var(--muted)">Con agentes de IA que atienden y venden por ti.</p><ul><li>Todo lo del Esencial</li><li><b>Agente de voz IA + agente de chat</b></li><li>SMS y WhatsApp automáticos</li><li>Reservas, pedidos y seguimiento</li><li>Reactivación de clientes</li></ul><a class="btn btn-primary" style="width:100%" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Completo%20%24697" target="_blank" rel="noopener">Elegir Completo</a></article>
-      <article class="pack"><h3>Premium</h3><div class="amount">$997<small style="font-size:16px;color:var(--muted)">/mes</small></div><p style="color:var(--muted)">Marketing gestionado y mayor volumen de voz.</p><ul><li>Todo lo del Completo</li><li>Marketing gestionado por la agencia</li><li>Programa de lealtad</li><li>Mayor volumen de minutos de voz</li><li>Redes sociales y posters incluidos</li></ul><a class="btn btn-ghost" style="width:100%" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Premium%20%24997" target="_blank" rel="noopener">Elegir Premium</a></article>
+      <article class="pack">
+        <span class="tag">Paquete</span><h3>Esencial</h3>
+        <div class="amount">$497<small>/mes</small></div>
+        <p class="desc">La base digital de tu negocio, ordenada y automática.</p>
+        <ul><li>CRM GoHighLevel completo</li><li>Página web y formularios</li><li>Citas, recordatorios y campañas</li><li>Google Reviews automático</li><li>Soporte de la agencia</li></ul>
+        <a class="btn btn-dark" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Esencial%20%24497" target="_blank" rel="noopener">Elegir Esencial</a>
+      </article>
+      <article class="pack featured">
+        <span class="tag">Recomendado</span><h3>Completo</h3>
+        <div class="amount">$697<small>/mes</small></div>
+        <p class="desc">Con agentes de IA que atienden y venden por ti.</p>
+        <ul><li>Todo lo del Esencial</li><li><b>Agente de voz IA + agente de chat</b></li><li>SMS y WhatsApp automáticos</li><li>Reservas, pedidos y seguimiento</li><li>Reactivación de clientes</li></ul>
+        <a class="btn btn-white" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Completo%20%24697" target="_blank" rel="noopener">Elegir Completo</a>
+      </article>
+      <article class="pack">
+        <span class="tag">Paquete</span><h3>Premium</h3>
+        <div class="amount">$997<small>/mes</small></div>
+        <p class="desc">Marketing gestionado y mayor volumen de voz.</p>
+        <ul><li>Todo lo del Completo</li><li>Marketing gestionado por la agencia</li><li>Programa de lealtad</li><li>Mayor volumen de minutos de voz</li><li>Redes sociales y posters incluidos</li></ul>
+        <a class="btn btn-dark" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Premium%20%24997" target="_blank" rel="noopener">Elegir Premium</a>
+      </article>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin-top:14px">También por separado: agente de voz desde $97/mes (solo voz) y $297/mes el agente telefónico para restaurantes · Página web $997 + $97/mes. Pregunta al agente flotante por cualquier precio.</p>
+    <div class="checks-row">
+      <span><i>✓</i>Instalación gratis</span>
+      <span><i>✓</i>Sin pago por adelantado</span>
+      <span><i>✓</i>Página web $997 + $97/mes</span>
+    </div>
+    <p class="pack-note">También por separado: agente de voz desde $97/mes (solo voz) y $297/mes el agente telefónico para restaurantes · Página web $997 + $97/mes. Pregunta al agente flotante por cualquier precio.</p>
   </div></section>
 
-  <section id="proceso" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-    <div class="sec-head"><div class="kicker">Cómo trabajamos</div><h2>De la llamada inicial a tu sistema funcionando</h2></div>
+  <!-- PROCESO -->
+  <section id="proceso" class="band-light" style="padding-top:8px"><div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Cómo trabajamos</span>
+      <h2>De la llamada inicial a tu sistema <em class="grad">funcionando</em></h2>
+    </div>
     <div class="steps">
-      <div class="step"><b>01</b><h3>Conversamos</h3><p style="color:var(--muted)">Entendemos tu negocio, tus servicios y qué quieres automatizar primero.</p></div>
-      <div class="step"><b>02</b><h3>Construimos</h3><p style="color:var(--muted)">Montamos web, CRM, agentes y automatizaciones con tu información real.</p></div>
-      <div class="step"><b>03</b><h3>Probamos contigo</h3><p style="color:var(--muted)">Llamadas y chats de prueba hasta que todo responda como tu negocio.</p></div>
-      <div class="step"><b>04</b><h3>Queda activo</h3><p style="color:var(--muted)">Tu sistema atiende 24/7 y nosotros lo seguimos ajustando contigo.</p></div>
+      <div class="step"><b>Paso 01</b><h3>Conversamos</h3><p>Entendemos tu negocio, tus servicios y qué quieres automatizar primero.</p></div>
+      <div class="step"><b>Paso 02</b><h3>Construimos</h3><p>Montamos web, CRM, agentes y automatizaciones con tu información real.</p></div>
+      <div class="step"><b>Paso 03</b><h3>Probamos contigo</h3><p>Llamadas y chats de prueba hasta que todo responda como tu negocio.</p></div>
+      <div class="step"><b>Paso 04</b><h3>Queda activo</h3><p>Tu sistema atiende 24/7 y nosotros lo seguimos ajustando contigo.</p></div>
     </div>
   </div></section>
 
-  <section id="faq"><div class="wrap">
-    <div class="sec-head"><div class="kicker">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
-    <details><summary>¿El agente de voz reemplaza a mi personal?</summary><p>No. Atiende lo repetitivo — horarios, reservas, pedidos, preguntas frecuentes — y transfiere a una persona cuando hace falta. Tu equipo se enfoca en atender al cliente que ya está en el local.</p></details>
-    <details><summary>¿Necesito cambiar mi número de teléfono?</summary><p>No necesariamente. Se puede trabajar con un número de la agencia conectado a tu sistema y desviar o integrar tu línea actual según tu caso.</p></details>
-    <details><summary>¿Hay pago inicial o contrato largo?</summary><p>Los paquetes mensuales tienen instalación gratis y sin pago por adelantado. La página web es $997 + $97/mes.</p></details>
-    <details><summary>¿El agente de chat de esta página es el mismo que venden?</summary><p>Es la misma idea: el asistente flotante de esta página responde desde la base de conocimiento de la agencia — servicios, precios y contacto. El que instalamos en tu negocio se entrena con tu menú, tus precios y tus reglas.</p></details>
+  <!-- FAQ -->
+  <section id="faq" class="band-light" style="padding-top:8px"><div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2>Lo que más <em class="grad">nos preguntan</em></h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>¿El agente de voz reemplaza a mi personal?</summary><p>No. Atiende lo repetitivo — horarios, reservas, pedidos, preguntas frecuentes — y transfiere a una persona cuando hace falta. Tu equipo se enfoca en atender al cliente que ya está en el local.</p></details>
+      <details><summary>¿Necesito cambiar mi número de teléfono?</summary><p>No necesariamente. Se puede trabajar con un número de la agencia conectado a tu sistema y desviar o integrar tu línea actual según tu caso.</p></details>
+      <details><summary>¿Hay pago inicial o contrato largo?</summary><p>Los paquetes mensuales tienen instalación gratis y sin pago por adelantado. La página web es $997 + $97/mes.</p></details>
+      <details><summary>¿El agente de chat de esta página es el mismo que venden?</summary><p>Es la misma idea: el asistente flotante de esta página responde desde la base de conocimiento de la agencia — servicios, precios y contacto. El que instalamos en tu negocio se entrena con tu menú, tus precios y tus reglas.</p></details>
+    </div>
   </div></section>
 
-  <section id="contacto"><div class="wrap">
+  <!-- CONTACTO -->
+  <section id="contacto" class="band-light" style="padding-top:8px"><div class="wrap">
     <div class="contact">
-      <div><h2 style="font-size:32px">Hablemos de tu negocio</h2><p>Cuéntanos qué vendes y qué te quita más tiempo. Te decimos qué automatizar primero y cuánto cuesta — sin compromiso.</p><p style="font-size:14px">📍 Agencia digital · Atención en español e inglés<br>🌐 xerostudiosolutions.com</p></div>
-      <div>
-        <a href="tel:+17816507411">📞 +1 781 650 7411</a>
-        <a href="mailto:agency@xerostudiosolutions.com">✉️ agency@xerostudiosolutions.com</a>
-        <a href="https://wa.me/17816507411" target="_blank" rel="noopener">💬 WhatsApp directo</a>
-        <p style="font-size:13.5px;margin-top:12px">¿Prefieres escribir aquí mismo? Abre el agente flotante 💬 de la esquina y pregúntale lo que sea sobre los servicios.</p>
+      <span class="pill"><span class="dot"></span> Demo en vivo · Sin compromiso</span>
+      <h2>Hablemos de <em class="grad">tu negocio</em></h2>
+      <p>Cuéntanos qué vendes y qué te quita más tiempo. Te decimos qué automatizar primero y cuánto cuesta — sin compromiso.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://wa.me/17816507411" target="_blank" rel="noopener">WhatsApp directo</a>
+        <a class="btn btn-white" href="tel:+17816507411">+1 781 650 7411</a>
+        <a class="btn btn-outline" href="mailto:agency@xerostudiosolutions.com">agency@xerostudiosolutions.com</a>
       </div>
+      <p class="small">Agencia digital · Atención en español e inglés · <b>xerostudiosolutions.com</b><br>¿Prefieres escribir aquí mismo? Abre el agente flotante de la esquina y pregúntale lo que sea sobre los servicios.</p>
     </div>
   </div></section>
 </main>
 
-<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between"><span>© 2026 Xero Studio Solutions · agency@xerostudiosolutions.com · +1 781 650 7411</span><span><a href="#servicios">Servicios</a> · <a href="#paquetes">Paquetes</a> · <a href="#inicio">Volver arriba ↑</a></span></div></footer>
+<footer><div class="wrap">
+  <a class="logo" href="#inicio">Xero Studio<small>Solutions</small></a>
+  <span>© 2026 Xero Studio Solutions · agency@xerostudiosolutions.com · +1 781 650 7411</span>
+  <span><a href="#servicios">Servicios</a> · <a href="#paquetes">Paquetes</a> · <a href="#inicio">Volver arriba ↑</a></span>
+</div></footer>
 
 <!-- AGENTE PRINCIPAL — widget flotante con base de conocimiento de la agencia -->
-<button class="chat-fab" id="chatFab" aria-label="Abrir agente de Xero Studio Solutions">💬</button>
+<button class="chat-fab" id="chatFab" aria-label="Abrir agente de Xero Studio Solutions">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Agente principal de Xero Studio Solutions">
-  <div class="chat-head"><div class="avatar">X</div><div style="flex:1"><b>Agente de Xero Studio</b><span>● En línea · Responde al instante</span></div><button id="chatClose" style="background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:38px;height:38px" aria-label="Cerrar chat">✕</button></div>
+  <div class="chat-head"><div class="avatar">X</div><div style="flex:1"><b>Agente de Xero Studio</b><span>● En línea · Responde al instante</span></div><button class="chat-close" id="chatClose" aria-label="Cerrar chat">✕</button></div>
   <div class="chat-body" id="chatBody"></div>
   <div class="typing" id="typing">El agente está escribiendo…</div>
   <div class="quick" id="quickRow">
-    <button data-q="precios">💲 Precios</button>
-    <button data-q="voz">🎙️ Agente de voz</button>
-    <button data-q="web">🌐 Páginas web</button>
-    <button data-q="reviews">⭐ Google Reviews</button>
-    <button data-q="contacto">📞 Contacto</button>
+    <button data-q="precios">Precios</button>
+    <button data-q="voz">Agente de voz</button>
+    <button data-q="web">Páginas web</button>
+    <button data-q="reviews">Google Reviews</button>
+    <button data-q="contacto">Contacto</button>
   </div>
   <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Pregunta por cualquier servicio…" autocomplete="off"/><button type="submit">Enviar</button></form>
 </div>
 
 <script>
+function icon(inner){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'}
+var ICONS={
+  voz:icon('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>'),
+  chat:icon('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+  ghl:icon('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'),
+  web:icon('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/>'),
+  tienda:icon('<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>'),
+  reviews:icon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
+  redes:icon('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'),
+  posters:icon('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'),
+  users:icon('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  refresh:icon('<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>'),
+  calendar:icon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  card:icon('<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>'),
+  phone:icon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'),
+  chart:icon('<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>')
+};
 var SERVICES=[
- {key:"voz",icon:"🎙️",tag:"Servicio · Antes página principal",title:"Agente de Voz IA",desc:"Contesta tus llamadas 24/7 en español e inglés, reserva mesas y citas, toma pedidos y los deja en tu CRM.",bullets:["Reservas y citas en tiempo real","Pedidos con link de pago por SMS","Transfiere a una persona si lo piden"],price:"desde $297",per:"/mes restaurantes"},
- {key:"chat",icon:"💬",tag:"Servicio",title:"Agente de Chat IA",desc:"El mismo cerebro en tu web, WhatsApp, Instagram y Facebook: responde, agenda y captura clientes sin que muevas un dedo.",bullets:["Widget flotante como el de esta página","Entrenado con tu negocio","Escala a humano cuando hace falta"],price:"Incluido",per:"en Completo"},
- {key:"ghl",icon:"⚡",tag:"Plataforma central",title:"GoHighLevel · CRM Todo en Uno",desc:"CRM, citas, campañas, pagos, reseñas y automatizaciones en una sola plataforma que conecta todos los servicios.",bullets:["Contactos e historial unificado","Campañas SMS y email","App móvil para tu negocio"],price:"Incluido",per:"en paquetes"},
- {key:"web",icon:"🌐",tag:"Servicio",title:"Creación de Páginas Web",desc:"Web personalizada para tu negocio, rápida, en español e inglés, conectada a tu CRM y a tus agentes desde el día uno.",bullets:["Diseño a la medida de tu marca","Formularios y chat integrados","Lista para Google"],price:"$997",per:"+ $97/mes"},
- {key:"tienda",icon:"🛒",tag:"Servicio",title:"Tienda Online en Wix",desc:"Vende directo desde tu propia tienda conectada al CRM y deja de pagar el 25–30% de comisión a las apps de delivery.",bullets:["Catálogo y pagos online","Pedidos directos sin intermediarios","Clientes guardados en tu CRM"],price:"Cotizar",per:"según catálogo"},
- {key:"reviews",icon:"⭐",tag:"Servicio",title:"Google Reviews y Reputación",desc:"Petición automática de reseñas después de cada servicio, respuesta asistida y alerta inmediata si entra una reseña negativa.",bullets:["Más reseñas de 5 estrellas","Respuesta rápida y profesional","Tu nota de Google subiendo mes a mes"],price:"Incluido",per:"en paquetes"},
- {key:"redes",icon:"📱",tag:"Servicio",title:"Manejo de Redes Sociales",desc:"Calendario de contenido, publicación constante y diseño alineado a tu marca para que tus redes nunca queden abandonadas.",bullets:["Calendario semanal de contenido","Facebook, Instagram y más","Textos listos y programados"],price:"Incluido",per:"en Premium"},
- {key:"posters",icon:"🎨",tag:"Servicio",title:"Posters para Redes Sociales",desc:"Diseños en los formatos correctos de cada red — cuadrado, historia y vertical — listos para publicar y vender.",bullets:["Formatos 1:1, 9:16 y vertical","Promos, menú y anuncios","Entrega lista para publicar"],price:"Cotizar",per:"por paquete"}
+ {key:"voz",tag:"Servicio · Antes página principal",title:"Agente de Voz IA",desc:"Contesta tus llamadas 24/7 en español e inglés, reserva mesas y citas, toma pedidos y los deja en tu CRM.",bullets:["Reservas y citas en tiempo real","Pedidos con link de pago por SMS","Transfiere a una persona si lo piden"],price:"desde $297",per:"/mes restaurantes"},
+ {key:"chat",tag:"Servicio",title:"Agente de Chat IA",desc:"El mismo cerebro en tu web, WhatsApp, Instagram y Facebook: responde, agenda y captura clientes sin que muevas un dedo.",bullets:["Widget flotante como el de esta página","Entrenado con tu negocio","Escala a humano cuando hace falta"],price:"Incluido",per:"en Completo"},
+ {key:"ghl",tag:"Plataforma central",title:"GoHighLevel · CRM Todo en Uno",desc:"CRM, citas, campañas, pagos, reseñas y automatizaciones en una sola plataforma que conecta todos los servicios.",bullets:["Contactos e historial unificado","Campañas SMS y email","App móvil para tu negocio"],price:"Incluido",per:"en paquetes"},
+ {key:"web",tag:"Servicio",title:"Creación de Páginas Web",desc:"Web personalizada para tu negocio, rápida, en español e inglés, conectada a tu CRM y a tus agentes desde el día uno.",bullets:["Diseño a la medida de tu marca","Formularios y chat integrados","Lista para Google"],price:"$997",per:"+ $97/mes"},
+ {key:"tienda",tag:"Servicio",title:"Tienda Online en Wix",desc:"Vende directo desde tu propia tienda conectada al CRM y deja de pagar el 25–30% de comisión a las apps de delivery.",bullets:["Catálogo y pagos online","Pedidos directos sin intermediarios","Clientes guardados en tu CRM"],price:"Cotizar",per:"según catálogo"},
+ {key:"reviews",tag:"Servicio",title:"Google Reviews y Reputación",desc:"Petición automática de reseñas después de cada servicio, respuesta asistida y alerta inmediata si entra una reseña negativa.",bullets:["Más reseñas de 5 estrellas","Respuesta rápida y profesional","Tu nota de Google subiendo mes a mes"],price:"Incluido",per:"en paquetes"},
+ {key:"redes",tag:"Servicio",title:"Manejo de Redes Sociales",desc:"Calendario de contenido, publicación constante y diseño alineado a tu marca para que tus redes nunca queden abandonadas.",bullets:["Calendario semanal de contenido","Facebook, Instagram y más","Textos listos y programados"],price:"Incluido",per:"en Premium"},
+ {key:"posters",tag:"Servicio",title:"Posters para Redes Sociales",desc:"Diseños en los formatos correctos de cada red — cuadrado, historia y vertical — listos para publicar y vender.",bullets:["Formatos 1:1, 9:16 y vertical","Promos, menú y anuncios","Entrega lista para publicar"],price:"Cotizar",per:"por paquete"}
 ];
 var grid=document.getElementById('serviceGrid');
-SERVICES.forEach(function(s){
-  var el=document.createElement('article'); el.className='card';
-  el.innerHTML='<div class="icon">'+s.icon+'</div><span class="tag">'+s.tag+'</span><h3>'+s.title+'</h3><p>'+s.desc+'</p><ul>'+s.bullets.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul><div class="card-foot"><span class="price">'+s.price+' <small>'+s.per+'</small></span><button class="linkbtn" data-ask="'+s.key+'">Preguntar al agente →</button></div>';
+SERVICES.forEach(function(s,i){
+  var el=document.createElement('article'); el.className='card'+(i===0?' featured-service':'');
+  el.innerHTML='<div class="icon">'+ICONS[s.key]+'</div><span class="tag">'+s.tag+'</span><h3>'+s.title+'</h3><p>'+s.desc+'</p><ul>'+s.bullets.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul><div class="card-foot"><span class="price">'+s.price+' <small>'+s.per+'</small></span><button class="linkbtn" data-ask="'+s.key+'">Preguntar al agente →</button></div>';
   grid.appendChild(el);
 });
+var PLATFORM=[
+ {icon:"users",title:"CRM y contactos",desc:"Historial completo de cada cliente: llamadas, chats, pedidos, citas y pagos en una sola ficha."},
+ {icon:"refresh",title:"Automatizaciones",desc:"Recordatorios, campañas de reactivación, petición de reseñas y seguimiento sin trabajo manual."},
+ {icon:"calendar",title:"Citas y reservas",desc:"Calendarios conectados con tus agentes: lo que se agenda por voz o chat aparece al instante."},
+ {icon:"card",title:"Pagos y facturas",desc:"Links de pago por SMS, facturas y cobros integrados con tu operación diaria."},
+ {icon:"phone",title:"App móvil",desc:"Controla conversaciones, citas y ventas desde tu teléfono, estés donde estés."},
+ {icon:"chart",title:"Reportes claros",desc:"Cuántas llamadas atendió la IA, cuántas citas generó y cuánto vendiste, sin planillas."}
+];
+var pgrid=document.getElementById('platformGrid');
+PLATFORM.forEach(function(p){
+  var el=document.createElement('div'); el.className='card';
+  el.innerHTML='<div class="icon">'+ICONS[p.icon]+'</div><h3>'+p.title+'</h3><p>'+p.desc+'</p>';
+  pgrid.appendChild(el);
+});
+/* CINTA INCLINADA */
+var words=["Restaurantes","Talleres de autos","Panaderías y cafés","Clínicas y servicios","Salones de belleza","Reservas 24/7","Multilenguaje","Tienda online","Google Reviews","Redes sociales"];
+var track=document.getElementById('marqueeTrack'), seq='';
+for(var r=0;r<2;r++){ words.forEach(function(w){ seq+='<span>'+w+' <i>✦</i></span>'; }); }
+track.innerHTML=seq;
 /* MENU MOVIL */
 var burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
-burger.addEventListener('click',function(){mm.classList.toggle('open')});
-mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open')})});
+burger.addEventListener('click',function(){var open=mm.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false')});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
 /* ===== AGENTE PRINCIPAL — base de conocimiento ===== */
 var KB=[
  {k:["precio","cuesta","cuanto","paquete","plan","mensual","cobran"],a:"Nuestros paquetes mensuales (instalación gratis, sin pago inicial):\n• Esencial $497/mes — CRM, web, citas y Google Reviews.\n• Completo $697/mes — todo lo anterior + agente de voz y agente de chat con IA. Es el recomendado.\n• Premium $997/mes — marketing gestionado, lealtad y más minutos de voz.\nPor separado: página web $997 + $97/mes. ¿Quieres que te recomiende uno según tu negocio?"},
