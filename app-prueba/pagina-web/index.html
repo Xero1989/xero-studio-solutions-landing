@@ -197,14 +197,16 @@ La landing debe incluir:
 3. Horarios y dirección con mapa o enlace de cómo llegar.
 4. SU PROPIO formulario de contacto incrustado en la landing, conectado al CRM, para que cada envío cree el contacto del cliente en su subcuenta. IMPORTANTE: crea un formulario NUEVO para este cliente; no reutilices el formulario de Xero ni el de ningún otro cliente.
 5. SU PROPIO calendario de citas incrustado en la landing, para agendar directamente desde la página. IMPORTANTE: crea un calendario NUEVO para este cliente, con sus horarios (${d.horarios}); no reutilices el calendario de Xero ni el de ningún otro cliente.
-6. Diseño móvil primero, rápido, con llamada a la acción visible en cada sección.
+6. WIDGET FLOTANTE DEL AGENTE DE CHAT de este cliente: deja el espacio y el código del widget como ícono flotante de chat en la esquina inferior, visible en toda la landing. Es el asistente personalizado de esta página, creado con la información de este negocio; se le asigna un widget NUEVO creado para este cliente, sin reutilizar el de Xero ni el de otro cliente.
+7. Diseño móvil primero, rápido, con llamada a la acción visible en cada sección.
 
 PASOS PARA PUBLICARLA:
 1. Pegar este prompt en AI Studio y generar la landing.
 2. Revisar textos, fotos y colores.
 3. Crear el formulario de contacto NUEVO de este cliente y conectarlo en la landing (verificar que el envío entra al CRM).
 4. Crear el calendario NUEVO de este cliente e incrustarlo en la landing.
-5. Publicar y enviar al cliente el enlace de vista previa para su aprobación; al aprobar, conectar su dominio propio.`;
+5. Crear el widget de chat NUEVO para este cliente, asignarle su agente de chat personalizado (el ID llega en el resultado/correo) y pegar el código del widget en la landing de AI Studio como ícono flotante, antes de publicar.
+6. Publicar y enviar al cliente el enlace de vista previa para su aprobación; al aprobar, conectar su dominio propio.`;
  return '';
 }
 function datosModulo(m){
@@ -250,6 +252,7 @@ window.crearServicio=async m=>{
    const producto=textoProducto(m,datos,posters);
    const d=await enviar(WH_MOD(m),{codigoAcceso:codigo(),modulo:m,paquete:estado.paquete,negocio:datos.negocio,producto,datos});
    if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
+   if(m==='web'&&!(d.agente&&d.agente.id))throw new Error('No se pudo crear el agente de chat de la landing: '+JSON.stringify(d.agente||d).slice(0,600));
    if(!d.ok)throw new Error('No se pudo registrar: '+JSON.stringify(d).slice(0,400));
    estado.resultados[m]=producto;guardar();
    if(m==='redes'){
@@ -257,7 +260,8 @@ window.crearServicio=async m=>{
        posters.map((p,i)=>`<div class="poster"><div class="dia">${esc(p.dia)}</div><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p><label><input type="checkbox" checked> Aprobar</label></div>`).join('')+
        '</div><p>Plan enviado por correo para tu aprobación final. Solo se publicará lo aprobado, tras conectar tus redes.</p>';
    }else{
-     out.innerHTML='<span class="borrador">'+(m==='web'?'PROMPT MAESTRO LISTO PARA AI STUDIO — NADA PUBLICADO AÚN':'PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO')+'</span>\n'+esc(producto)+'\n\n✅ Copia enviada por correo para aprobación.'+(m==='web'?'\n\n<button class="btn" type="button" onclick="copiarPrompt()">📋 Copiar prompt maestro</button>':'');
+     const agenteWeb=m==='web'?`AGENTE DE CHAT DE LA LANDING CREADO ✅\nNombre: ${d.agente.name||''}\nID: ${d.agente.id}\nNegocio: ${datos.negocio}\nModo: sugerido (suggestive) · Canal: Live Chat\nSiguiente paso: crear el widget NUEVO de este cliente, asignarle este agente y pegar su código en la landing de AI Studio como ícono flotante antes de publicar.\n\n`:'';
+     out.innerHTML='<span class="borrador">'+(m==='web'?'AGENTE DE CHAT CREADO + PROMPT MAESTRO LISTO PARA AI STUDIO — NADA PUBLICADO AÚN':'PRODUCTO FINAL — BORRADOR PARA APROBAR, NADA PUBLICADO')+'</span>\n'+esc(agenteWeb+producto)+'\n\n✅ Copia enviada por correo para aprobación.'+(m==='web'?'\n\n<button class="btn" type="button" onclick="copiarPrompt()">📋 Copiar prompt maestro</button>':'');
    }
   }
  }catch(e){out.className='resultado error';out.textContent='⚠️ '+e.message;}
