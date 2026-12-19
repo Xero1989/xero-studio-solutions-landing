@@ -71,12 +71,12 @@ textarea{min-height:100px;resize:vertical}
   <nav id="menu">
     <a href="#inicio" data-sec="inicio">Inicio</a>
     <a href="#paquetes" data-sec="paquetes">Paquetes</a>
-    <a href="#voz" data-sec="voz">Agente de Voz</a>
-    <a href="#chat" data-sec="chat">Agente de Chat</a>
-    <a href="#redes" data-sec="redes">Redes Sociales</a>
+    <a href="/app-prueba/agente-voz/" data-sec="voz">Agente de Voz</a>
+    <a href="/app-prueba/agente-chat/" data-sec="chat">Agente de Chat</a>
+    <a href="/app-prueba/redes-sociales/" data-sec="redes">Redes Sociales</a>
     <a href="#reviews" data-sec="reviews">Google Reviews</a>
-    <a href="#tienda" data-sec="tienda">Tienda Online</a>
-    <a href="#web" data-sec="web">Página Web</a>
+    <a href="/app-prueba/tienda-online/" data-sec="tienda">Tienda Online</a>
+    <a href="/app-prueba/pagina-web/" data-sec="web">Página Web</a>
     <a href="#mis-servicios" data-sec="mis-servicios">Mis Servicios</a>
   </nav>
 </aside>
@@ -136,7 +136,7 @@ textarea{min-height:100px;resize:vertical}
 </div>
 <script>
 const WH_VOZ='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-voz';
-const WH_APP='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-servicios';
+const WH_MOD=m=>'https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-'+m;
 const PAQUETES={
  esencial:{nombre:'Esencial',precio:497,modulos:['chat','redes','reviews'],incluye:['Agente de Chat IA','Redes Sociales: 30 pósters/mes','Google Reviews automático','CRM y seguimiento de clientes']},
  completo:{nombre:'Completo',precio:697,modulos:['voz','chat','redes','reviews'],incluye:['Todo lo de Esencial','Agente de Voz IA que contesta llamadas','Mensajes SMS automáticos','Recordatorios y recuperación de clientes']},
@@ -152,7 +152,7 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const desbloqueado=m=>estado.paquete&&PAQUETES[estado.paquete].modulos.includes(m);
 
 /* ===== Paquetes + pago simulado ===== */
-document.getElementById('listaPaquetes').innerHTML=Object.entries(PAQUETES).map(([id,p])=>`
+const _lp=document.getElementById('listaPaquetes');if(_lp)_lp.innerHTML=Object.entries(PAQUETES).map(([id,p])=>`
  <div class="card ${id==='completo'?'recomendado':''}">${id==='completo'?'<span class="tag">RECOMENDADO</span>':''}
  <h3>${p.nombre}</h3><div class="precio">$${p.precio}<small>/mes</small></div>
  <ul>${p.incluye.map(i=>`<li>${i}</li>`).join('')}</ul>
@@ -186,8 +186,17 @@ redes:`<h3>1. Conecta tus redes</h3><p class="sub">Al tocar, registramos tu soli
 reviews:`${campo('g_negocio','Nombre del negocio')}${campo('g_enlace','Enlace de tu ficha de Google (para reseñas)','https://g.page/...')}
  ${campo('g_tel','Teléfono del negocio','','tel')}<label>¿Cuándo pedir la reseña?</label><select id="g_cuando"><option>Al terminar el servicio</option><option>2 horas después</option><option>Al día siguiente</option></select>
  ${area('g_notas','Notas','Solo clientes que pagaron, en español e inglés...')}`,
-tienda:`${campo('t_negocio','Nombre de la tienda')}${area('t_productos','Productos con precios','Camisa $25, Gorra $15...')}
- ${campo('t_pagos','Cómo quieres cobrar','Tarjeta, Zelle, efectivo al recoger...')}${campo('t_envios','Envíos / recogida','Recogida en tienda, envío local $5')}
+tienda:`<label>Tipo de tienda</label><select id="t_tipo" onchange="document.getElementById('t_restaurante').style.display=this.value==='restaurante'?'block':'none'"><option value="general">Tienda general (catálogo)</option><option value="restaurante">Restaurante (pedidos online)</option></select>
+ ${campo('t_negocio','Nombre de la tienda / restaurante')}
+ <div id="t_restaurante" style="display:none">
+ ${area('t_menu','Menú por categorías con precios','ENTRADAS:\nCroquetas $6.99\nSÁNDWICHES:\nCubano $9.99\nBEBIDAS:\nColada $1.99')}
+ ${area('t_modificadores','Modificadores / extras','Sin cebolla, extra queso +$1, término de la carne...')}
+ <label>Pickup / Delivery</label><div class="checks"><label><input type="checkbox" id="t_pickup" checked> Pickup (recoger)</label><label><input type="checkbox" id="t_delivery"> Delivery</label></div>
+ ${campo('t_horario','Horario de pedidos','Todos los días 9am-10pm')}
+ ${campo('t_pos','POS que ya usas (si tienes)','Square, Clover, ninguno...')}
+ </div>
+ ${area('t_productos','Productos con precios (tienda general)','Camisa $25, Gorra $15...')}
+ ${campo('t_pagos','Cómo quieres cobrar','Enlace de pago con tarjeta, Zelle, efectivo al recoger...')}${campo('t_envios','Envíos / recogida','Recogida en tienda, envío local $5')}
  ${campo('t_colores','Colores de tu marca')}${area('t_notas','Notas')}`,
 web:`${campo('w_negocio','Nombre del negocio')}${campo('w_tipo','Tipo de negocio')}
  ${area('w_servicios','Servicios que ofreces')}${campo('w_tel','Teléfono','','tel')}${campo('w_direccion','Dirección')}
@@ -209,6 +218,7 @@ function textoProducto(modulo,d,extra){
  if(modulo==='redes')return 'PLAN DE 30 PÓSTERS (borrador para aprobar, nada publicado)\nNegocio: '+d.negocio+'\nColores: '+d.colores+'\n\n'+extra.map(p=>`${p.dia} — ${p.titulo}\n${p.texto}`).join('\n\n');
  if(modulo==='chat')return `PROMPT DEL AGENTE DE CHAT (borrador listo para crear)\n\nEres ${d.nombre||'Sofia'}, la asistente virtual de ${d.negocio}. Atiendes en español, amable y breve, una pregunta a la vez. Conoces estos servicios y precios:\n${d.servicios}\nHorarios: ${d.horarios}. Dirección: ${d.direccion}. Captura nombre y teléfono de cada interesado y ofrece agendar. Si no sabes algo, ofrece pasar el mensaje al equipo (${d.tel}). Nunca inventes precios.\n\nWIDGET: se instala pegando un código en tu página; te lo enviamos al aprobar.`;
  if(modulo==='reviews')return `PLAN GOOGLE REVIEWS (borrador, no se envió ningún mensaje)\nNegocio: ${d.negocio}\nEnlace de reseñas: ${d.enlace}\nMomento de envío: ${d.cuando}\n\nMENSAJE LISTO:\nHola {nombre}, gracias por tu visita a ${d.negocio}. ¿Nos regalas 30 segundos? Tu reseña nos ayuda muchísimo: ${d.enlace}\n\nFlujo: cliente atendido → mensaje automático → si deja 4-5 estrellas, agradecimiento; si es baja, aviso privado a ti para resolverlo.`;
+ if(modulo==='tienda'&&d.tipo==='restaurante')return `VISTA PREVIA — TIENDA DE PEDIDOS DE RESTAURANTE (borrador, no publicada)\nRestaurante: ${d.negocio} · Horario de pedidos: ${d.horario}\nPickup: ${d.pickup?'sí':'no'} · Delivery: ${d.delivery?'sí':'no'} · Cobro: enlace de pago (${d.pagos})\nPOS existente a conectar: ${d.pos||'ninguno (se configura uno)'} — los pedidos caen en tu cocina e impresora actuales.\n\nMENÚ POR CATEGORÍAS:\n${d.menu}\n\nMODIFICADORES:\n${d.modificadores}\n\nFlujo del cliente: ve el menú → elige platos y modificadores → pickup o delivery → paga con enlace seguro → pedido entra a cocina → aviso cuando esté listo. Sin comisión de apps de delivery.`;
  if(modulo==='tienda')return `VISTA PREVIA DE TIENDA (borrador, no publicada)\nTienda: ${d.negocio}\nColores: ${d.colores}\nCobros: ${d.pagos} · Entrega: ${d.envios}\n\nPRODUCTOS:\n${d.productos}\n\nPáginas: Inicio, Catálogo, Producto, Carrito, Pago, Contacto. Al aprobar, montamos la tienda real con tus fotos.`;
  if(modulo==='web')return `VISTA PREVIA DE PÁGINA WEB (borrador, no publicada)\nNegocio: ${d.negocio} (${d.tipo})\nColores: ${d.colores}\n\nSECCIONES:\n1. Inicio: ${d.negocio} — ${d.servicios.split('\n')[0]||''} [Botón Llamar] [Botón WhatsApp]\n2. Servicios:\n${d.servicios}\n3. Horarios: ${d.horarios}\n4. Contacto: ${d.tel} · ${d.direccion}\nNotas: ${d.notas}`;
  return '';
@@ -217,7 +227,7 @@ function datosModulo(m){
  if(m==='redes')return{negocio:v('r_negocio'),tipo:v('r_tipo'),colores:v('r_colores'),ofertas:v('r_ofertas'),estilo:v('r_estilo')};
  if(m==='chat')return{negocio:v('c_negocio'),nombre:v('c_nombre'),servicios:v('c_servicios'),horarios:v('c_horarios'),direccion:v('c_direccion'),tel:v('c_tel'),tono:v('c_tono')};
  if(m==='reviews')return{negocio:v('g_negocio'),enlace:v('g_enlace'),tel:v('g_tel'),cuando:v('g_cuando'),notas:v('g_notas')};
- if(m==='tienda')return{negocio:v('t_negocio'),productos:v('t_productos'),pagos:v('t_pagos'),envios:v('t_envios'),colores:v('t_colores'),notas:v('t_notas')};
+ if(m==='tienda')return{negocio:v('t_negocio'),tipo:v('t_tipo'),menu:v('t_menu'),modificadores:v('t_modificadores'),pickup:document.getElementById('t_pickup')?.checked,delivery:document.getElementById('t_delivery')?.checked,horario:v('t_horario'),pos:v('t_pos'),productos:v('t_productos'),pagos:v('t_pagos'),envios:v('t_envios'),colores:v('t_colores'),notas:v('t_notas')};
  if(m==='web')return{negocio:v('w_negocio'),tipo:v('w_tipo'),servicios:v('w_servicios'),tel:v('w_tel'),direccion:v('w_direccion'),horarios:v('w_horarios'),colores:v('w_colores'),notas:v('w_notas')};
  return{};
 }
@@ -227,7 +237,7 @@ async function enviar(url,body){
 }
 window.conectarRed=async red=>{
  const out=document.getElementById('res-conectar');out.className='resultado ok';out.textContent='Registrando solicitud de conexión con '+red+'...';
- try{const d=await enviar(WH_APP,{codigoAcceso:codigo(),modulo:'conectar-red',paquete:estado.paquete,negocio:v('r_negocio'),
+ try{const d=await enviar(WH_MOD('redes'),{codigoAcceso:codigo(),modulo:'conectar-red',paquete:estado.paquete,negocio:v('r_negocio'),
    producto:'Solicitud de conexión OAuth: '+red+'. Enviar al cliente el enlace seguro de autorización de su subcuenta. Nunca pedir contraseña.',datos:{red,negocio:v('r_negocio')}});
   out.className='resultado '+(d.error?'error':'ok');
   out.textContent=d.error==='codigo_incorrecto'?'Código de acceso incorrecto (ponlo en Inicio).':'✅ Solicitud registrada. Te enviamos el enlace seguro para autorizar '+red+'; tu contraseña nunca pasa por nosotros.';
@@ -253,7 +263,7 @@ window.crearServicio=async m=>{
    const datos=datosModulo(m);
    const posters=m==='redes'?productoRedes(datos):null;
    const producto=textoProducto(m,datos,posters);
-   const d=await enviar(WH_APP,{codigoAcceso:codigo(),modulo:m,paquete:estado.paquete,negocio:datos.negocio,producto,datos});
+   const d=await enviar(WH_MOD(m),{codigoAcceso:codigo(),modulo:m,paquete:estado.paquete,negocio:datos.negocio,producto,datos});
    if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
    if(!d.ok)throw new Error('No se pudo registrar: '+JSON.stringify(d).slice(0,400));
    estado.resultados[m]=producto;guardar();
@@ -284,10 +294,11 @@ function render(){
   el.innerHTML=FORMULARIOS[m]+`<p style="margin-top:24px"><button class="btn" type="button" id="btn-${m}" onclick="crearServicio('${m}')">Crear mi servicio</button></p><div class="resultado" id="res-${m}"></div>`;
  });
  const r=document.getElementById('resumenServicios');
- if(!estado.paquete){r.innerHTML='<p>Aún no compraste ningún paquete. <a href="#paquetes">Ver paquetes</a> (pago simulado).</p>';}
+ if(!r){}
+ else if(!estado.paquete){r.innerHTML='<p>Aún no compraste ningún paquete. <a href="#paquetes">Ver paquetes</a> (pago simulado).</p>';}
  else{const p=PAQUETES[estado.paquete];
   r.innerHTML=`<h3>Paquete ${p.nombre} — $${p.precio}/mes <span class="estado si">(pago simulado ✅)</span></h3>`+
-   Object.keys(NOMBRES).map(m=>`<p>${NOMBRES[m]}: ${desbloqueado(m)?(estado.resultados[m]?'<span class="estado si">producto generado, en borrador para aprobar ✅</span>':`<a href="#${m}">llenar formulario de arranque</a>`):'<span class="estado no">no incluido en tu paquete 🔒</span>'}</p>`).join('');}
+   Object.keys(NOMBRES).map(m=>`<p>${NOMBRES[m]}: ${desbloqueado(m)?(estado.resultados[m]?'<span class="estado si">producto generado, en borrador para aprobar ✅</span>':`<a href="${{voz:'/app-prueba/agente-voz/',chat:'/app-prueba/agente-chat/',redes:'/app-prueba/redes-sociales/',tienda:'/app-prueba/tienda-online/',web:'/app-prueba/pagina-web/',reviews:'#reviews'}[m]}">llenar formulario de arranque</a>`):'<span class="estado no">no incluido en tu paquete 🔒</span>'}</p>`).join('');}
  mostrarSeccion();
 }
 function mostrarSeccion(){
@@ -296,7 +307,7 @@ function mostrarSeccion(){
  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('activo',a.dataset.sec===sec));
  window.scrollTo(0,0);
 }
-document.getElementById('btnReiniciar').onclick=()=>{estado={paquete:null,resultados:{}};guardar();render();};
+const _br=document.getElementById('btnReiniciar');if(_br)_br.onclick=()=>{estado={paquete:null,resultados:{}};guardar();render();};
 window.addEventListener('hashchange',mostrarSeccion);
 render();
 </script>
