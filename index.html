@@ -294,30 +294,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 footer .logo{color:#fff}
 footer a:hover{color:#fff}
 
-/* ===== AGENTE FLOTANTE ===== */
-.chat-fab{position:fixed;right:20px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 20px);z-index:60;width:62px;height:62px;border-radius:50%;border:0;background:var(--grad-btn);color:#fff;box-shadow:0 16px 36px rgba(162,28,175,.55);display:grid;place-items:center}
-.chat-fab svg{width:28px;height:28px}
-.chat-fab::after{content:"1";position:absolute;top:-2px;right:-2px;background:#EF4444;color:#fff;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
-.chat-panel{position:fixed;right:20px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 94px);z-index:60;width:min(384px,calc(100vw - 24px));height:min(564px,72vh);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 30px 70px rgba(7,4,35,.45)}
-.chat-panel.open{display:flex}
-.chat-head{background:linear-gradient(120deg,#4C1D95,#A21CAF);color:#fff;padding:16px;display:flex;gap:12px;align-items:center}
-.avatar{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--purple);display:grid;place-items:center;font-weight:800;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px;flex:none}
-.chat-head b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif}
-.chat-head span{font-size:12.5px;opacity:.92}
-.chat-close{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:38px;height:38px;min-height:38px;flex:none}
-.chat-body{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--lav)}
-.msg{max-width:87%;padding:11px 14px;border-radius:17px;font-size:14.5px;line-height:1.55;white-space:pre-line}
-.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
-.msg.user{background:var(--grad-btn);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
-.quick{display:flex;flex-wrap:wrap;gap:8px;padding:11px 12px;border-top:1px solid var(--line);background:#fff}
-.quick button{border:1.5px solid #C4B5FD;background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;min-height:38px}
-.quick button:hover{border-color:var(--violet);color:var(--violet)}
-.chat-input{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line);background:#fff}
-.chat-input input{flex:1;min-width:0;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 16px;min-height:47px;font-size:15px;font-family:inherit}
-.chat-input button{background:var(--grad-btn);color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700}
-.typing{font-size:13px;color:var(--muted);padding:0 16px 9px;display:none;background:var(--lav)}
-
-
 /* ===== ANIMACIONES Y MEJORAS VISUALES ===== */
 .grad{background-size:220% auto;animation:gradShift 6s ease-in-out infinite alternate}
 @keyframes gradShift{from{background-position:0% center}to{background-position:100% center}}
@@ -362,14 +338,6 @@ details[open] summary::after{transform:rotate(180deg)}
 .contact::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:50%;top:-320px;transform:translateX(-50%);background:radial-gradient(circle,rgba(217,70,239,.45),transparent 65%);filter:blur(26px);animation:aurora 9s ease-in-out infinite alternate;pointer-events:none}
 .contact>*{position:relative}
 footer a{transition:color .25s}
-.chat-fab{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.chat-fab:hover{transform:scale(1.1) rotate(-6deg)}
-.chat-fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(217,70,239,.65);animation:logoPulse 2.2s ease-out infinite}
-.chat-panel.open{animation:panelIn .42s cubic-bezier(.22,1,.36,1) both;transform-origin:bottom right}
-@keyframes panelIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
-.msg{animation:msgIn .35s cubic-bezier(.22,1,.36,1) both}
-@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -393,13 +361,10 @@ footer a{transition:color .25s}
           <a href="/tienda-online/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span><b>Tienda Online</b><span>Vende directo, sin comisiones del 25–30%</span></span></a>
           <a href="/google-reviews/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span><b>Google Reviews</b><span>Reputación y reseñas automáticas</span></span></a>
           <a href="/redes-sociales/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><span><b>Redes Sociales</b><span>Manejo de redes y posters incluidos</span></span></a>
-          <a href="/paginas-web/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span><b>Páginas Web</b><span>$997 + $97/mes con sistema incluido</span></span></a>
+          <a href="/paginas-web/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span><b>Páginas Web</b><span>Web profesional con sistema incluido</span></span></a>
           </div>
         </div>
-        <a href="#paquetes" data-nav="paquetes">Paquetes</a>
-        <a href="#proceso" data-nav="proceso">Proceso</a>
-        <a href="#faq" data-nav="faq">Preguntas</a>
-        <a href="#contacto" data-nav="contacto">Contacto</a>
+        <a href="/contacto/" data-nav="contacto">Contacto</a>
       </nav>
       <a class="cta-phone" href="tel:+17816507411"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+1 781 650 7411</a>
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
@@ -413,11 +378,7 @@ footer a{transition:color .25s}
       <a href="/google-reviews/">Google Reviews <span>›</span></a>
       <a href="/redes-sociales/">Redes Sociales <span>›</span></a>
       <a href="/paginas-web/">Páginas Web <span>›</span></a>
-      <div class="mm-label">Agencia</div>
-      <a href="#paquetes">Paquetes y precios <span>›</span></a>
-      <a href="#proceso">Cómo trabajamos <span>›</span></a>
-      <a href="#faq">Preguntas frecuentes <span>›</span></a>
-      <a href="#contacto">Contacto <span>›</span></a>
+      <a href="/contacto/">Contacto <span>›</span></a>
       <a class="mm-cta" href="tel:+17816507411">Llamar al +1 781 650 7411</a>
     </div>
   </div>
@@ -434,7 +395,7 @@ footer a{transition:color .25s}
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Xero%20Studio%20Solutions" target="_blank" rel="noopener">Hablar por WhatsApp</a>
           <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
-          <button class="btn btn-outline" id="heroChatBtn">Probar el agente de la página →</button>
+          <a class="btn btn-outline" href="https://wa.me/17816507411" target="_blank" rel="noopener">Hablar por WhatsApp</a>
         </div>
         <div class="check-pills">
           <span><i>✓</i> Atención IA 24/7</span>
@@ -582,24 +543,6 @@ footer a{transition:color .25s}
   <span><a href="#servicios">Servicios</a> · <a href="#paquetes">Paquetes</a> · <a href="#inicio">Volver arriba ↑</a></span>
 </div></footer>
 
-<!-- AGENTE PRINCIPAL — widget flotante con base de conocimiento de la agencia -->
-<button class="chat-fab" id="chatFab" aria-label="Abrir agente de Xero Studio Solutions">
-  <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-</button>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Agente principal de Xero Studio Solutions">
-  <div class="chat-head"><div class="avatar">X</div><div style="flex:1"><b>Agente de Xero Studio</b><span>● En línea · Responde al instante</span></div><button class="chat-close" id="chatClose" aria-label="Cerrar chat">✕</button></div>
-  <div class="chat-body" id="chatBody"></div>
-  <div class="typing" id="typing">El agente está escribiendo…</div>
-  <div class="quick" id="quickRow">
-    <button data-q="precios">Precios</button>
-    <button data-q="voz">Agente de voz</button>
-    <button data-q="web">Páginas web</button>
-    <button data-q="reviews">Google Reviews</button>
-    <button data-q="contacto">Contacto</button>
-  </div>
-  <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Pregunta por cualquier servicio…" autocomplete="off"/><button type="submit">Enviar</button></form>
-</div>
-
 <script>
 function icon(inner){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'}
 var ICONS={
@@ -653,44 +596,6 @@ track.innerHTML=seq;
 var burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
 burger.addEventListener('click',function(){var open=mm.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false')});
 mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
-/* ===== AGENTE PRINCIPAL — base de conocimiento ===== */
-var KB=[
- {k:["precio","cuesta","cuanto","paquete","plan","mensual","cobran"],a:"Nuestros paquetes mensuales (instalación gratis, sin pago inicial):\n• Esencial $497/mes — CRM, web, citas y Google Reviews.\n• Completo $697/mes — todo lo anterior + agente de voz y agente de chat con IA. Es el recomendado.\n• Premium $997/mes — marketing gestionado, lealtad y más minutos de voz.\nPor separado: página web $997 + $97/mes. ¿Quieres que te recomiende uno según tu negocio?"},
- {k:["voz","llamada","telefono","teléfono","contesta","sofia","restaurante"],a:"El Agente de Voz IA contesta tus llamadas 24/7 en español e inglés: reserva mesas y citas, toma pedidos, responde preguntas frecuentes y transfiere a una persona cuando lo piden. Para restaurantes está en $297/mes; también hay una versión solo-voz desde $97/mes con 7 días de prueba. Puedes escucharlo llamando al +1 781 650 7411."},
- {k:["chat","whatsapp","widget","mensaje","instagram","facebook"],a:"El Agente de Chat es como yo, pero entrenado con TU negocio: vive en tu página web como icono flotante y también responde en WhatsApp, Instagram y Facebook. Agenda citas, responde precios y captura los datos del cliente directo en tu CRM. Viene incluido en el paquete Completo ($697/mes)."},
- {k:["web","pagina","página","sitio","website"],a:"Creamos tu página web personalizada por $997 + $97/mes con CRM incluido. Queda conectada a tus agentes de voz y chat, con formularios, botón de WhatsApp y lista para aparecer en Google. ¿Qué tipo de negocio tienes? Te digo qué secciones necesitaría la tuya."},
- {k:["tienda","wix","online","vender","delivery","comision","comisión"],a:"Montamos tu tienda online en Wix conectada a tu CRM para que vendas directo y dejes de pagar el 25–30% de comisión de las apps de delivery. El pedido y el cliente quedan guardados en tu sistema. El precio depende de tu catálogo — te cotizamos por WhatsApp al +1 781 650 7411."},
- {k:["review","reseña","resena","google","reputacion","reputación","estrella"],a:"El servicio de Google Reviews pide la reseña automáticamente después de cada servicio, te ayuda a responderla y te avisa al instante si entra una negativa, para atenderla antes de que afecte tu nota. Está incluido en los paquetes desde el Esencial."},
- {k:["redes","social","contenido","publicar","poster","diseño","diseno","promo","flyer"],a:"Con el Manejo de Redes Sociales tu negocio publica de forma constante: calendario semanal de contenido, textos y los posters de cada publicación incluidos, en los formatos de cada red (cuadrado 1:1, historia 9:16 y vertical). Es un solo servicio — manejo de redes con posters — incluido en el paquete Premium y cotizable aparte."},
- {k:["crm","plataforma","sistema","clientes"],a:"Todo trabaja conectado en un solo sistema: clientes, citas, campañas por SMS y email, pagos, reseñas y automatizaciones, con app móvil para controlarlo desde tu teléfono. Es el centro que conecta tu web, tus agentes y tu tienda."},
- {k:["contacto","telefono","teléfono","numero","número","email","correo","hablar","humano","persona"],a:"Claro, habla directo con la agencia:\n📞 +1 781 650 7411\n✉️ agency@xerostudiosolutions.com\n💬 WhatsApp: toca el botón verde de la página o escribe al mismo número.\n¿Quieres que te ayude con algo más mientras tanto?"},
- {k:["hola","buenas","hello","hi"],a:"¡Hola! Soy el agente principal de Xero Studio Solutions. Puedo contarte sobre nuestros 6 servicios: agente de voz, agente de chat, tienda online, Google Reviews, manejo de redes sociales (con posters incluidos) y páginas web. ¿Por cuál empezamos?"},
- {k:["cita","demo","reunion","reunión","agendar","llamada"],a:"Perfecto — la forma más rápida de agendar una llamada o demo es por WhatsApp al +1 781 650 7411 o llamando al mismo número. Cuéntame: ¿qué tipo de negocio tienes y qué quieres automatizar primero?"}
-];
-var FALLBACK="Buena pregunta. De eso te doy el detalle exacto si me dices un poco más — o habla directo con la agencia al +1 781 650 7411 / agency@xerostudiosolutions.com. También puedo contarte de: precios, agente de voz, agente de chat, tienda online, Google Reviews, manejo de redes sociales y páginas web. ¿Qué te interesa?";
-var panel=document.getElementById('chatPanel'), bodyEl=document.getElementById('chatBody'), typing=document.getElementById('typing'), opened=false;
-function addMsg(text,who){var d=document.createElement('div');d.className='msg '+who;d.innerText=text;bodyEl.appendChild(d);bodyEl.scrollTop=bodyEl.scrollHeight;}
-function answer(q){
-  var low=q.toLowerCase(), best=null, score=0;
-  KB.forEach(function(item){var s=0;item.k.forEach(function(w){if(low.indexOf(w)>-1)s++});if(s>score){score=s;best=item}});
-  var svc=SERVICES.filter(function(s){return s.key===q})[0];
-  if(svc){return svc.title+": "+svc.desc+"\nPrecio: "+svc.price+" "+svc.per+" .\n"+svc.bullets.join(" · ")+".\n¿Te paso con la agencia por WhatsApp para el siguiente paso?";}
-  return best?best.a:FALLBACK;
-}
-function botReply(q){typing.style.display='block';setTimeout(function(){typing.style.display='none';addMsg(answer(q),'bot')},650)}
-function openChat(prefill){
-  panel.classList.add('open');
-  if(!opened){opened=true;addMsg("¡Hola! Soy el agente principal de Xero Studio Solutions 👋\nRespondo desde la base de conocimiento de la agencia: los 6 servicios, precios y paquetes. Pregúntame lo que sea — por ejemplo: “¿cuánto cuesta el agente de voz?”",'bot');}
-  if(prefill){setTimeout(function(){addMsg(prefillLabel(prefill),'user');botReply(prefill)},350)}
-}
-function prefillLabel(k){var s=SERVICES.filter(function(x){return x.key===k})[0];return s?("Cuéntame sobre: "+s.title):"Quiero información";}
-document.getElementById('chatFab').addEventListener('click',function(){panel.classList.contains('open')?panel.classList.remove('open'):openChat()});
-document.getElementById('chatClose').addEventListener('click',function(){panel.classList.remove('open')});
-document.getElementById('heroChatBtn').addEventListener('click',function(){openChat()});
-document.querySelectorAll('[data-ask]').forEach(function(b){b.addEventListener('click',function(e){var k=b.getAttribute('data-ask'); if(b.classList.contains('linkbtn')||b.closest('.dropdown')){e.preventDefault();openChat(k);}})});
-document.querySelectorAll('#quickRow button').forEach(function(b){b.addEventListener('click',function(){addMsg(b.textContent.trim(),'user');botReply(b.getAttribute('data-q'))})});
-document.getElementById('chatForm').addEventListener('submit',function(e){e.preventDefault();var inp=document.getElementById('chatText'),v=inp.value.trim();if(!v)return;inp.value='';addMsg(v,'user');botReply(v)});
-
 /* ===== ANIMACIONES E INTERFAZ ===== */
 (function(){
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
