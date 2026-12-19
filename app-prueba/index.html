@@ -172,14 +172,9 @@ window.pagarSimulado=id=>{estado.paquete=id;guardar();location.hash='#mis-servic
 const campo=(id,label,ph,tipo='text')=>`<label>${label}</label><input id="${id}" type="${tipo}" placeholder="${ph||''}">`;
 const area=(id,label,ph)=>`<label>${label}</label><textarea id="${id}" placeholder="${ph||''}"></textarea>`;
 const FORMULARIOS={
-voz:`<label>Tipo de agente</label><select id="v_tipo"><option value="recepcionista">Recepcionista normal</option><option value="restaurante">Restaurante (pedidos y reservaciones)</option><option value="taller">Taller (citas y estado del carro)</option><option value="citas">Citas y servicios</option></select>
- ${campo('v_negocio','Nombre del negocio','Ej. Restaurante El Fogón')}${campo('v_nombre','Nombre del agente','Sofia')}
- ${area('v_servicios','Servicios o menú con precios','Cubano $9.99, Colada $1.99...')}
- ${campo('v_horarios','Horarios','Lunes a sábado 9am-10pm')}${campo('v_direccion','Dirección')}
- ${campo('v_tel','Teléfono del negocio','305-555-0100','tel')}${campo('v_humano','Teléfono para transferir a humano','305-555-0101','tel')}
- <label>Idioma</label><select id="v_idioma"><option value="espanol">Español</option><option value="ingles">Inglés</option><option value="ambos">Ambos</option></select>
- <label>Tono</label><select id="v_tono"><option value="amable">Amable</option><option value="profesional">Profesional</option><option value="divertido">Divertido</option></select>
- ${area('v_notas','Notas adicionales')}`,
+voz:`${campo('v_negocio','Nombre del negocio','Ej. Restaurante El Fogón')}${campo('v_nombre','Nombre del agente','Sofia')}
+ ${campo('v_url','URL del negocio (Google Maps o página web)','https://...','url')}
+ <p class="sub">Tu recepcionista de voz atenderá a tus clientes y hará citas. Tomaremos los datos de tu negocio desde esa URL.</p>`,
 chat:`${campo('c_negocio','Nombre del negocio')}${campo('c_nombre','Nombre del agente','Sofia')}
  ${area('c_servicios','Servicios, precios y preguntas frecuentes')}${campo('c_horarios','Horarios')}${campo('c_direccion','Dirección')}
  ${campo('c_tel','Teléfono / WhatsApp de contacto','','tel')}<label>Tono</label><select id="c_tono"><option>Amable</option><option>Profesional</option><option>Divertido</option></select>`,
@@ -316,23 +311,49 @@ async function esperarLanding(out,solicitudId,extra){
  }
  out.innerHTML='<div class="creando"><div class="pulso">🌐</div><h3>Seguimos trabajando en tu landing…</h3><p>Está tardando un poco más de lo normal. No te preocupes: te avisaremos con el enlace en cuanto esté publicada.</p></div>'+extra;
 }
+const PASOS_VOZ=[['datos','Datos del negocio obtenidos'],['agente','Recepcionista de voz creada'],['conocimiento','Base de conocimiento'],['calendario','Calendario de citas creado'],['numero','Número de teléfono asignado'],['listo','Listo para probar']];
+function bloqueVoz(pasos){
+ pasos=pasos||{};let enCurso=PASOS_VOZ.findIndex(([k])=>!pasos[k]);
+ return '<div class="creando"><div class="pulso">📞</div><div class="spinner"></div>'+
+ '<h3>Construyendo tu recepcionista de voz…</h3>'+
+ '<p>Estamos creando tu agente con los datos de tu negocio, en tiempo real. Espera aquí, no cierres esta página: al terminar verás el número que debes llamar para probarlo.</p>'+
+ '<div class="pasos">'+PASOS_VOZ.map(([k,p],i)=>'<div class="'+(pasos[k]?'hecho':i===enCurso?'en-curso':'')+'">'+(pasos[k]?'✅ ':i===enCurso?'⏳ ':'⬜ ')+p+(pasos[k]?' ✓':'')+'</div>').join('')+'</div></div>';
+}
+async function esperarVoz(out,solicitudId,extra){
+ const inicio=Date.now();out.innerHTML=bloqueVoz({datos:true,agente:true})+extra;
+ while(Date.now()-inicio<20*60*1000){
+  await new Promise(r=>setTimeout(r,12000));
+  try{
+   const r=await fetch(URL_RESULTADO+'?id='+encodeURIComponent(solicitudId));
+   const j=await r.json().catch(()=>({}));const d=j.data||j;
+   const pasos=Object.assign({datos:true,agente:true},d.pasos||{});
+   if(d.listo&&d.telefono){pasos.listo=true;
+    const tel=d.telefono,dig=tel.replace(/[^+0-9]/g,'');
+    estado.resultados.vozTelefono=tel;guardar();
+    out.innerHTML='<div class="creando"><div class="pulso">🎉</div><h3>TU RECEPCIONISTA DE VOZ ESTÁ LISTA ✅</h3>'+
+    '<div class="pasos">'+PASOS_VOZ.map(([k,p])=>'<div class="hecho">✅ '+p+' ✓</div>').join('')+'</div>'+
+    '<p>Llama ahora a este número para probar tu agente:</p>'+
+    '<p><a class="enlace-landing" style="font-size:1.6em" href="tel:'+esc(dig)+'">'+esc(tel)+'</a></p>'+
+    '<p><a class="btn" href="tel:'+esc(dig)+'">📞 Llamar ahora</a> <button class="btn sec" type="button" onclick="copiarEnlace(\''+esc(tel)+'\')">📋 Copiar número</button></p></div>'+extra;
+    return;}
+   out.innerHTML=bloqueVoz(pasos)+extra;
+  }catch(e){}
+ }
+ out.innerHTML='<div class="creando"><div class="pulso">📞</div><h3>Seguimos construyendo tu recepcionista…</h3><p>Está tardando un poco más de lo normal. Te avisaremos con el número en cuanto esté lista.</p></div>'+extra;
+}
 window.copiarPrompt=async()=>{try{await navigator.clipboard.writeText(estado.resultados.web||'');alert('Prompt maestro copiado ✅');}catch(e){alert('No se pudo copiar automático; selecciona el texto y cópialo manual.');}};
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
- btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.innerHTML=m==='web'?bloqueCreando({}):'Generando tu producto...';
+ btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.innerHTML=m==='web'?bloqueCreando({}):m==='voz'?bloqueVoz({}):'Generando tu producto...';
  try{
   if(m==='voz'){
-   const tipo=v('v_tipo');
-   const d=await enviar(WH_VOZ,{codigoAcceso:codigo(),negocio:v('v_negocio'),tipoAgente:tipo,
-     tipoNegocio:tipo==='restaurante'?'restaurante':tipo==='taller'?'taller':'otro',
-     funciones:tipo==='restaurante'?['informacion','pedidos','reservaciones','transferir']:tipo==='citas'?['informacion','citas','transferir']:['informacion','transferir'],
-     servicios:v('v_servicios'),horarios:v('v_horarios'),direccion:v('v_direccion'),telefonoNegocio:v('v_tel'),
-     telefonoHumano:v('v_humano'),idioma:v('v_idioma'),nombreAgente:v('v_nombre')||'Sofia',tono:v('v_tono'),notas:v('v_notas')});
+   out.innerHTML=bloqueVoz({});
+   const d=await enviar(WH_VOZ,{codigoAcceso:codigo(),negocio:v('v_negocio'),nombreAgente:v('v_nombre')||'Sofia',urlNegocio:v('v_url')});
    if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
-   if(!d.id)throw new Error('No se pudo crear: '+JSON.stringify(d).slice(0,400));
-   const resumen=`AGENTE DE VOZ CREADO ✅\nNombre: ${d.agentName||''}\nID: ${d.id}\nTipo: ${tipo} · Negocio: ${v('v_negocio')}\nEstado: borrador sin número asignado. Revísalo y apruébalo antes de activarlo; te llegó un correo con los datos.`;
+   if(!d.id)throw new Error('No se pudo crear la recepcionista de voz: '+JSON.stringify(d).slice(0,600));
+   const resumen='RECEPCIONISTA DE VOZ CREADA ✅\nNombre: '+(d.agentName||'')+'\nID: '+d.id+'\nNegocio: '+v('v_negocio');
    estado.resultados.voz=resumen;guardar();
-   out.innerHTML='<span class="borrador">PRODUCTO FINAL — BORRADOR PARA APROBAR</span>\n'+esc(resumen);
+   esperarVoz(out,d.solicitudId,'\n\n<span class="borrador">ID de solicitud: '+esc(d.solicitudId||'')+'</span>\n'+esc(resumen));
   }else{
    const datos=datosModulo(m);
    const posters=m==='redes'?productoRedes(datos):null;

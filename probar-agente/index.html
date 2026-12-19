@@ -48,7 +48,7 @@
 <body>
 <main class="wrap">
   <h1>Crear agente de prueba</h1>
-  <p class="sub">Página privada. Llena los datos del negocio y se crea el agente de voz en borrador, sin número asignado, para revisarlo y aprobarlo antes de activarlo.</p>
+  <p class="sub">Página privada. Tu recepcionista de voz atenderá a tus clientes y hará citas, creada con los datos de la URL de tu negocio.</p>
   <form class="card" id="formAgente">
     <label for="codigoAcceso">Código de acceso *</label>
     <input id="codigoAcceso" type="password" required autocomplete="off" />
@@ -56,69 +56,13 @@
     <label for="negocio">Nombre del negocio *</label>
     <input id="negocio" required placeholder="Ej. Restaurante El Fogón" />
 
-    <label for="tipoAgente">Tipo de agente *</label>
-    <select id="tipoAgente" required>
-      <option value="recepcionista">Recepcionista normal</option>
-      <option value="restaurante">Restaurante</option>
-      <option value="taller">Taller</option>
-      <option value="citas">Citas y servicios</option>
-    </select>
-
-    <label for="tipoNegocio">Tipo de negocio *</label>
-    <select id="tipoNegocio" required>
-      <option value="restaurante">Restaurante</option>
-      <option value="taller">Taller</option>
-      <option value="salon">Salón / barbería</option>
-      <option value="clinica">Clínica</option>
-      <option value="tienda">Tienda</option>
-      <option value="otro">Otro</option>
-    </select>
-
-    <label>¿Qué debe hacer el agente?</label>
-    <div class="checks">
-      <label><input type="checkbox" name="funciones" value="dar información" checked /> Dar información</label>
-      <label><input type="checkbox" name="funciones" value="tomar pedidos" /> Tomar pedidos</label>
-      <label><input type="checkbox" name="funciones" value="reservaciones" /> Reservaciones</label>
-      <label><input type="checkbox" name="funciones" value="agendar citas" /> Agendar citas</label>
-      <label><input type="checkbox" name="funciones" value="transferir a humano" checked /> Transferir a humano</label>
-    </div>
-
-    <label for="servicios">Servicios o menú con precios</label>
-    <textarea id="servicios" placeholder="Ej. Café con leche $3.99, Sándwich cubano $8.99..."></textarea>
-
-    <label for="horarios">Horarios</label>
-    <input id="horarios" placeholder="Ej. Lunes a sábado 8am–8pm, domingo cerrado" />
-
-    <label for="direccion">Dirección</label>
-    <input id="direccion" placeholder="Dirección del negocio" />
-
-    <label for="telefonoNegocio">Teléfono del negocio</label>
-    <input id="telefonoNegocio" type="tel" placeholder="Ej. 305-555-0100" />
-
-    <label for="telefonoHumano">Teléfono para transferir a humano</label>
-    <input id="telefonoHumano" type="tel" placeholder="Ej. 305-506-7218" />
-
-    <label for="idioma">Idioma</label>
-    <select id="idioma">
-      <option value="espanol">Español</option>
-      <option value="ingles">Inglés</option>
-      <option value="ambos">Ambos</option>
-    </select>
-
     <label for="nombreAgente">Nombre del agente</label>
     <input id="nombreAgente" value="Sofia" />
 
-    <label for="tono">Tono</label>
-    <select id="tono">
-      <option value="amable">Amable</option>
-      <option value="profesional">Profesional</option>
-      <option value="divertido">Divertido</option>
-    </select>
+    <label for="urlNegocio">URL del negocio (Google Maps o página web)</label>
+    <input id="urlNegocio" type="url" placeholder="https://..." />
 
-    <label for="notas">Notas adicionales</label>
-    <textarea id="notas" placeholder="Cualquier regla o dato extra para el agente"></textarea>
-
-    <button type="submit" id="btnCrear">Crear agente en borrador</button>
+    <button type="submit" id="btnCrear">Crear mi recepcionista de voz</button>
     <div id="resultado" role="status"></div>
   </form>
 </main>
@@ -132,23 +76,8 @@
     e.preventDefault();
     btn.disabled = true;
     btn.textContent = 'Creando agente...';
-    out.className = ''; out.textContent = '';
-    const datos = {
-      codigoAcceso: val('codigoAcceso'),
-      negocio: val('negocio'),
-      tipoAgente: val('tipoAgente'),
-      tipoNegocio: val('tipoNegocio'),
-      funciones: [...document.querySelectorAll('input[name=funciones]:checked')].map(c => c.value),
-      servicios: val('servicios'),
-      horarios: val('horarios'),
-      direccion: val('direccion'),
-      telefonoNegocio: val('telefonoNegocio'),
-      telefonoHumano: val('telefonoHumano'),
-      idioma: val('idioma'),
-      nombreAgente: val('nombreAgente') || 'Sofia',
-      tono: val('tono'),
-      notas: val('notas')
-    };
+    out.className='ok'; out.innerHTML='📞 Construyendo tu recepcionista de voz… espera aquí, no cierres esta página.';
+    const datos = {codigoAcceso: val('codigoAcceso'), negocio: val('negocio'), nombreAgente: val('nombreAgente') || 'Sofia', urlNegocio: val('urlNegocio')};
     try {
       const r = await fetch(WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(datos)});
       const j = await r.json().catch(() => ({}));
@@ -158,7 +87,15 @@
         out.textContent = 'Código de acceso incorrecto. Revisa el código e inténtalo de nuevo.';
       } else if (d && d.id) {
         out.className = 'ok';
-        out.textContent = '✅ Agente creado en borrador.\nNombre: ' + (d.agentName || '') + '\nID: ' + d.id + '\nSin número asignado: revísalo y apruébalo antes de activarlo. Te llegó un correo con los datos.';
+        out.textContent = '✅ Recepcionista de voz creada.\nNombre: ' + (d.agentName || '') + '\nID: ' + d.id + '\nConstruyendo conocimiento, calendario y número… el número para probarla aparecerá aquí.';
+        const inicio=Date.now();
+        while(Date.now()-inicio<20*60*1000){
+          await new Promise(r=>setTimeout(r,12000));
+          try{const rr=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-resultado-status?id='+encodeURIComponent(d.solicitudId));
+          const jj=await rr.json().catch(()=>({}));const dd=jj.data||jj;
+          if(dd.listo&&dd.telefono){out.innerHTML='🎉 TU RECEPCIONISTA ESTÁ LISTA ✅<br>Llama a este número para probarla:<br><a style="font-size:1.6em;color:#fff" href="tel:'+dd.telefono.replace(/[^+0-9]/g,'')+'">'+dd.telefono+'</a>';break;}
+          }catch(e){}
+        }
       } else {
         out.className = 'error';
         out.textContent = 'No se pudo crear el agente. Respuesta: ' + JSON.stringify(d).slice(0, 500);
@@ -168,7 +105,7 @@
       out.textContent = 'Error de conexión al crear el agente: ' + err.message;
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Crear agente en borrador';
+      btn.textContent = 'Crear mi recepcionista de voz';
     }
   });
 </script>
