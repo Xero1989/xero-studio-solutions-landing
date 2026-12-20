@@ -135,10 +135,10 @@ redes:`<h3>1. Conecta tus redes</h3><p class="sub">Al tocar, registramos tu soli
  <button class="btn sec" type="button" onclick="conectarRed('Instagram')">Conectar Instagram</button>
  <button class="btn sec" type="button" onclick="conectarRed('TikTok')">Conectar TikTok</button></p>
  <div class="resultado" id="res-conectar"></div>
- <h3 style="margin-top:26px">2. Tu marca</h3>
+ <h3 style="margin-top:26px">2. Tu negocio</h3>
  ${campo('r_negocio','Nombre del negocio')}${campo('r_tipo','Tipo de negocio','Restaurante, taller, salón...')}
- ${campo('r_colores','Colores de tu marca','Morado y dorado')}${area('r_ofertas','Ofertas y productos a promocionar','Especial de almuerzo $9.99, 2x1 los martes...')}
- ${area('r_estilo','Estilo que te gusta / notas','Fotos de comida, texto grande, en español...')}`,
+ ${campo('r_url','URL de Google Maps o de tu negocio','https://maps.google.com/... o https://tunegocio.com','url')}
+ ${area('r_notas','Notas','Estilo que te gusta o algo específico que quieras: fotos de comida, texto grande, en español...')}`,
 reviews:`${campo('g_negocio','Nombre del negocio')}${campo('g_enlace','Enlace de tu ficha de Google (para reseñas)','https://g.page/...')}
  ${campo('g_tel','Teléfono del negocio','','tel')}<label>¿Cuándo pedir la reseña?</label><select id="g_cuando"><option>Al terminar el servicio</option><option>2 horas después</option><option>Al día siguiente</option></select>
  ${area('g_notas','Notas','Solo clientes que pagaron, en español e inglés...')}`,
@@ -164,14 +164,13 @@ const v=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
 function productoRedes(d){
  const temas=['Oferta de la semana','Producto estrella','Detrás de cámaras','Testimonio de cliente','Especial del día','Tip útil para tus clientes','Nuevo en el menú/servicio','Promoción de fin de semana','Conoce a nuestro equipo','Pregunta a la comunidad'];
  const dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
- const ofertas=(d.ofertas||'nuestras ofertas').split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
  let posters=[];
- for(let i=0;i<30;i++){const t=temas[i%temas.length],o=ofertas[i%ofertas.length];
-  posters.push({dia:`Día ${i+1} · ${dias[i%7]}`,titulo:`${t}: ${o}`,texto:`En ${d.negocio} te esperamos. ${o}. Escríbenos o visítanos hoy. #${d.negocio.replace(/\s+/g,'')} #Miami`});}
+ for(let i=0;i<30;i++){const t=temas[i%temas.length];
+  posters.push({dia:`Día ${i+1} · ${dias[i%7]}`,titulo:t,texto:`En ${d.negocio} te esperamos. Escríbenos o visítanos hoy. #${d.negocio.replace(/\s+/g,'')} #Miami`});}
  return posters;
 }
 function textoProducto(modulo,d,extra){
- if(modulo==='redes')return 'PLAN DE 30 PÓSTERS (borrador para aprobar, nada publicado)\nNegocio: '+d.negocio+'\nColores: '+d.colores+'\n\n'+extra.map(p=>`${p.dia} — ${p.titulo}\n${p.texto}`).join('\n\n');
+ if(modulo==='redes')return 'PLAN DE 30 PÓSTERS (borrador para aprobar, nada publicado)\nNegocio: '+d.negocio+'\nURL del negocio: '+(d.url_negocio||'')+'\nNotas: '+(d.notas||'')+'\n\n'+extra.map(p=>`${p.dia} — ${p.titulo}\n${p.texto}`).join('\n\n');
  if(modulo==='chat')return `PROMPT DEL AGENTE DE CHAT (borrador listo para crear)\n\nEres ${d.nombre||'Sofia'}, la asistente virtual de ${d.negocio}. Atiendes en español, amable y breve, una pregunta a la vez. Conoces estos servicios y precios:\n${d.servicios}\nHorarios: ${d.horarios}. Dirección: ${d.direccion}. Captura nombre y teléfono de cada interesado y ofrece agendar. Si no sabes algo, ofrece pasar el mensaje al equipo (${d.tel}). Nunca inventes precios.\n\nWIDGET: se instala pegando un código en tu página; te lo enviamos al aprobar.`;
  if(modulo==='reviews')return `PLAN GOOGLE REVIEWS (borrador, no se envió ningún mensaje)\nNegocio: ${d.negocio}\nEnlace de reseñas: ${d.enlace}\nMomento de envío: ${d.cuando}\n\nMENSAJE LISTO:\nHola {nombre}, gracias por tu visita a ${d.negocio}. ¿Nos regalas 30 segundos? Tu reseña nos ayuda muchísimo: ${d.enlace}\n\nFlujo: cliente atendido → mensaje automático → si deja 4-5 estrellas, agradecimiento; si es baja, aviso privado a ti para resolverlo.`;
  if(modulo==='tienda'&&d.tipo==='restaurante')return `VISTA PREVIA — TIENDA DE PEDIDOS DE RESTAURANTE (borrador, no publicada)\nRestaurante: ${d.negocio} · Horario de pedidos: ${d.horario}\nPickup: ${d.pickup?'sí':'no'} · Delivery: ${d.delivery?'sí':'no'} · Cobro: enlace de pago (${d.pagos})\nPOS existente a conectar: ${d.pos||'ninguno (se configura uno)'} — los pedidos caen en tu cocina e impresora actuales.\n\nMENÚ POR CATEGORÍAS:\n${d.menu}\n\nMODIFICADORES:\n${d.modificadores}\n\nFlujo del cliente: ve el menú → elige platos y modificadores → pickup o delivery → paga con enlace seguro → pedido entra a cocina → aviso cuando esté listo. Sin comisión de apps de delivery.`;
@@ -180,7 +179,7 @@ function textoProducto(modulo,d,extra){
  return '';
 }
 function datosModulo(m){
- if(m==='redes')return{negocio:v('r_negocio'),tipo:v('r_tipo'),colores:v('r_colores'),ofertas:v('r_ofertas'),estilo:v('r_estilo')};
+ if(m==='redes')return{negocio:v('r_negocio'),tipo:v('r_tipo'),url_negocio:v('r_url'),notas:v('r_notas')};
  if(m==='chat')return{negocio:v('c_negocio'),nombre:v('c_nombre'),servicios:v('c_servicios'),horarios:v('c_horarios'),direccion:v('c_direccion'),tel:v('c_tel'),tono:v('c_tono')};
  if(m==='reviews')return{negocio:v('g_negocio'),enlace:v('g_enlace'),tel:v('g_tel'),cuando:v('g_cuando'),notas:v('g_notas')};
  if(m==='tienda')return{negocio:v('t_negocio'),tipo:v('t_tipo'),menu:v('t_menu'),modificadores:v('t_modificadores'),pickup:document.getElementById('t_pickup')?.checked,delivery:document.getElementById('t_delivery')?.checked,horario:v('t_horario'),pos:v('t_pos'),productos:v('t_productos'),pagos:v('t_pagos'),envios:v('t_envios'),colores:v('t_colores'),notas:v('t_notas')};
@@ -194,7 +193,7 @@ async function enviar(url,body){
 window.conectarRed=async red=>{
  const out=document.getElementById('res-conectar');out.className='resultado ok';out.textContent='Registrando solicitud de conexión con '+red+'...';
  try{const d=await enviar(WH_MOD('redes'),{codigoAcceso:codigo(),modulo:'conectar-red',paquete:estado.paquete,negocio:v('r_negocio'),
-   producto:'Solicitud de conexión OAuth: '+red+'. Enviar al cliente el enlace seguro de autorización de su subcuenta. Nunca pedir contraseña.',datos:{red,negocio:v('r_negocio')}});
+   producto:'Solicitud de conexión OAuth: '+red+'. Enviar al cliente el enlace seguro de autorización de su subcuenta. Nunca pedir contraseña.',datos:{red,negocio:v('r_negocio'),tipo:v('r_tipo'),url_negocio:v('r_url'),notas:v('r_notas')}});
   out.className='resultado '+(d.error?'error':'ok');
   out.textContent=d.error==='codigo_incorrecto'?'Código de acceso incorrecto (ponlo en Inicio).':'✅ Solicitud registrada. Te enviamos el enlace seguro para autorizar '+red+'; tu contraseña nunca pasa por nosotros.';
  }catch(e){out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
