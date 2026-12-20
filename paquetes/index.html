@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Paquetes | Xero Studio Solutions</title>
+<meta name="description" content="Paquetes por funciones: Recepcionista, Presencia, Citas Pro, Ventas, Restaurante y Todo Incluido. Instalación gratis y demo sin compromiso." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:#05051c;
+    color:#EDEBFF;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1470px;margin:0 auto;padding-left:clamp(16px,2.4vw,34px);padding-right:clamp(16px,2.4vw,34px)}
+  .narrow{max-width:1180px;margin:0 auto;padding-left:clamp(16px,2.4vw,34px);padding-right:clamp(16px,2.4vw,34px)}
+
+  /* ---------- glow background ---------- */
+  .bg-glow{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+    radial-gradient(1100px 620px at 85% -10%,rgba(217,70,239,.20),transparent 60%),
+    radial-gradient(1000px 700px at -10% 20%,rgba(59,90,246,.22),transparent 60%),
+    radial-gradient(900px 600px at 50% 115%,rgba(124,58,237,.18),transparent 60%),
+    linear-gradient(180deg,#07072a 0%,#05051c 45%,#080826 100%);}
+  .bg-glow::after{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(196,181,253,.13) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 55%);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 55%);}
+
+  /* ---------- header (idéntico a la principal) ---------- */
+  header#siteHeader{position:fixed;top:0;left:0;right:0;padding-top:14px;z-index:90;pointer-events:none}
+  .topbar{
+    pointer-events:auto;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:10px 12px 10px 16px;border-radius:999px;
+    background:linear-gradient(120deg,rgba(38,16,96,.78),rgba(13,7,51,.72) 55%,rgba(74,14,88,.72));
+    border:1px solid rgba(196,181,253,.38);
+    backdrop-filter:blur(18px) saturate(1.5);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);
+    transition:box-shadow .25s ease,border-color .25s ease;
+  }
+  header#siteHeader.scrolled .topbar{box-shadow:0 18px 50px rgba(2,0,20,.55);border-color:rgba(196,181,253,.55)}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:19px;color:#fff;line-height:1.05;flex-shrink:0;min-height:44px}
+  .logo-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;
+    background:linear-gradient(92deg,#7C3AED,#A21CAF 55%,#D946EF);
+    box-shadow:0 8px 24px rgba(162,28,175,.45)}
+  .logo small{display:block;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#C4B5FD;font-weight:700;margin-top:2px}
+
+  nav.menu{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.18);border-radius:999px;padding:4px}
+  nav.menu > a, nav.menu > .has-drop > button{
+    padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;color:#DCD6FF;
+    background:none;border:none;min-height:38px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    transition:background .2s,color .2s}
+  nav.menu > a:hover, nav.menu > .has-drop > button:hover{color:#fff;background:rgba(255,255,255,.08)}
+  nav.menu > a.active{color:#fff;background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+  .chev{transition:transform .2s}
+  .has-drop{position:relative}
+  .has-drop.open .chev,.has-drop:hover .chev{transform:rotate(180deg)}
+
+  .dropdown{
+    position:absolute;top:calc(100% + 16px);left:50%;transform:translate(-50%,8px);
+    width:min(680px,94vw);background:#fff;color:#171233;border-radius:24px;padding:14px;
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    box-shadow:0 30px 80px rgba(2,0,30,.55);
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;
+  }
+  .has-drop:hover .dropdown,.has-drop:focus-within .dropdown,.has-drop.open .dropdown{
+    opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+  .drop-item{display:flex;gap:13px;align-items:flex-start;padding:12px;border-radius:16px;transition:background .15s;min-height:44px}
+  .drop-item:hover{background:#F3EFFF}
+  .drop-ico{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#7C3AED,#C026D3 60%,#D946EF)}
+  .drop-ico svg{width:20px;height:20px}
+  .drop-item strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#171233}
+  .drop-item span{display:block;font-size:13px;line-height:1.4;color:#5B5578;margin-top:2px}
+
+  .cta-phone{
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:999px;
+    background:linear-gradient(92deg,#7C3AED,#C026D3 55%,#D946EF);color:#fff;font-weight:700;font-size:15px;white-space:nowrap;
+    box-shadow:0 10px 28px rgba(192,38,211,.4);transition:transform .15s,box-shadow .15s}
+  .cta-phone:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(192,38,211,.5)}
+  .cta-phone svg{width:17px;height:17px}
+
+  .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(196,181,253,.35);
+    background:rgba(255,255,255,.06);color:#fff;place-items:center;flex-shrink:0}
+  .burger svg{width:22px;height:22px}
+
+  .mobile-menu{
+    pointer-events:auto;display:none;margin-top:10px;border-radius:28px;padding:14px;
+    background:linear-gradient(150deg,rgba(38,16,96,.94),rgba(13,7,51,.94) 55%,rgba(74,14,88,.94));
+    border:1px solid rgba(196,181,253,.38);
+    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+    box-shadow:0 30px 80px rgba(2,0,30,.6);
+    max-height:calc(100dvh - 110px);overflow-y:auto}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;min-height:46px;padding:10px 14px;border-radius:14px;
+    font-size:16px;font-weight:600;color:#DCD6FF}
+  .mobile-menu a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .mobile-menu a.active{color:#fff;background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+  .mobile-menu .mm-label{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#A78BFA;padding:14px 14px 4px}
+  .mobile-menu .mm-call{justify-content:center;margin-top:14px;color:#fff;font-weight:700;
+    background:linear-gradient(92deg,#7C3AED,#C026D3 55%,#D946EF);border-radius:999px;min-height:50px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:168px 0 44px;text-align:center}
+  .hero .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(196,181,253,.3);
+    font-size:13.5px;font-weight:600;color:#DCD6FF}
+  .hero .pill .dot{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(40px,6vw,68px);line-height:1.05;margin:22px auto 16px;max-width:820px;color:#fff}
+  h1 .grad{background:linear-gradient(92deg,#60A5FA,#8B5CF6 45%,#E879F9);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .hero p{font-size:clamp(16px,2vw,19px);line-height:1.65;color:#C9C2F2;max-width:640px;margin:0 auto}
+
+  /* ---------- contact layout ---------- */
+  .contact{padding:26px 0 90px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:start}
+
+  .info h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px);
+    line-height:1.15;margin:6px 0 12px;color:#fff}
+  .info > p{color:#C9C2F2;line-height:1.65;font-size:16px;margin:0 0 26px;max-width:440px}
+  .info-card{display:flex;gap:16px;align-items:center;padding:18px 20px;margin-bottom:14px;border-radius:22px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.22);
+    transition:background .2s,border-color .2s,transform .2s;min-height:44px}
+  a.info-card:hover{background:rgba(255,255,255,.09);border-color:rgba(196,181,253,.45);transform:translateY(-2px)}
+  .info-ico{width:50px;height:50px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#7C3AED,#C026D3 60%,#D946EF);box-shadow:0 10px 26px rgba(162,28,175,.35)}
+  .info-ico svg{width:23px;height:23px}
+  .info-card small{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#A78BFA;margin-bottom:3px}
+  .info-card strong{display:block;font-size:17px;font-weight:700;color:#fff;word-break:break-word}
+  .info-card .sub{display:block;font-size:13.5px;color:#B4ACDF;margin-top:2px}
+  .info-note{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:16px 18px;border-radius:18px;
+    background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.28);color:#D9F5E8;font-size:14.5px;line-height:1.55}
+  .info-note svg{width:20px;height:20px;flex-shrink:0;color:#34D399;margin-top:1px}
+
+  /* ---------- form card ---------- */
+  .form-card{background:#fff;color:#171233;border-radius:30px;padding:clamp(24px,3.4vw,40px);
+    box-shadow:0 40px 100px rgba(2,0,30,.55)}
+  .form-card h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:26px;margin:0 0 6px}
+  .form-card .form-sub{color:#5B5578;font-size:15px;line-height:1.55;margin:0 0 24px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13.5px;font-weight:700;color:#2B2452;margin-bottom:7px}
+  .field label .req{color:#C026D3}
+  .field input,.field select,.field textarea{
+    width:100%;min-height:50px;padding:13px 16px;border-radius:14px;
+    border:1.5px solid #E2DDF5;background:#FAF9FF;color:#171233;
+    font-family:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none}
+  .field textarea{min-height:118px;resize:vertical;line-height:1.55}
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237C3AED' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+  .field input::placeholder,.field textarea::placeholder{color:#9A93BE}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:#8B5CF6;box-shadow:0 0 0 4px rgba(139,92,246,.16);background:#fff}
+  .btn-send{
+    width:100%;min-height:56px;border:none;border-radius:999px;margin-top:6px;
+    background:linear-gradient(92deg,#7C3AED,#C026D3 55%,#D946EF);color:#fff;
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 14px 34px rgba(192,38,211,.38);transition:transform .15s,box-shadow .15s,opacity .15s}
+  .btn-send:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 42px rgba(192,38,211,.48)}
+  .btn-send:disabled{opacity:.65;cursor:wait}
+  .btn-send svg{width:19px;height:19px}
+  .form-privacy{font-size:13px;color:#8A83B3;text-align:center;margin:14px 0 0;line-height:1.5}
+
+  .form-status{display:none;border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6;margin-bottom:20px}
+  .form-status.show{display:block}
+  .form-status.success{background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46}
+  .form-status.error{background:#FFF1F2;border:1px solid #FDA4AF;color:#881337}
+  .form-status strong{font-family:'Plus Jakarta Sans',sans-serif}
+  .form-status a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+
+  /* ---------- embeds (formulario y calendario) ---------- */
+  .embed-form{width:100%;min-height:700px}
+  .embed-form iframe{width:100%;min-height:700px;display:block}
+  .booking{padding:10px 0 100px}
+  .booking h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,38px);
+    line-height:1.15;margin:0 0 10px;color:#fff;text-align:center}
+  .booking .booking-sub{color:#C9C2F2;line-height:1.65;font-size:16.5px;text-align:center;max-width:620px;margin:0 auto 30px}
+  .booking-card{background:#fff;border-radius:30px;padding:clamp(14px,2.4vw,28px);
+    box-shadow:0 40px 100px rgba(2,0,30,.55);max-width:920px;margin:0 auto}
+  .embed-cal{width:100%;min-height:800px}
+  .embed-cal iframe{width:100%;min-height:800px;display:block}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid rgba(196,181,253,.16);padding:48px 0 40px;background:rgba(4,3,24,.55)}
+  .footer-grid{display:flex;flex-wrap:wrap;gap:34px;justify-content:space-between;align-items:flex-start}
+  .footer-brand p{color:#A79ED6;font-size:14.5px;line-height:1.6;max-width:320px;margin:14px 0 0}
+  .footer-col h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:#C4B5FD;margin:4px 0 14px}
+  .footer-col a{display:flex;align-items:center;min-height:38px;font-size:15px;color:#DCD6FF;padding:4px 0}
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{margin-top:38px;padding-top:22px;border-top:1px solid rgba(196,181,253,.12);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:#8A83B3;font-size:13.5px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1120px){
+    nav.menu{display:none}
+    .burger{display:grid}
+  }
+  @media (max-width:900px){
+    .contact-grid{grid-template-columns:1fr}
+    .info > p{max-width:none}
+    .hero{padding-top:142px}
+  }
+  @media (max-width:560px){
+    .cta-phone{display:none}
+    .field-row{grid-template-columns:1fr}
+    .dropdown{grid-template-columns:1fr}
+    .info-card{padding:16px}
+    .info-card strong{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VBC0QJ1RE7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VBC0QJ1RE7');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zvlkp8non4");
+</script>
+<!-- GA4 conversion events -->
+<script>
+(function(){
+  function sendEvent(name, params){
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+  }
+  document.addEventListener('click', function(e){
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+      sendEvent('whatsapp_click', {link_url: href, page_path: location.pathname});
+    } else if (href.indexOf('tel:') === 0) {
+      sendEvent('call_click', {link_url: href, page_path: location.pathname});
+    }
+  }, true);
+  document.addEventListener('DOMContentLoaded', function(){
+    var status = document.getElementById('formStatus');
+    var form = document.getElementById('contactForm');
+    if (!status || !form || !window.MutationObserver) return;
+    var fired = false;
+    new MutationObserver(function(){
+      var ok = status.classList.contains('show') && status.classList.contains('success');
+      if (ok && !fired) {
+        fired = true;
+        sendEvent('generate_lead', {form_id: 'contactForm', page_path: location.pathname});
+      } else if (!ok) {
+        fired = false;
+      }
+    }).observe(status, {attributes: true, attributeFilter: ['class']});
+  });
+})();
+</script>
+<style>/* menu fix: hover bridge + icons */
+.dropdown::after{content:"";position:absolute;left:-60px;right:-60px;top:100%;height:24px}
+.drop-panel a .drop-ic{display:grid!important;place-items:center!important}
+.drop-panel a .drop-ic svg{display:block;margin:auto}
+</style>
+<style id="xero-menu-css">
+#siteHeader{--grad-btn:linear-gradient(92deg,#7C3AED,#C026D3);--grad-icon:linear-gradient(135deg,#A855F7,#D946EF);--ink:#1E1B4B;--muted:#64748B;--line:#E9D5FF;--lav:#F5F3FF;position:fixed;top:0;left:0;right:0;z-index:90;color:#fff;padding:14px 0 0;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+#siteHeader .wrap{max-width:1470px;margin:0 auto;padding:0 clamp(16px,2.4vw,34px);pointer-events:none}
+#siteHeader .topbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:999px;background:linear-gradient(120deg,rgba(38,16,96,.78),rgba(13,7,51,.72) 55%,rgba(74,14,88,.72));border:1px solid rgba(196,181,253,.38);backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(4,2,24,.45)}
+#siteHeader.scrolled .topbar{padding-top:7px;padding-bottom:7px;background:linear-gradient(120deg,rgba(30,12,80,.94),rgba(10,5,42,.94) 55%,rgba(60,10,74,.94))}
+#siteHeader .logo{display:flex;align-items:center;gap:11px;line-height:1.05;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:#fff;text-decoration:none}
+#siteHeader .logo-mark{position:relative;width:42px;height:42px;border-radius:14px;background:var(--grad-btn);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 10px 24px rgba(192,38,211,.55);flex:none}
+#siteHeader .logo small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#C4B5FD;margin-top:2px}
+#siteHeader .menu{display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.18);border-radius:999px;padding:4px}
+#siteHeader .menu>a,#siteHeader .dropbtn{position:relative;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;color:#DCD6FF;background:none;border:0;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;font-family:inherit}
+#siteHeader .menu>a:hover,#siteHeader .dropbtn:hover{color:#fff;background:rgba(167,139,250,.18)}
+#siteHeader .menu>a.active,#siteHeader .dropbtn.active{color:#fff;background:linear-gradient(92deg,rgba(124,58,237,.55),rgba(192,38,211,.45))}
+#siteHeader .dropdown{position:relative}
+#siteHeader .dropdown::after{content:"";position:absolute;left:-60px;right:-60px;top:100%;height:24px}
+#siteHeader .chev{transition:transform .25s}
+#siteHeader .dropdown:hover .chev,#siteHeader .dropdown.open .chev{transform:rotate(180deg)}
+#siteHeader .drop-panel{position:absolute;top:calc(100% + 18px);left:50%;width:min(680px,94vw);transform:translate(-50%,12px) scale(.98);opacity:0;visibility:hidden;pointer-events:none;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px;box-shadow:0 30px 70px rgba(30,10,80,.35);transition:opacity .25s,transform .25s,visibility .25s}
+#siteHeader .dropdown:hover .drop-panel,#siteHeader .dropdown:focus-within .drop-panel,#siteHeader .dropdown.open .drop-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#siteHeader .drop-panel a{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:16px;text-decoration:none;color:var(--ink)}
+#siteHeader .drop-panel a:hover{background:var(--lav)}
+#siteHeader .drop-panel a .drop-ic{width:40px;height:40px;border-radius:12px;background:var(--grad-icon);color:#fff;display:grid!important;place-items:center!important;flex:none;box-shadow:0 8px 18px rgba(162,28,175,.35)}
+#siteHeader .drop-ic svg{width:19px;height:19px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#siteHeader .drop-panel a b{display:block;font-size:14.5px;line-height:1.3}
+#siteHeader .drop-panel a span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+#siteHeader .cta-phone{display:inline-flex;align-items:center;gap:9px;background:var(--grad-btn);color:#fff!important;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 12px 28px rgba(192,38,211,.5);white-space:nowrap;text-decoration:none}
+#siteHeader .cta-phone svg{width:17px;height:17px}
+#siteHeader .burger{display:none;background:rgba(167,139,250,.16);border:1px solid rgba(196,181,253,.35);border-radius:50%;width:46px;height:46px;color:#fff;font-size:19px;flex:none;cursor:pointer}
+#siteHeader .mobile-menu{pointer-events:auto;display:none;margin-top:10px;border:1px solid rgba(196,181,253,.35);border-radius:26px;padding:12px 18px 18px;background:linear-gradient(160deg,rgba(30,12,80,.96),rgba(10,5,42,.96));backdrop-filter:blur(18px)}
+#siteHeader .mobile-menu.open{display:block}
+#siteHeader .mobile-menu .mm-label{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#A78BFA;margin:12px 2px 4px}
+#siteHeader .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(167,139,250,.16);font-weight:600;min-height:50px;color:#EDE9FE;text-decoration:none}
+#siteHeader .mobile-menu a span{color:#F0ABFC}
+#siteHeader .mobile-menu .mm-cta{justify-content:center;border:0;border-radius:999px;background:var(--grad-btn);color:#fff;margin-top:16px;padding:14px}
+@media(max-width:900px){#siteHeader .menu{display:none}#siteHeader .burger{display:grid;place-items:center}#siteHeader .cta-phone{display:none}#siteHeader .logo{font-size:17px}#siteHeader .drop-panel{grid-template-columns:1fr}}
+</style><style id="pk-css">.pk-wrap{max-width:1180px;margin:0 auto;padding:10px 22px 70px}.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.pk-card{position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(168,85,247,.35);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column}.pk-card.hot{border-color:#ec4899;box-shadow:0 0 0 1px #ec4899,0 18px 50px rgba(236,72,153,.18)}.pk-badge{position:absolute;top:-13px;right:22px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}.pk-card h2{margin:0 0 8px;font-size:26px}.pk-price{font-size:42px;font-weight:800;margin:4px 0 16px}.pk-price small{font-size:16px;opacity:.7;font-weight:600}.pk-card ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}.pk-card li{padding-left:26px;position:relative;line-height:1.45}.pk-card li:before{content:"✓";position:absolute;left:0;color:#c084fc;font-weight:800}.pk-btn{margin-top:auto;text-align:center;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff!important;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:14px}.pk-note{text-align:center;margin-top:34px;opacity:.9}</style><style>
+#siteHeader .menu-group{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.18);border-radius:999px;padding:4px;flex:none}
+#siteHeader .menu-group .menu{background:transparent;border:0;padding:0}
+#siteHeader .lang-wrap{position:relative;flex:none}
+#siteHeader .lang-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:42px;padding:9px 13px;border-radius:999px;border:0;background:transparent;color:#DCD6FF;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+#siteHeader .lang-btn:hover,#siteHeader .lang-btn.open{background:rgba(255,255,255,.12);color:#fff}
+#siteHeader #langFlag{display:inline-flex;align-items:center;line-height:1;flex:none} #siteHeader .flag-svg{display:block;width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35);flex:none}
+#siteHeader .lang-btn .chev{width:12px;height:12px;transition:transform .3s}
+#siteHeader .lang-btn.open .chev{transform:rotate(180deg)}
+#siteHeader .lang-menu{position:absolute;top:calc(100% + 14px);right:0;min-width:196px;background:#0a0a2a;border:1px solid rgba(196,181,253,.4);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.45);padding:.45rem;display:none;z-index:95}
+#siteHeader .lang-menu.open{display:block}
+#siteHeader .lang-opt{display:flex;align-items:center;gap:.65rem;width:100%;min-height:46px;padding:.6rem .75rem;border:0;border-radius:11px;background:none;color:#e5e5ff;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-align:left}
+#siteHeader .lang-opt:hover{background:rgba(255,255,255,.09)}
+#siteHeader .lang-opt .code{font-size:.7rem;font-weight:800;letter-spacing:.06em;background:rgba(147,51,234,.4);border:1px solid rgba(216,180,254,.5);padding:.22rem .5rem;border-radius:999px;flex:none}
+#siteHeader .lang-opt .flag{display:inline-flex;align-items:center;line-height:1;flex:none}
+#siteHeader .lang-opt .check{margin-left:auto;font-weight:800;visibility:hidden}
+#siteHeader .lang-opt.active{background:linear-gradient(92deg,#7C3AED,#C026D3);color:#fff}
+#siteHeader .lang-opt.active .code{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45)}
+#siteHeader .lang-opt.active .check{visibility:visible}
+/* Hover: desplegar al pasar el mouse (como Servicios), con puente sobre el hueco */
+#siteHeader .lang-wrap{pointer-events:auto}
+#siteHeader .lang-menu{pointer-events:auto}
+#siteHeader .lang-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+#siteHeader .lang-wrap.lang-suppressed .lang-menu{display:none!important}
+@media(hover:hover) and (pointer:fine){
+#siteHeader .lang-wrap:not(.lang-suppressed):hover .lang-menu,
+#siteHeader .lang-wrap:not(.lang-suppressed):focus-within .lang-menu{display:block}
+#siteHeader .lang-wrap:hover .lang-btn,
+#siteHeader .lang-wrap:focus-within .lang-btn{background:rgba(255,255,255,.12);color:#fff}
+#siteHeader .lang-wrap:hover .lang-btn .chev,
+#siteHeader .lang-wrap:focus-within .lang-btn .chev{transform:rotate(180deg)}
+}
+@media(max-width:1240px){#siteHeader .menu{display:none!important}#siteHeader .burger{display:grid!important;place-items:center}#siteHeader .menu-group{margin-left:auto}}
+@media(max-width:560px){#siteHeader .topbar{gap:8px}#siteHeader .lang-btn{padding:8px 10px;font-size:14px;min-height:40px}}
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="logo" href="/"><span class="logo-mark">X</span><span>Xero Studio<small>Solutions</small></span></a>
+      <div class="menu-group"><nav class="menu" aria-label="Principal">
+        <a href="/" data-nav="inicio">Inicio</a>
+        <div class="dropdown" id="servicesDrop">
+          <button class="dropbtn" aria-haspopup="true" aria-expanded="false" id="dropBtn">Servicios <span class="chev">▾</span></button>
+          <div class="drop-panel">
+          <a href="/agente-de-voz/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span><span><b>Agente de Voz</b><span>Atiende llamadas, reserva y toma pedidos 24/7</span></span></a>
+          <a href="/agente-de-chat/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Agente de Chat</b><span>Web, WhatsApp, Instagram y Facebook</span></span></a>
+          <a href="/tienda-online/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span><b>Tienda Online</b><span>Vende directo, sin comisiones del 25–30%</span></span></a>
+          <a href="/google-reviews/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span><b>Google Reviews</b><span>Reputación y reseñas automáticas</span></span></a>
+          <a href="/redes-sociales/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></span><span><b>Redes Sociales</b><span>Manejo de redes y posters incluidos</span></span></a>
+          <a href="/paginas-web/"><span class="drop-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span><b>Páginas Web</b><span>Web profesional con sistema incluido</span></span></a>
+          </div>
+        </div>
+        <a href="/paquetes/" data-nav="paquetes" class="active">Paquetes</a>
+        <a href="/contacto/" data-nav="contacto">Contacto</a>
+      </nav><div class="lang-wrap" data-no-i18n><button class="lang-btn" id="langBtn" aria-label="Cambiar idioma" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><span id="langFlag" aria-hidden="true"><svg class="flag-svg flag-es" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/><rect x="4.2" y="5.2" width="2.6" height="3.6" rx=".4" fill="#AA151B"/><rect x="4.9" y="5.9" width="1.2" height="2.2" fill="#F1BF00"/></svg></span><span id="langCurrent">ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lang-menu" id="langMenu" role="menu" aria-label="Idioma / Language / Langue"><button class="lang-opt active" data-lang="es" role="menuitemradio" aria-checked="true"><span class="flag" aria-hidden="true"><svg class="flag-svg flag-es" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/><rect x="4.2" y="5.2" width="2.6" height="3.6" rx=".4" fill="#AA151B"/><rect x="4.9" y="5.9" width="1.2" height="2.2" fill="#F1BF00"/></svg></span><span class="code">ES</span>Español<span class="check">✓</span></button><button class="lang-opt" data-lang="en" role="menuitemradio" aria-checked="false"><span class="flag" aria-hidden="true"><svg class="flag-svg flag-en" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#fff"/><rect y="0.00" width="20" height="1.08" fill="#B22234"/><rect y="2.15" width="20" height="1.08" fill="#B22234"/><rect y="4.31" width="20" height="1.08" fill="#B22234"/><rect y="6.46" width="20" height="1.08" fill="#B22234"/><rect y="8.62" width="20" height="1.08" fill="#B22234"/><rect y="10.77" width="20" height="1.08" fill="#B22234"/><rect y="12.92" width="20" height="1.08" fill="#B22234"/><rect width="9" height="7.54" fill="#3C3B6E"/><circle cx="1.10" cy="1.15" r=".42" fill="#fff"/><circle cx="2.75" cy="1.15" r=".42" fill="#fff"/><circle cx="4.40" cy="1.15" r=".42" fill="#fff"/><circle cx="6.05" cy="1.15" r=".42" fill="#fff"/><circle cx="7.70" cy="1.15" r=".42" fill="#fff"/><circle cx="1.10" cy="2.70" r=".42" fill="#fff"/><circle cx="2.75" cy="2.70" r=".42" fill="#fff"/><circle cx="4.40" cy="2.70" r=".42" fill="#fff"/><circle cx="6.05" cy="2.70" r=".42" fill="#fff"/><circle cx="7.70" cy="2.70" r=".42" fill="#fff"/><circle cx="1.10" cy="4.25" r=".42" fill="#fff"/><circle cx="2.75" cy="4.25" r=".42" fill="#fff"/><circle cx="4.40" cy="4.25" r=".42" fill="#fff"/><circle cx="6.05" cy="4.25" r=".42" fill="#fff"/><circle cx="7.70" cy="4.25" r=".42" fill="#fff"/><circle cx="1.10" cy="5.80" r=".42" fill="#fff"/><circle cx="2.75" cy="5.80" r=".42" fill="#fff"/><circle cx="4.40" cy="5.80" r=".42" fill="#fff"/><circle cx="6.05" cy="5.80" r=".42" fill="#fff"/><circle cx="7.70" cy="5.80" r=".42" fill="#fff"/></svg></span><span class="code">EN</span>English<span class="check">✓</span></button><button class="lang-opt" data-lang="fr" role="menuitemradio" aria-checked="false"><span class="flag" aria-hidden="true"><svg class="flag-svg flag-fr" viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#0055A4"/><rect x="13.33" width="6.67" height="14" fill="#EF4135"/></svg></span><span class="code">FR</span>Français<span class="check">✓</span></button></div></div></div>
+      <a class="cta-phone" href="https://wa.me/17816507411" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Escríbenos por WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Inicio <span>›</span></a>
+      <div class="mm-label">Servicios</div>
+      <a href="/agente-de-voz/">Agente de Voz <span>›</span></a>
+      <a href="/agente-de-chat/">Agente de Chat <span>›</span></a>
+      <a href="/tienda-online/">Tienda Online <span>›</span></a>
+      <a href="/google-reviews/">Google Reviews <span>›</span></a>
+      <a href="/redes-sociales/">Redes Sociales <span>›</span></a>
+      <a href="/paginas-web/">Páginas Web <span>›</span></a>
+      <a href="/paquetes/">Paquetes <span>›</span></a>
+      <a href="/contacto/">Contacto <span>›</span></a>
+      <a class="mm-cta" href="https://wa.me/17816507411" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero"><div class="narrow">
+    <span class="pill"><span class="dot" aria-hidden="true"></span> Instalación gratis · Sin pago inicial</span>
+    <h1>Paquetes según <span class="grad">tu necesidad</span></h1>
+    <p>Elige el paquete por lo que tu negocio necesita resolver: atender llamadas, agendar citas, vender en línea o llenar tu restaurante.</p>
+  </div></section>
+  <section class="pk-wrap"><div class="pk-grid"><article class="pk-card"><h2>Presencia</h2><p class="pk-price">$397<small>/mes</small></p><ul><li>Landing page profesional</li><li>Agente de chat incrustado</li><li>Google Reviews automático</li><li>Ideal para empezar sin agente de voz</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20el%20paquete%20Presencia" target="_blank" rel="noopener">Quiero este paquete</a></article><article class="pk-card"><h2>Recepcionista</h2><p class="pk-price">$497<small>/mes</small></p><ul><li>Agente de voz que atiende y agenda</li><li>Agente de chat</li><li>Landing con chat incrustado</li><li>Formulario y calendario incluidos</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20el%20paquete%20Recepcionista" target="_blank" rel="noopener">Quiero este paquete</a></article><article class="pk-card"><h2>Citas Pro</h2><p class="pk-price">$597<small>/mes</small></p><ul><li>Agente de voz</li><li>Calendario de citas</li><li>Recordatorios por SMS</li><li>Google Reviews — barberías, dentistas y talleres</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20el%20paquete%20Citas%20Pro" target="_blank" rel="noopener">Quiero este paquete</a></article><article class="pk-card"><h2>Ventas</h2><p class="pk-price">$697<small>/mes</small></p><ul><li>Tienda online</li><li>Agente de chat</li><li>Redes sociales con posters</li><li>Google Reviews</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20el%20paquete%20Ventas" target="_blank" rel="noopener">Quiero este paquete</a></article><article class="pk-card"><h2>Restaurante</h2><p class="pk-price">$697<small>/mes</small></p><ul><li>Voz con órdenes y reservaciones</li><li>Agente de chat</li><li>Landing page</li><li>Conectado a tu operación</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20el%20paquete%20Restaurante" target="_blank" rel="noopener">Quiero este paquete</a></article><article class="pk-card hot"><span class="pk-badge">Todo en uno</span><h2>Todo Incluido</h2><p class="pk-price">$997<small>/mes</small></p><ul><li>Voz + chat</li><li>Landing + tienda online</li><li>Redes sociales</li><li>Google Reviews — todo en uno</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20el%20paquete%20Todo%20Incluido" target="_blank" rel="noopener">Quiero este paquete</a></article></div>
+  <p class="pk-note">¿No sabes cuál te conviene? <a href="/contacto/">Pide tu demo gratuita</a> y te recomendamos el ideal para tu negocio.</p></section>
+</main>
+
+<footer>
+  <div class="narrow">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/" aria-label="Xero Studio Solutions — Inicio">
+          <span class="logo-mark" aria-hidden="true">X</span>
+          <span>Xero Studio<small>Solutions</small></span>
+        </a>
+        <p>Sistemas de ventas y atención automática para negocios locales: llamadas, chats, pedidos y reseñas, trabajando por ti las 24 horas.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Servicios</h3>
+        <a href="/agente-de-voz/">Agente de Voz</a>
+        <a href="/agente-de-chat/">Agente de Chat</a>
+        <a href="/tienda-online/">Tienda Online</a>
+        <a href="/google-reviews/">Google Reviews</a>
+        <a href="/redes-sociales/">Redes Sociales</a>
+        <a href="/paginas-web/">Páginas Web</a>
+      </div>
+      <div class="footer-col">
+        <h3>Páginas</h3>
+        <a href="/">Inicio</a>
+        <a href="/contacto/">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <a href="tel:+17816507411">+1 781 650 7411</a>
+        <a href="https://wa.me/17816507411" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:agency@xerostudiosolutions.com">agency@xerostudiosolutions.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Xero Studio Solutions. Todos los derechos reservados.</span>
+      <span>Hecho para negocios locales.</span>
+    </div>
+  </div>
+<div style="text-align:center;padding:14px 16px 4px;font-size:13px;opacity:.8"><a href="/privacidad/">Privacidad</a> · <a href="/terminos/">Términos</a></div></footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* header scrolled */
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* services dropdown */
+  var drop = document.getElementById('servicesDrop');
+  var dropBtn = document.getElementById('servicesBtn');
+  function closeDrop(){ drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); }
+  dropBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = drop.classList.toggle('open');
+    dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if (!drop.contains(e.target)) closeDrop();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeDrop(); closeMobile(); }
+  });
+
+  /* mobile menu */
+  var burger = document.getElementById('burgerBtn');
+  var mobile = document.getElementById('mobileMenu');
+  var icoOpen = document.getElementById('burgerOpen');
+  var icoClose = document.getElementById('burgerClose');
+  function closeMobile(){
+    mobile.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Abrir menú');
+    icoOpen.style.display = '';
+    icoClose.style.display = 'none';
+  }
+  burger.addEventListener('click', function(){
+    var open = mobile.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    icoOpen.style.display = open ? 'none' : '';
+    icoClose.style.display = open ? '' : 'none';
+  });
+  mobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMobile);
+  });
+
+  /* footer year */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+})();
+</script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script><script id="xero-menu-js">document.addEventListener('click',function(e){var b=e.target.closest('#siteHeader #burger');var d=e.target.closest('#siteHeader #dropBtn');if(b){e.preventDefault();e.stopPropagation();var m=document.getElementById('mobileMenu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(d){e.preventDefault();e.stopPropagation();var dd=document.getElementById('servicesDrop');var o2=dd.classList.toggle('open');d.setAttribute('aria-expanded',o2);}else if(!e.target.closest('#siteHeader .dropdown')){var dd2=document.getElementById('servicesDrop');if(dd2)dd2.classList.remove('open');}},true);</script><script>
+(function(){
+var btn=document.getElementById("langBtn"),menu=document.getElementById("langMenu");
+if(!btn||!menu)return;
+var wrap=btn.closest(".lang-wrap");
+var hoverMq=window.matchMedia("(hover:hover) and (pointer:fine)");
+function setOpen(open,suppress){
+ menu.classList.toggle("open",open);btn.classList.toggle("open",open);
+ btn.setAttribute("aria-expanded",open?"true":"false");
+ if(wrap)wrap.classList.toggle("lang-suppressed",!!suppress);
+}
+if(wrap){
+ wrap.addEventListener("mouseenter",function(){if(hoverMq.matches)setOpen(true);});
+ wrap.addEventListener("mouseleave",function(){setOpen(false);});
+ wrap.addEventListener("focusin",function(e){if(e.target===btn&&btn.matches(":focus-visible"))setOpen(true);});
+ wrap.addEventListener("focusout",function(e){if(!wrap.contains(e.relatedTarget))setOpen(false);});
+}
+btn.addEventListener("click",function(e){
+ e.stopPropagation();
+ if(hoverMq.matches){setOpen(true);}else{setOpen(!menu.classList.contains("open"));}
+});
+menu.querySelectorAll(".lang-opt").forEach(function(opt){
+ opt.addEventListener("click",function(){
+  var lang=opt.getAttribute("data-lang");setOpen(false,true);
+  if(lang&&lang!=="es"){window.location.href="/agente-de-voz/?lang="+encodeURIComponent(lang);}
+ });
+});
+document.addEventListener("click",function(e){if(!e.target.closest(".lang-wrap"))setOpen(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){setOpen(false,true);btn.blur();}});
+})();
+</script>
+</body>
+</html>
