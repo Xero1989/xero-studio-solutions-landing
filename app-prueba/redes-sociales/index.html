@@ -130,7 +130,7 @@ voz:`<label>Tipo de agente</label><select id="v_tipo"><option value="recepcionis
 chat:`${campo('c_negocio','Nombre del negocio')}${campo('c_nombre','Nombre del agente','Sofia')}
  ${area('c_servicios','Servicios, precios y preguntas frecuentes')}${campo('c_horarios','Horarios')}${campo('c_direccion','Dirección')}
  ${campo('c_tel','Teléfono / WhatsApp de contacto','','tel')}<label>Tono</label><select id="c_tono"><option>Amable</option><option>Profesional</option><option>Divertido</option></select>`,
-redes:`<h3>1. Conecta tus redes</h3><p class="sub">Al tocar, registramos tu solicitud y te enviamos el enlace seguro de autorización. Nunca te pedimos tu contraseña.</p>
+redes:`<h3>1. Conecta tus redes</h3><p class="sub">Al tocar, se abrirá la ventana segura de autorización: pega la contraseña que te mostramos, elige tu red y autoriza con tu login oficial. Nunca te pedimos tu contraseña.</p>
  <p><button class="btn sec" type="button" onclick="conectarRed('Facebook')">Conectar Facebook</button>
  <button class="btn sec" type="button" onclick="conectarRed('Instagram')">Conectar Instagram</button>
  <button class="btn sec" type="button" onclick="conectarRed('TikTok')">Conectar TikTok</button></p>
@@ -191,12 +191,17 @@ async function enviar(url,body){
  const j=await r.json().catch(()=>({}));return j.data||j;
 }
 window.conectarRed=async red=>{
- const out=document.getElementById('res-conectar');out.className='resultado ok';out.textContent='Registrando solicitud de conexión con '+red+'...';
- try{const d=await enviar(WH_MOD('redes'),{codigoAcceso:codigo(),modulo:'conectar-red',paquete:estado.paquete,negocio:v('r_negocio'),
-   producto:'Solicitud de conexión OAuth: '+red+'. Enviar al cliente el enlace seguro de autorización de su subcuenta. Nunca pedir contraseña.',datos:{red,negocio:v('r_negocio'),tipo:v('r_tipo'),url_negocio:v('r_url'),notas:v('r_notas')}});
-  out.className='resultado '+(d.error?'error':'ok');
-  out.textContent=d.error==='codigo_incorrecto'?'Código de acceso incorrecto (ponlo en Inicio).':'✅ Solicitud registrada. Te enviamos el enlace seguro para autorizar '+red+'; tu contraseña nunca pasa por nosotros.';
- }catch(e){out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
+ const out=document.getElementById('res-conectar');out.className='resultado ok';out.textContent='Abriendo ventana segura de autorización para '+red+'...';
+ const tab=window.open('about:blank','_blank');
+ try{
+  const d=await enviar('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/app-prueba-redes-conectar',{codigoAcceso:codigo(),red});
+  if(d.error==='codigo_incorrecto'||!d.enlace){if(tab)tab.close();out.className='resultado error';out.textContent='Código de acceso incorrecto (ponlo en Inicio).';return;}
+  enviar(WH_MOD('redes'),{codigoAcceso:codigo(),modulo:'conectar-red',paquete:estado.paquete,negocio:v('r_negocio'),
+   producto:'Cliente abriendo ventana segura de autorización: '+red+'. Nunca pedir contraseña.',datos:{red,negocio:v('r_negocio'),tipo:v('r_tipo'),url_negocio:v('r_url'),notas:v('r_notas')}}).catch(()=>{});
+  if(tab)tab.location=d.enlace; else window.open(d.enlace,'_blank');
+  out.className='resultado ok';
+  out.innerHTML='✅ Se abrió la ventana segura de autorización. Pega esta contraseña, elige <b>'+esc(red)+'</b> y autoriza con tu login oficial:<br><b style="font-size:1.15em;letter-spacing:.05em">'+esc(d.clave)+'</b> <button class="btn sec" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(d.clave)+'\')">Copiar contraseña</button><br>Tu contraseña de '+esc(red)+' nunca pasa por nosotros.';
+ }catch(e){if(tab)tab.close();out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
 };
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
