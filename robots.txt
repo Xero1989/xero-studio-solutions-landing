@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app-prueba/
+Disallow: /probar-agente/
+Disallow: /capriccio/
+Sitemap: https://xerostudiosolutions.com/sitemap.xml
