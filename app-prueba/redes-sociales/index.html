@@ -59,6 +59,15 @@ textarea{min-height:100px;resize:vertical}
 .poster p{margin:0;color:#CFCBF5;font-size:13px}
 .poster label{font-size:13px;margin:12px 0 0;display:flex;gap:8px;align-items:center;font-weight:600}
 .poster input{width:auto}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;white-space:normal;margin-top:16px}
+.poster-img{background:#080826;border:3px solid #34347a;border-radius:16px;padding:10px;cursor:pointer;text-align:left}
+.poster-img img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.poster-img.sel{border-color:#D946EF;box-shadow:0 0 0 3px rgba(217,70,239,.35)}
+.poster-img .tema{font-size:13px;color:#CFCBF5;margin-top:10px;line-height:1.4}
+.poster-img .ver{font-size:12px;color:#F0ABFC;font-weight:700}
+.cambio{margin-top:20px;background:#0a0a2e;border:1px solid #34347a;border-radius:16px;padding:18px;white-space:normal}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #6d28d9;border-top-color:#fff;border-radius:50%;animation:girar 1s linear infinite;vertical-align:-4px;margin-right:10px}
+@keyframes girar{to{transform:rotate(360deg)}}
 .seccion{display:none}.seccion.activa{display:block}
 .estado{font-weight:700}.estado.si{color:#4ADE80}.estado.no{color:#F0ABFC}
 @media(max-width:760px){.layout{flex-direction:column}aside{width:100%;height:auto;position:static}nav{flex-direction:row;flex-wrap:wrap}nav a{padding:10px 12px;font-size:14px}}
@@ -135,7 +144,7 @@ redes:`<h3>1. Conecta tus redes</h3><p class="sub">Al tocar, se abrirá la venta
  <button class="btn sec" type="button" onclick="conectarRed('Instagram')">Conectar Instagram</button>
  <button class="btn sec" type="button" onclick="conectarRed('TikTok')">Conectar TikTok</button></p>
  <div class="resultado" id="res-conectar"></div>
- <h3 style="margin-top:26px">2. Tu negocio</h3>
+ <h3 style="margin-top:26px">2. Tu negocio</h3><p class="sub">Con estos datos y la URL de tu negocio creamos tus <b>5 pósters</b> aquí mismo en pantalla. Luego eliges uno, escribes qué quieres cambiar y la IA lo edita.</p>
  ${campo('r_negocio','Nombre del negocio')}${campo('r_tipo','Tipo de negocio','Restaurante, taller, salón...')}
  ${campo('r_url','URL de Google Maps o de tu negocio','https://maps.google.com/... o https://tunegocio.com','url')}
  ${area('r_notas','Notas','Estilo que te gusta o algo específico que quieras: fotos de comida, texto grande, en español...')}`,
@@ -203,6 +212,33 @@ window.conectarRed=async red=>{
   out.innerHTML='✅ Se abrió la ventana segura de autorización. Pega esta contraseña, elige <b>'+esc(red)+'</b> y autoriza con tu login oficial:<br><b style="font-size:1.15em;letter-spacing:.05em">'+esc(d.clave)+'</b> <button class="btn sec" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(d.clave)+'\')">Copiar contraseña</button><br>Tu contraseña de '+esc(red)+' nunca pasa por nosotros.';
  }catch(e){if(tab)tab.close();out.className='resultado error';out.textContent='Error de conexión: '+e.message;}
 };
+function pintarPosters(out){
+ out.className='resultado ok';
+ out.innerHTML='<span class="borrador">TUS 5 PÓSTERS — ELIGE UNO PARA PEDIR UN CAMBIO, NADA PUBLICADO</span>'+
+  '<div class="galeria">'+window._posters.map((x,i)=>
+   `<div class="poster-img${window._selPoster===i?' sel':''}" onclick="seleccionarPoster(${i})"><img alt="Póster ${i+1}" src="data:image/png;base64,${x.imagen}"><div class="tema"><span class="ver">Póster ${i+1} · versión ${x.version}</span><br>${esc(x.tema)}</div></div>`).join('')+'</div>'+
+  '<div class="cambio"><label for="notaCambio">¿Qué quieres cambiar del póster elegido?</label>'+
+  '<textarea id="notaCambio" placeholder="Ej. Pon el fondo azul, texto más grande, agrega una pizza en la mesa..."></textarea>'+
+  '<p style="margin:16px 0 0"><button class="btn" type="button" id="btnCambio" onclick="pedirCambio()">Aplicar cambio con IA</button></p>'+
+  '<div id="res-cambio" style="margin-top:12px"></div></div>';
+}
+window.seleccionarPoster=i=>{window._selPoster=i;pintarPosters(document.getElementById('res-redes'));};
+window.pedirCambio=async()=>{
+ const res=document.getElementById('res-cambio'),btn=document.getElementById('btnCambio');
+ const nota=(document.getElementById('notaCambio')||{}).value||'';
+ if(window._selPoster===undefined||window._selPoster===null){res.textContent='Primero toca el póster que quieres cambiar.';return;}
+ if(!nota.trim()){res.textContent='Escribe qué quieres cambiar.';return;}
+ btn.disabled=true;res.innerHTML='<span class="spin"></span>Editando tu póster... puede tardar un minuto.';
+ try{
+  const x=window._posters[window._selPoster];
+  const d=await enviar(WH_MOD('redes'),{codigoAcceso:codigo(),accion:'editar_poster',modulo:'redes',negocio:window._negocioPosters||'',nota:nota.trim(),imagen:x.imagen});
+  if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
+  if(d.error||!d.imagen)throw new Error(d.error||'No se pudo editar el póster.');
+  x.imagen=d.imagen;x.version++;
+  pintarPosters(document.getElementById('res-redes'));
+  document.getElementById('res-cambio').textContent='✅ Listo, aquí está la nueva versión de tu póster.';
+ }catch(e){res.textContent='⚠️ '+e.message;btn.disabled=false;}
+};
 window.crearServicio=async m=>{
  const out=document.getElementById('res-'+m),btn=document.getElementById('btn-'+m);
  btn.disabled=true;btn.textContent='Creando tu servicio...';out.className='resultado ok';out.textContent='Generando tu producto...';
@@ -219,6 +255,17 @@ window.crearServicio=async m=>{
    const resumen=`AGENTE DE VOZ CREADO ✅\nNombre: ${d.agentName||''}\nID: ${d.id}\nTipo: ${tipo} · Negocio: ${v('v_negocio')}\nEstado: borrador sin número asignado. Revísalo y apruébalo antes de activarlo; te llegó un correo con los datos.`;
    estado.resultados.voz=resumen;guardar();
    out.innerHTML='<span class="borrador">PRODUCTO FINAL — BORRADOR PARA APROBAR</span>\n'+esc(resumen);
+  }else if(m==='redes'){
+   const datos=datosModulo(m);
+   if(!datos.negocio||!datos.tipo)throw new Error('Pon el nombre y el tipo de tu negocio para crear los pósters.');
+   out.innerHTML='<span class="spin"></span>Creando tus 5 pósters con la información y la URL de tu negocio... puede tardar 1 o 2 minutos, no cierres esta pantalla.';
+   const d=await enviar(WH_MOD('redes'),{codigoAcceso:codigo(),accion:'generar_posters',modulo:'redes',paquete:estado.paquete,negocio:datos.negocio,datos});
+   if(d.error==='codigo_incorrecto')throw new Error('Código de acceso incorrecto (ponlo en Inicio).');
+   if(d.error||!d.posters||!d.posters.length)throw new Error(d.error||'No se pudieron crear los pósters. Inténtalo otra vez.');
+   window._posters=d.posters.map(x=>({tema:x.tema,imagen:x.imagen,version:1}));
+   window._negocioPosters=datos.negocio;
+   estado.resultados.redes='5 pósters creados para '+datos.negocio+' (en pantalla, nada publicado)';guardar();
+   pintarPosters(out);
   }else{
    const datos=datosModulo(m);
    const posters=m==='redes'?productoRedes(datos):null;
@@ -236,7 +283,7 @@ window.crearServicio=async m=>{
    }
   }
  }catch(e){out.className='resultado error';out.textContent='⚠️ '+e.message;}
- btn.disabled=false;btn.textContent='Crear mi servicio';renderMenu();
+ btn.disabled=false;btn.textContent=m==='redes'?'Crear mis 5 pósters':'Crear mi servicio';renderMenu();
 };
 
 /* ===== Render ===== */
@@ -251,7 +298,7 @@ function render(){
  document.querySelectorAll('.modulo').forEach(el=>{
   const m=el.dataset.modulo;
   if(!desbloqueado(m)){el.innerHTML=`<p>🔒 Este módulo no está en tu paquete actual.</p><p><a href="#paquetes">Ver paquetes</a> y paga (simulado) para desbloquearlo.</p>`;return;}
-  el.innerHTML=FORMULARIOS[m]+`<p style="margin-top:24px"><button class="btn" type="button" id="btn-${m}" onclick="crearServicio('${m}')">Crear mi servicio</button></p><div class="resultado" id="res-${m}"></div>`;
+  el.innerHTML=FORMULARIOS[m]+`<p style="margin-top:24px"><button class="btn" type="button" id="btn-${m}" onclick="crearServicio('${m}')">${m==='redes'?'Crear mis 5 pósters':'Crear mi servicio'}</button></p><div class="resultado" id="res-${m}"></div>`;
  });
  const r=document.getElementById('resumenServicios');
  if(!r){}
