@@ -381,7 +381,39 @@ footer .footer-col a:hover{color:#fff!important}
 footer .footer-bottom{margin-top:38px!important;padding-top:22px!important;border-top:1px solid rgba(196,181,253,.12)!important;display:flex!important;flex-wrap:wrap!important;gap:10px!important;justify-content:space-between!important;color:#8A83B3!important;font-size:13.5px!important}
 footer .logo{color:#fff!important;text-decoration:none!important}
 footer a{color:#DCD6FF}
-</style></head>
+</style><style id="xero-anim">
+/* Animaciones suaves compartidas (2026-12-21): entrada al hacer scroll + hover.
+   La clase .xa-reveal SOLO la añade el JS: sin JS nada queda invisible. */
+body{overflow-x:clip}
+img{max-width:100%}
+.xa-reveal{opacity:0;transform:translateY(26px) scale(.99);transition:opacity .8s ease var(--xa-d,0s),transform .8s cubic-bezier(.22,1,.36,1) var(--xa-d,0s);will-change:opacity,transform}
+.xa-reveal.xa-in{opacity:1;transform:none}
+#siteHeader .topbar{transition:padding .35s ease,background .35s ease,box-shadow .35s ease}
+#siteHeader .menu>a,#siteHeader .dropbtn,#siteHeader .lang-btn{transition:background .25s ease,color .25s ease,transform .25s ease}
+#siteHeader .menu>a:hover,#siteHeader .dropbtn:hover{transform:translateY(-1px)}
+#siteHeader .cta-phone{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+#siteHeader .cta-phone:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#siteHeader .drop-panel a{transition:background .25s ease,transform .25s ease}
+#siteHeader .drop-panel a:hover{transform:translateX(3px)}
+#siteHeader .logo-mark img{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#siteHeader .logo:hover .logo-mark img{transform:scale(1.07) rotate(-3deg)}
+.btn,.pk-btn{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+@media(hover:hover){
+ .pk-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+ .pk-card:hover{transform:translateY(-6px);border-color:rgba(236,72,153,.65);box-shadow:0 24px 60px rgba(124,58,237,.28)}
+ .pk-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+ .legal-card{transition:transform .35s ease,box-shadow .35s ease}
+ .legal-card:hover{transform:translateY(-3px)}
+ .info-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+}
+a:focus-visible,button:focus-visible{outline:2px solid #C026D3;outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){
+ .xa-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ #siteHeader .topbar,#siteHeader .menu>a,#siteHeader .dropbtn,#siteHeader .lang-btn,#siteHeader .cta-phone,#siteHeader .drop-panel a,#siteHeader .logo-mark img,.btn,.pk-btn,.pk-card,.legal-card,.info-card{transition:none!important}
+ #siteHeader .menu>a:hover,#siteHeader .dropbtn:hover,#siteHeader .cta-phone:hover,#siteHeader .drop-panel a:hover,#siteHeader .logo:hover .logo-mark img,.pk-card:hover,.pk-btn:hover,.legal-card:hover{transform:none!important}
+}
+</style>
+</head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
 
@@ -604,6 +636,37 @@ menu.querySelectorAll(".lang-opt").forEach(function(opt){
 });
 document.addEventListener("click",function(e){if(!e.target.closest(".lang-wrap"))setOpen(false);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){setOpen(false,true);btn.blur();}});
+})();
+</script>
+<script id="xero-anim-js">
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce||!("IntersectionObserver" in window))return; /* fallback: todo visible */
+  var hasExisting=!!document.querySelector(".reveal,.rv");
+  var sel=".sec-head,.stat,.pack,.pk-card,.step,details,.chan-card,.chan,.vs-card,.calc-card,.fmt-card,.plat-card,.info-card,.form-card,.booking-card,.legal-card,.faq-item,.tl-item,.sim-step,.demo-cta,.poster-cta-band,.pain article,.eco article,.cell,section[aria-label] table";
+  if(!hasExisting){sel+=", .hero h1,.hero p,.hero .lead,.legal h1,.legal h2,.pk-note,.info-note";}
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){
+    if(el.closest("#siteHeader,footer"))return false;
+    if(el.classList.contains("reveal")||el.classList.contains("rv"))return false;
+    if(el.closest(".reveal,.rv"))return false;
+    return true;
+  });
+  /* sin duplicados anidados: si un ancestro ya se anima, el hijo no */
+  els=els.filter(function(el){return !els.some(function(o){return o!==el&&o.contains(el);});});
+  if(!els.length)return;
+  var counters={};
+  els.forEach(function(el){
+    el.classList.add("xa-reveal");
+    var key=el.parentElement?(el.parentElement.className||el.parentElement.tagName):"x";
+    counters[key]=(counters[key]||0)+1;
+    el.style.setProperty("--xa-d",(Math.min((counters[key]-1)%3,2)*0.09)+"s");
+  });
+  function show(el){el.classList.add("xa-in");setTimeout(function(){el.classList.remove("xa-reveal","xa-in");el.style.removeProperty("--xa-d");},1700);}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target);}});
+  },{threshold:.1,rootMargin:"0px 0px -36px 0px"});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)show(el);});},6000); /* red de seguridad en pantalla */
 })();
 </script>
 </body>
