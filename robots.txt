@@ -3,4 +3,5 @@ Allow: /
 Disallow: /app-prueba/
 Disallow: /probar-agente/
 Disallow: /capriccio/
+Disallow: /_plantillas/
 Sitemap: https://xerostudiosolutions.com/sitemap.xml
