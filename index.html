@@ -213,8 +213,8 @@ section{padding:76px 0}
 .card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
 .price{font-weight:800;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px}
 .price small{font-weight:500;color:var(--muted);font-size:13px}
-.linkbtn{background:none;border:0;color:var(--violet);font-weight:700;font-size:15px;padding:8px 0}
-.linkbtn:hover{color:var(--magenta)}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--violet),var(--magenta));border:0;color:#fff!important;font-weight:800;font-size:15px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 22px rgba(124,58,237,.35);text-decoration:none;white-space:nowrap}
+.linkbtn:hover{color:#fff!important;filter:brightness(1.12);box-shadow:0 14px 28px rgba(124,58,237,.45)}
 .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--lav2);color:var(--violet);padding:5px 12px;border-radius:999px;width:fit-content}
 /* Primera tarjeta destacada en degradado morado (elemento de la referencia) */
 .card.featured-service{background:linear-gradient(120deg,#4C1D95,#7C3AED 55%,#A21CAF);color:#fff;border:0}
@@ -225,7 +225,7 @@ section{padding:76px 0}
 .card.featured-service .icon{background:rgba(255,255,255,.18);box-shadow:none}
 .card.featured-service .card-foot{border-top-color:rgba(255,255,255,.28)}
 .card.featured-service .price small{color:#E9D5FF}
-.card.featured-service .linkbtn{color:#fff}
+.card.featured-service .linkbtn{background:#fff;color:var(--violet)!important;box-shadow:0 10px 22px rgba(0,0,0,.25)} .card.featured-service .linkbtn:hover{color:var(--violet)!important}
 @media(max-width:600px){.card.featured-service{grid-column:span 1}}
 
 /* Tarjetas en sección oscura */
@@ -321,8 +321,8 @@ footer a:hover{color:#fff}
 .card .icon{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .card:hover .icon{transform:rotate(-8deg) scale(1.12)}
 .band-dark .card:hover{background:rgba(255,255,255,.09);box-shadow:0 26px 52px rgba(0,0,0,.45)}
-.linkbtn{transition:color .25s,transform .25s}
-.linkbtn:hover{transform:translateX(4px)}
+.linkbtn{transition:transform .25s,box-shadow .25s,filter .25s}
+.linkbtn:hover{transform:translateY(-2px)} .linkbtn:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
 .pack{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
 .pack:hover{transform:translateY(-10px);box-shadow:0 34px 64px rgba(76,29,149,.22)}
 .pack.featured{animation:packGlow 4.5s ease-in-out infinite}
