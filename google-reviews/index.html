@@ -592,6 +592,28 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 .biz .panel h3{font-size:clamp(1.6rem,2.6vw,2.1rem)!important}
 .biz .panel li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px}
 @media(max-width:760px){.biz .panel.active{padding:16px}}
+</style><style id="xero-pk-planes">
+/* Diseño de tarjetas de planes de /paquetes/ aplicado a todo el sitio */
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pk-card{position:relative;background:linear-gradient(160deg,#1a1440,#100c28);color:#EDEBFF;border:1px solid rgba(168,85,247,.35);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:0 22px 54px rgba(16,12,40,.35);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.pk-card:hover{transform:translateY(-6px);border-color:rgba(236,72,153,.65);box-shadow:0 24px 60px rgba(124,58,237,.28)}
+.pk-card.hot{border-color:#ec4899;box-shadow:0 0 0 1px #ec4899,0 18px 50px rgba(236,72,153,.22)}
+.pk-badge{position:absolute;top:-13px;right:22px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;z-index:2}
+.pk-card h2,.pk-card h3{margin:0 0 8px;font-size:26px;color:#fff}
+.pk-card .pk-desc{color:#C9C2F2;margin:0 0 8px;line-height:1.5}
+.pk-price{font-size:42px;font-weight:800;margin:4px 0 16px;color:#fff;line-height:1.05}
+.pk-price small{font-size:16px;opacity:.7;font-weight:600}
+.pk-card .trial{display:inline-flex;align-self:flex-start;margin:0 0 16px;padding:7px 12px;border-radius:999px;background:rgba(168,85,247,.18);color:#E9D5FF;font-size:12.5px;font-weight:800}
+.pk-card ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.pk-card li{padding-left:26px;position:relative;line-height:1.45;color:#EDEBFF}
+.pk-card li:before{content:"✓";position:absolute;left:0;color:#c084fc;font-weight:800}
+.pk-card li.no{color:#9d94c9}
+.pk-card li.no:before{content:"—";color:#a78bfa}
+.pk-btn{margin-top:auto;display:block;text-align:center;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff!important;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:14px;transition:transform .25s ease,filter .25s ease}
+.pk-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.pk-btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(168,85,247,.5);margin-top:12px}
+.pk-single{max-width:560px;margin:26px auto}
+@media(max-width:900px){.pk-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
 </style></head>
 <body>
 
@@ -1101,7 +1123,7 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 
 <section aria-label="Google Reviews $147/mes, comparado con el mercado" style="padding:64px 0"><div class="wrap" style="width:min(1180px,100% - 40px);margin-inline:auto">
 <p style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand,#6c4dff);font-size:13px;margin:0 0 10px">Precio claro</p>
-<h2 style="font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 16px">Google Reviews $147/mes, comparado con el mercado</h2><div style="margin:6px 0 22px;background:var(--surface,#fff);border:2px solid var(--brand,#6c4dff);border-radius:20px;padding:24px"><p style="font-size:34px;font-weight:800;margin:0">Google Reviews · $147/mes</p><p style="margin:8px 0 0;color:var(--muted,#5c6379)">Solicitudes automáticas de reseña por SMS y correo tras cada servicio · Respuestas con IA a tus reseñas · Widget de reseñas para tu página · Aviso inmediato si llega una reseña mala · CRM incluido con app de celular · Sin contrato largo</p></div>
+<h2 style="font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 16px">Google Reviews $147/mes, comparado con el mercado</h2><div class="pk-single"><article class="pk-card hot"><span class="pk-badge">Todo incluido</span><h3>Google Reviews</h3><p class="pk-price">$147<small>/mes</small></p><span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span><ul><li>Solicitudes automáticas por SMS y correo</li><li>Respuestas con IA a tus reseñas</li><li>Widget de reseñas para tu página</li><li>Aviso inmediato si llega una reseña mala</li><li>Sin contrato largo</li><li>CRM incluido con app de celular</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20Google%20Reviews%20%24147" target="_blank" rel="noopener">Quiero este paquete</a></article></div>
 <div style="overflow-x:auto;background:var(--surface,#fff);border:1px solid var(--line,#dde0ea);border-radius:20px"><table style="width:100%;border-collapse:collapse;min-width:600px"><tr><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top"><b>NiceJob</b></td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top">$95–$135/mes</td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top">Herramienta que manejas tú</td></tr><tr><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top"><b>Birdeye</b></td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top">~$299/mes por local</td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top">Contrato anual</td></tr><tr><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top"><b>Podium</b></td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top">$399/mes</td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top">Contrato de 12 meses</td></tr><tr><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top"><b>Xero Studio Solutions</b></td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top"><b>$147/mes</b></td><td style="padding:13px 16px;border-bottom:1px solid var(--line,#dde0ea);vertical-align:top"><b>Servicio hecho, sin contrato largo, CRM con app incluido</b></td></tr></table></div>
 <p style="margin-top:10px;font-size:14px;color:var(--muted,#5c6379)">Precios revisados en diciembre de 2026; pueden cambiar.</p>
 <h3 style="font-size:24px;margin:34px 0 12px">Estimación de resultados según tus clientes al mes</h3>
