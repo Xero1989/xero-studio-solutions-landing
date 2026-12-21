@@ -18,5 +18,7 @@ Una sola plantilla para todo el sitio. Cambias una vez y se refleja en las
 Verificar sin escribir: `python3 _plantillas/build.py --check`
 
 El resultado es HTML estático en cada página (sin includes por JavaScript),
-así que el SEO no se afecta. Los estilos del menú/footer viven en el CSS de
-cada página; si el cambio es visual y grande, revisa también ese CSS.
+así que el SEO no se afecta. El footer de referencia es el de la homepage y
+su CSS completo vive dentro de `footer.html` (bloque <style> al inicio), para
+que el CSS propio de cada página no lo deforme: no lo quites. Los estilos del
+menú viven en el CSS de cada página.
