@@ -631,6 +631,28 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 .web-plans .pack.featured li::before{border-color:#F0ABFC;color:#F0ABFC}
 .web-plans .pack.featured .plan-btn{background:#fff;color:#6d28d9;box-shadow:0 16px 36px rgba(0,0,0,.30)}
 @media(max-width:900px){.web-plans .packs{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+</style><style id="xero-pk-planes">
+/* Diseño de tarjetas de planes de /paquetes/ aplicado a todo el sitio */
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pk-card{position:relative;background:linear-gradient(160deg,#1a1440,#100c28);color:#EDEBFF;border:1px solid rgba(168,85,247,.35);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:0 22px 54px rgba(16,12,40,.35);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.pk-card:hover{transform:translateY(-6px);border-color:rgba(236,72,153,.65);box-shadow:0 24px 60px rgba(124,58,237,.28)}
+.pk-card.hot{border-color:#ec4899;box-shadow:0 0 0 1px #ec4899,0 18px 50px rgba(236,72,153,.22)}
+.pk-badge{position:absolute;top:-13px;right:22px;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;z-index:2}
+.pk-card h2,.pk-card h3{margin:0 0 8px;font-size:26px;color:#fff}
+.pk-card .pk-desc{color:#C9C2F2;margin:0 0 8px;line-height:1.5}
+.pk-price{font-size:42px;font-weight:800;margin:4px 0 16px;color:#fff;line-height:1.05}
+.pk-price small{font-size:16px;opacity:.7;font-weight:600}
+.pk-card .trial{display:inline-flex;align-self:flex-start;margin:0 0 16px;padding:7px 12px;border-radius:999px;background:rgba(168,85,247,.18);color:#E9D5FF;font-size:12.5px;font-weight:800}
+.pk-card ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.pk-card li{padding-left:26px;position:relative;line-height:1.45;color:#EDEBFF}
+.pk-card li:before{content:"✓";position:absolute;left:0;color:#c084fc;font-weight:800}
+.pk-card li.no{color:#9d94c9}
+.pk-card li.no:before{content:"—";color:#a78bfa}
+.pk-btn{margin-top:auto;display:block;text-align:center;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff!important;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:14px;transition:transform .25s ease,filter .25s ease}
+.pk-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.pk-btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(168,85,247,.5);margin-top:12px}
+.pk-single{max-width:560px;margin:26px auto}
+@media(max-width:900px){.pk-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
 </style></head>
 <body>
 
@@ -1174,34 +1196,10 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 14px">Tres formas de tener tu página web</h2>
 <p style="color:var(--muted,#5c6379);margin:0">Todos incluyen CRM con app de celular, 7 días de prueba gratis e instalación gratis. Si no te gusta, no pagas nada y se apaga.</p>
 </div>
-<div class="packs">
-<article class="pack">
-<span class="tag">Para empezar</span>
-<h3>Web Inicial</h3>
-<p class="desc">La entrada suave para que tu negocio exista en Google y reciba contactos.</p>
-<p class="amount">$97<small>/mes</small></p>
-<span class="trial">7 días gratis · Instalación gratis · CRM con app</span>
-<ul><li>Página principal + contacto + sobre nosotros</li><li>Formulario de contacto</li><li>Calendario de citas</li><li>CRM incluido con app de celular</li></ul>
-<a class="plan-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20Web%20Inicial%20%2497" target="_blank" rel="noopener">Quiero Web Inicial $97 →</a>
-</article>
-<article class="pack featured">
-<span class="tag">Recomendado</span>
-<h3>Web Premium</h3>
-<p class="desc">La web completa y profesional que vende tu negocio las 24 horas.</p>
-<p class="amount">$197<small>/mes</small></p>
-<span class="trial">7 días gratis · Instalación gratis · CRM con app</span>
-<ul><li>Varias páginas con diseño premium</li><li>Contenido personalizado con IA</li><li>Servicios, galería y reseñas</li><li>CRM incluido con app de celular</li><li>Sin agente de chat</li></ul>
-<a class="plan-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20Web%20Premium%20%24197" target="_blank" rel="noopener">Quiero Web Premium $197 →</a>
-</article>
-<article class="pack">
-<span class="tag">A tu medida</span>
-<h3>Personalizado completo</h3>
-<p class="desc">Diseño y funciones según la complejidad de tu proyecto.</p>
-<p class="amount">A cotizar</p>
-<span class="trial">7 días gratis · Instalación gratis · CRM con app</span>
-<ul><li>Diseño y funciones a tu medida</li><li>Integraciones según tu proyecto</li><li>CRM incluido con app de celular</li><li>Acompañamiento en todo el proceso</li></ul>
-<a class="plan-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20Web%20Personalizada" target="_blank" rel="noopener">Cotizar mi web →</a>
-</article>
+<div class="pk-grid">
+<article class="pk-card"><h3>Web Inicial</h3><p class="pk-desc">La entrada suave para que tu negocio exista en Google y reciba contactos.</p><p class="pk-price">$97<small>/mes</small></p><span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span><ul><li>Página principal + contacto + sobre nosotros</li><li>Formulario de contacto</li><li>Calendario de citas</li><li>CRM incluido con app de celular</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20Web%20Inicial%20%2497" target="_blank" rel="noopener">Quiero este paquete</a></article>
+<article class="pk-card hot"><span class="pk-badge">Recomendado</span><h3>Web Premium</h3><p class="pk-desc">La web completa y profesional que vende tu negocio las 24 horas.</p><p class="pk-price">$197<small>/mes</small></p><span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span><ul><li>Varias páginas con diseño premium</li><li>Contenido personalizado con IA</li><li>Servicios, galería y reseñas</li><li>CRM incluido con app de celular</li><li class="no">Sin agente de chat</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20Web%20Premium%20%24197" target="_blank" rel="noopener">Quiero este paquete</a></article>
+<article class="pk-card"><h3>Personalizado completo</h3><p class="pk-desc">Diseño y funciones según la complejidad de tu proyecto.</p><p class="pk-price">A cotizar</p><span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span><ul><li>Diseño y funciones a tu medida</li><li>Integraciones según tu proyecto</li><li>CRM incluido con app de celular</li><li>Acompañamiento en todo el proceso</li></ul><a class="pk-btn" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20la%20p%C3%A1gina%20Web%20Personalizada" target="_blank" rel="noopener">Quiero este paquete</a></article>
 </div>
 <div style="margin-top:26px;background:var(--surface,#fff);border:1px solid var(--line,#dde0ea);border-radius:20px;padding:22px;box-shadow:var(--shadow,0 18px 44px rgba(14,18,38,.10))"><p style="font-weight:800;font-size:20px;margin:0 0 6px">7 días de prueba gratis · Instalación gratis</p><p style="margin:0;color:var(--muted,#5c6379)">La entrada es completamente gratis: solo se cobra cuando estés de acuerdo con el servicio. Si en los 7 días de prueba no te gusta, no pagas nada y se apaga.</p></div>
 </div></section>
