@@ -245,6 +245,10 @@ section{padding:76px 0}
 .pack li{padding:6px 0 6px 30px;position:relative;font-weight:500;font-size:15px}
 .pack li::before{content:"✓";position:absolute;left:0;top:8px;width:19px;height:19px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font-size:11px;font-weight:800;display:grid;place-items:center}
 .pack .btn{width:100%}
+.pack .trial{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:7px 12px;border-radius:999px;background:#f1eaff;color:#6d28d9;font-size:12.5px;font-weight:800;line-height:1.35}
+.pack.featured .trial{background:rgba(255,255,255,.18);color:#fff}
+.pack li.no{color:var(--muted)}
+.pack li.no::before{content:"—";border-color:#c4b5fd;color:#a78bfa}
 .pack.featured{background:linear-gradient(155deg,#4C1D95,#7C3AED 55%,#A21CAF);color:#fff;border:0;box-shadow:0 28px 60px rgba(124,58,237,.45)}
 .pack.featured .desc{color:#E9D5FF}
 .pack.featured .amount{background:none;-webkit-background-clip:initial;color:#fff}
@@ -641,37 +645,41 @@ a:focus-visible,button:focus-visible{outline:2px solid #C026D3;outline-offset:3p
     <div class="sec-head">
       <span class="kicker">Paquetes mensuales</span>
       <h2>Precios claros, <em class="grad">sin pago inicial</em></h2>
-      <p>Instalación gratis y sin pago por adelantado en los tres paquetes. La página web se contrata aparte: $997 + $97/mes con CRM.</p>
+      <p>Los tres paquetes incluyen <b>CRM con app de celular</b>, <b>7 días de prueba gratis</b> e <b>instalación gratis</b>. Si en la prueba no te gusta, no pagas nada y se apaga.</p>
     </div>
     <div class="packs">
       <article class="pack">
         <span class="tag">Paquete</span><h3>Esencial</h3>
         <div class="amount">$497<small>/mes</small></div>
-        <p class="desc">La base digital de tu negocio, ordenada y automática.</p>
-        <ul><li>Sistema de clientes (CRM) completo</li><li>Página web y formularios</li><li>Citas, recordatorios y campañas</li><li>Google Reviews automático</li><li>Soporte de la agencia</li></ul>
+        <p class="desc">Tu base digital ordenada y automática, sin agente de IA.</p>
+        <span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span>
+        <ul><li><b>CRM incluido con app de celular</b></li><li>Formularios y calendario de citas</li><li>Recordatorios y campañas automáticas</li><li>Google Reviews automático</li><li>Soporte de la agencia</li><li class="no">Sin agente de voz ni de chat</li></ul>
         <a class="btn btn-dark" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Esencial%20%24497" target="_blank" rel="noopener">Elegir Esencial</a>
       </article>
       <article class="pack featured">
         <span class="tag">Recomendado</span><h3>Completo</h3>
         <div class="amount">$697<small>/mes</small></div>
-        <p class="desc">Con agentes de IA que atienden y venden por ti.</p>
-        <ul><li>Todo lo del Esencial</li><li><b>Agente de voz IA + agente de chat</b></li><li>SMS y WhatsApp automáticos</li><li>Reservas, pedidos y seguimiento</li><li>Reactivación de clientes</li></ul>
+        <p class="desc">Agentes de IA que atienden llamadas y chats por ti, 24/7.</p>
+        <span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span>
+        <ul><li>Todo lo del Esencial</li><li><b>Agente de voz IA + agente de chat</b></li><li>SMS automáticos de seguimiento</li><li>Reservas, pedidos y seguimiento</li><li>Reactivación de clientes</li><li><b>CRM incluido con app de celular</b></li></ul>
         <a class="btn btn-white" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Completo%20%24697" target="_blank" rel="noopener">Elegir Completo</a>
       </article>
       <article class="pack">
         <span class="tag">Paquete</span><h3>Premium</h3>
         <div class="amount">$997<small>/mes</small></div>
-        <p class="desc">Marketing gestionado y mayor volumen de voz.</p>
-        <ul><li>Todo lo del Completo</li><li>Marketing gestionado por la agencia</li><li>Programa de lealtad</li><li>Mayor volumen de minutos de voz</li><li>Manejo de redes sociales incluido, con posters</li></ul>
+        <p class="desc">Todo el sistema, con marketing gestionado por la agencia.</p>
+        <span class="trial">✓ 7 días gratis · Instalación gratis · CRM con app</span>
+        <ul><li>Todo lo del Completo</li><li>Marketing gestionado por la agencia</li><li>Manejo de redes sociales, con pósters</li><li>Programa de lealtad</li><li>Mayor volumen de minutos de voz</li><li><b>CRM incluido con app de celular</b></li></ul>
         <a class="btn btn-dark" href="https://wa.me/17816507411?text=Quiero%20el%20paquete%20Premium%20%24997" target="_blank" rel="noopener">Elegir Premium</a>
       </article>
     </div>
     <div class="checks-row">
+      <span><i>✓</i>7 días de prueba gratis</span>
       <span><i>✓</i>Instalación gratis</span>
+      <span><i>✓</i>CRM con app incluido</span>
       <span><i>✓</i>Sin pago por adelantado</span>
-      <span><i>✓</i>Página web $997 + $97/mes</span>
     </div>
-    <p class="pack-note">También por separado: tienda de restaurante con menú, órdenes en línea y reservaciones $297/mes, todo en un solo paquete · agente de voz desde $97/mes (solo voz) y $297/mes el agente telefónico para restaurantes · Página web $997 + $97/mes. Pregunta al agente flotante por cualquier precio.</p>
+    <p class="pack-note">Garantía de la prueba: si no te gusta, no pagas nada y se apaga. ¿Buscas un servicio suelto o un paquete por tipo de negocio? <a href="/paquetes/">Ver todos los paquetes y precios →</a></p>
   </div></section>
 
   <!-- PROCESO -->
