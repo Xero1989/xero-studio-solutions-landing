@@ -413,7 +413,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #C026D3;outline-offset:3p
  #siteHeader .menu>a:hover,#siteHeader .dropbtn:hover,#siteHeader .cta-phone:hover,#siteHeader .drop-panel a:hover,#siteHeader .logo:hover .logo-mark img,.pk-card:hover,.pk-btn:hover,.legal-card:hover{transform:none!important}
 }
 </style>
-</head>
+<style id="xero-faq-center">
+/* FAQ como bloque centrado en el medio, no en una esquina */
+.faq-list{margin-left:auto!important;margin-right:auto!important}
+#preguntas .kicker,#preguntas h2,#faq .sec-head{text-align:center!important}
+#preguntas .kicker{justify-content:center!important}
+.faq-grid{max-width:860px!important;margin-left:auto!important;margin-right:auto!important;grid-template-columns:1fr!important;gap:1.6rem!important}
+.faq-grid>div:first-child{text-align:center!important}
+section[aria-label="Preguntas frecuentes"] .wrap{width:min(860px,100% - 48px)!important;margin-inline:auto!important}
+section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frecuentes"] .wrap>p:first-child{text-align:center!important}
+</style></head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
 
