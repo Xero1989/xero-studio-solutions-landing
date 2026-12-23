@@ -564,7 +564,7 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 <h2>Cómo funciona</h2>
 <p class="lead">Tres pasos y tu negocio empieza a atender solo.</p>
 <div class="steps">
-<div class="step"><div class="num">1</div><h3>Cuéntanos tu negocio</h3><p>Llena el formulario con tu negocio, servicios y horario. Tu agente aprende de tu página web o tu perfil de Google.</p></div>
+<div class="step"><div class="num">1</div><h3>Pega el link de tu negocio</h3><p>Solo necesitamos la URL de tu página web o de tu perfil de Google Maps y tu correo. De ahí tomamos tu nombre, servicios, precios y horario.</p></div>
 <div class="step"><div class="num">2</div><h3>Lo creamos y lo pruebas</h3><p>Te activamos la prueba de 7 días y llamas a tu agente para escucharlo atender como parte de tu equipo.</p></div>
 <div class="step"><div class="num">3</div><h3>Empieza a atender</h3><p>Desvías tus llamadas o usas el número incluido. Cada mensaje, cita y cliente quedan guardados, con resumen por correo y en la app.</p></div>
 </div>
@@ -572,19 +572,11 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 
 <section class="ca-sec" id="crear">
 <h2>Crea tu agente ahora</h2>
-<p class="lead">Llena tus datos y dejamos tu agente listo para activar tu prueba gratis.</p>
+<p class="lead">Pega la URL de tu página web o de tu perfil de Google Maps, tu correo y el plan. Nosotros tomamos el resto de tu link y dejamos tu agente listo para activar tu prueba gratis.</p>
 <form class="form-card" id="formCrear">
+<div><label for="web">URL de tu página web o de tu perfil de Google Maps *</label><input id="web" type="url" required placeholder="https://…"></div>
 <div class="grid2">
-<div><label for="negocio">Nombre del negocio *</label><input id="negocio" required placeholder="Ej. Taller Hermanos Ruiz"></div>
-<div><label for="tipo">Tipo de negocio *</label><select id="tipo" required><option value="">Elige…</option><option>Restaurante</option><option>Servicios del hogar</option><option>Taller / autos</option><option>Salud / dental</option><option>Belleza</option><option>Tienda</option><option>Otro</option></select></div>
-<div><label for="ciudad">Ciudad *</label><input id="ciudad" required placeholder="Ej. Hialeah, FL"></div>
-<div><label for="telefono">Tu teléfono (WhatsApp) *</label><input id="telefono" type="tel" required placeholder="+1 305 555 1234"></div>
 <div><label for="email">Email *</label><input id="email" type="email" required placeholder="tunegocio@email.com"></div>
-<div><label for="web">Página web o Google (link)</label><input id="web" type="url" placeholder="https://…"></div>
-</div>
-<label for="servicios">Servicios que ofreces *</label><textarea id="servicios" required placeholder="Ej. Frenos, cambio de aceite, diagnóstico…"></textarea>
-<div class="grid2">
-<div><label for="horario">Horario del negocio</label><input id="horario" placeholder="Ej. Lun–Sáb 9am–6pm"></div>
 <div><label for="plan">Plan elegido *</label><select id="plan" required><option>Conversación $47/mes</option><option selected>Con Citas $97/mes</option><option>Personalizado desde $297/mes</option></select></div>
 </div>
 <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
@@ -666,7 +658,7 @@ document.getElementById('formCrear').addEventListener('submit',function(e){
  const btn=document.getElementById('btnCrear'),out=document.getElementById('resultado');
  btn.disabled=true;btn.textContent='Creando tu agente…';
  out.style.display='block';
- const pasos=['Datos de tu negocio recibidos','Agente entrenado con tus servicios','Calendario de citas preparado','Resumen por correo y app activado','Prueba de 7 días lista para activar'];
+ const pasos=['Datos de tu negocio recibidos','Agente entrenado con la información de tu link','Calendario de citas preparado','Resumen por correo y app activado','Prueba de 7 días lista para activar'];
  out.innerHTML='<div style="text-align:center"><div class="spinner"></div><h3 style="color:#fff">Creando tu agente…</h3><div class="pasos">'+pasos.map((p,i)=>'<div id="paso'+i+'">⬜ '+p+'</div>').join('')+'</div></div>';
  out.scrollIntoView({behavior:'smooth',block:'center'});
  pasos.forEach((p,i)=>{
@@ -674,17 +666,11 @@ document.getElementById('formCrear').addEventListener('submit',function(e){
    setTimeout(()=>{const el=document.getElementById('paso'+i);el.className='hecho';el.textContent='✅ '+p;},i*900+800);
  });
  const msg='Hola, quiero crear mi agente automático con Xero Studio Solutions.%0A%0A'+
-  'Negocio: '+encodeURIComponent(v('negocio'))+'%0A'+
-  'Tipo: '+encodeURIComponent(v('tipo'))+'%0A'+
-  'Ciudad: '+encodeURIComponent(v('ciudad'))+'%0A'+
-  'Teléfono: '+encodeURIComponent(v('telefono'))+'%0A'+
+  'URL del negocio: '+encodeURIComponent(v('web'))+'%0A'+
   'Email: '+encodeURIComponent(v('email'))+'%0A'+
-  'Web/Google: '+encodeURIComponent(v('web')||'—')+'%0A'+
-  'Servicios: '+encodeURIComponent(v('servicios'))+'%0A'+
-  'Horario: '+encodeURIComponent(v('horario')||'—')+'%0A'+
   'Plan: '+encodeURIComponent(v('plan'));
  const token=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
- fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-formulario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({negocio:v('negocio'),tipo:v('tipo'),ciudad:v('ciudad'),telefono:v('telefono'),email:v('email'),web:v('web'),servicios:v('servicios'),horario:v('horario'),plan:v('plan'),empresa_web:v('empresa_web'),'cf-turnstile-response':token})})
+ fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-formulario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:v('web'),web:v('web'),email:v('email'),plan:v('plan'),empresa_web:v('empresa_web'),'cf-turnstile-response':token})})
  .then(r=>r.json()).then(j=>{
   const d=(j&&j.data)||{};
   if(d.error||d.duplicado){out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">'+(d.mensaje||d.error)+'</h3><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Escríbenos por WhatsApp</a></div>';}
