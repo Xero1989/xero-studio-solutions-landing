@@ -587,8 +587,10 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 <div><label for="horario">Horario del negocio</label><input id="horario" placeholder="Ej. Lun–Sáb 9am–6pm"></div>
 <div><label for="plan">Plan elegido *</label><select id="plan" required><option>Conversación $47/mes</option><option selected>Con Citas $97/mes</option><option>Personalizado desde $297/mes</option></select></div>
 </div>
+<input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="dark" style="margin:18px 0 4px"></div>
 <button class="submit" type="submit" id="btnCrear">Crear mi agente · 7 días gratis</button>
-<p class="note">Sin tarjeta para probar. Te contactamos por WhatsApp para activar tu prueba. Xero Studio Solutions · agency@xerostudiosolutions.com · +1 781 650 7411</p>
+<p class="note">Sin tarjeta para probar. Tu agente se crea al momento y te enviamos los datos por correo. Xero Studio Solutions · agency@xerostudiosolutions.com · +1 781 650 7411</p>
 <div id="resultado" role="status"></div>
 </form>
 </section>
@@ -655,6 +657,7 @@ footer a{color:#DCD6FF!important}
   </div>
 <div style="text-align:center;padding:14px 16px 4px;font-size:13px;opacity:.8"><a href="/privacidad/">Privacidad</a> · <a href="/terminos/">Términos</a></div></footer>
 <!-- PLANTILLA:FOOTER fin -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 function elegir(p){document.getElementById('plan').value=p;document.getElementById('crear').scrollIntoView({behavior:'smooth'});}
 const v=id=>document.getElementById(id).value.trim();
@@ -680,15 +683,14 @@ document.getElementById('formCrear').addEventListener('submit',function(e){
   'Servicios: '+encodeURIComponent(v('servicios'))+'%0A'+
   'Horario: '+encodeURIComponent(v('horario')||'—')+'%0A'+
   'Plan: '+encodeURIComponent(v('plan'));
- setTimeout(()=>{
-  out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:26px">Tu agente está listo para activar 🎉</h3>'+
-  '<p>Plan elegido: <strong>'+v('plan')+'</strong> · 7 días gratis · instalación gratis.</p>'+
-  '<p>Último paso: envíanos tus datos por WhatsApp con un toque y te activamos la prueba. Sin tarjeta y sin compromiso.</p>'+
-  '<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Enviar por WhatsApp y activar mi prueba</a>'+
-  '<p class="note">¿Quieres escucharla antes? Llama a Camila: <a href="tel:+15075025956" style="color:#F0ABFC;font-weight:800">+1 (507) 502-5956</a></p></div>';
-  btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';
-  out.scrollIntoView({behavior:'smooth',block:'center'});
- },pasos.length*900+600);
+ const token=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+ fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-formulario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({negocio:v('negocio'),tipo:v('tipo'),ciudad:v('ciudad'),telefono:v('telefono'),email:v('email'),web:v('web'),servicios:v('servicios'),horario:v('horario'),plan:v('plan'),empresa_web:v('empresa_web'),'cf-turnstile-response':token})})
+ .then(r=>r.json()).then(j=>{
+  const d=(j&&j.data)||{};
+  if(d.error||d.duplicado){out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">'+(d.mensaje||d.error)+'</h3><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Escríbenos por WhatsApp</a></div>';}
+  else{out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:26px">Tu agente demo está listo 🎉</h3><p>Plan: <strong>'+d.plan+'</strong> · '+d.minutosPrueba+' minutos gratis · prueba hasta el '+d.fechaFin+'.</p>'+(d.numeroDemo?'<p>Llama ahora a tu agente: <a href="tel:'+d.numeroDemo+'" style="color:#F0ABFC;font-weight:800;font-size:22px">'+d.numeroDemo+'</a></p>':'<p>Te enviamos el número de prueba por correo en breve.</p>')+'<p class="note">Revisa tu correo: ahí van tu acceso al CRM con app y los datos de tu prueba.</p></div>';}
+  btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';out.scrollIntoView({behavior:'smooth',block:'center'});
+ }).catch(()=>{out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">No pudimos crear tu agente ahora</h3><p>Envíanos tus datos por WhatsApp con un toque y te activamos la prueba.</p><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Enviar por WhatsApp y activar mi prueba</a></div>';btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';});
 });
 </script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script><script id="xero-menu-js">document.addEventListener('click',function(e){var b=e.target.closest('#siteHeader #burger');var d=e.target.closest('#siteHeader #dropBtn');if(b){e.preventDefault();e.stopPropagation();var m=document.getElementById('mobileMenu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(d){e.preventDefault();e.stopPropagation();var dd=document.getElementById('servicesDrop');var o2=dd.classList.toggle('open');d.setAttribute('aria-expanded',o2);}else if(!e.target.closest('#siteHeader .dropdown')){var dd2=document.getElementById('servicesDrop');if(dd2)dd2.classList.remove('open');}},true);</script><script>
