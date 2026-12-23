@@ -658,7 +658,7 @@ document.getElementById('formCrear').addEventListener('submit',function(e){
  const btn=document.getElementById('btnCrear'),out=document.getElementById('resultado');
  btn.disabled=true;btn.textContent='Creando tu agente…';
  out.style.display='block';
- const pasos=['Datos de tu negocio recibidos','Agente entrenado con la información de tu link','Calendario de citas preparado','Resumen por correo y app activado','Prueba de 7 días lista para activar'];
+ const pasos=['Datos de tu negocio recibidos','Información de tu negocio recibida','Calendario de citas preparado','Preparando tu agente con tus datos','Te avisamos por correo cuando esté listo'];
  out.innerHTML='<div style="text-align:center"><div class="spinner"></div><h3 style="color:#fff">Creando tu agente…</h3><div class="pasos">'+pasos.map((p,i)=>'<div id="paso'+i+'">⬜ '+p+'</div>').join('')+'</div></div>';
  out.scrollIntoView({behavior:'smooth',block:'center'});
  pasos.forEach((p,i)=>{
@@ -674,7 +674,7 @@ document.getElementById('formCrear').addEventListener('submit',function(e){
  .then(r=>r.json()).then(j=>{
   const d=(j&&j.data)||{};
   if(d.error||d.duplicado){out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">'+(d.mensaje||d.error)+'</h3><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Escríbenos por WhatsApp</a></div>';}
-  else{out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:26px">Tu agente demo está listo 🎉</h3><p>Plan: <strong>'+d.plan+'</strong> · '+d.minutosPrueba+' minutos gratis · prueba hasta el '+d.fechaFin+'.</p>'+(d.numeroDemo?'<p>Llama ahora a tu agente: <a href="tel:'+d.numeroDemo+'" style="color:#F0ABFC;font-weight:800;font-size:22px">'+d.numeroDemo+'</a></p>':'<p>Te enviamos el número de prueba por correo en breve.</p>')+'<p class="note">Revisa tu correo: ahí van tu acceso al CRM con app y los datos de tu prueba.</p></div>';}
+  else{out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:26px">Recibimos tu solicitud ✅</h3><p>'+(d.mensaje||'Estamos preparando tu agente y te enviamos los datos por correo cuando esté listo.')+'</p><p>Plan: <strong>'+d.plan+'</strong> · '+d.minutosPrueba+' minutos gratis en tu prueba de 7 días.</p><p class="note">Revisa tu correo: ahí te enviamos tu número de prueba y tus datos de acceso cuando tu agente esté listo.</p></div>';}
   btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';out.scrollIntoView({behavior:'smooth',block:'center'});
  }).catch(()=>{out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">No pudimos crear tu agente ahora</h3><p>Envíanos tus datos por WhatsApp con un toque y te activamos la prueba.</p><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Enviar por WhatsApp y activar mi prueba</a></div>';btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';});
 });
