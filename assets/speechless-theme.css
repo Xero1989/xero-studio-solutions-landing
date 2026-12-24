@@ -407,3 +407,35 @@ html body #siteHeader .drop-panel a .drop-ic,html body .drop-ico{
 html body #siteHeader .drop-panel a:hover{background:#eff6ff!important;transform:none!important}
 html body #siteHeader .drop-panel a b{color:#10101c!important}
 html body #siteHeader .drop-panel a span{color:#525b6b!important}
+
+/* ===== v5 (2026-12-24): logo transparente, menu sin resaltados extra ===== */
+/* Logo: sin cuadrado azul, fondo transparente */
+html body #siteHeader .logo-mark,html body .logo-mark,html body footer .logo-mark{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border:0!important;border-radius:0!important}
+html body #siteHeader .logo-mark img,html body .logo-mark img{
+  background:transparent!important;box-shadow:none!important;border:0!important}
+/* Grupo del menu sin contenedor pill */
+html body #siteHeader .menu-group,html body #siteHeader .menu,html body nav.menu{
+  background:transparent!important;border:0!important;box-shadow:none!important}
+/* Links no activos: sin borde ni resaltado pill (Servicios, idioma, etc.) */
+html body #siteHeader .menu>a:not(.active),html body #siteHeader .dropbtn:not(.active),
+html body #siteHeader .lang-btn,html body nav.menu>a:not(.active),
+html body nav.menu .dropdown>button:not(.active){
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;color:#10101c!important}
+html body #siteHeader .menu>a:not(.active):hover,html body #siteHeader .dropbtn:not(.active):hover,
+html body #siteHeader .lang-btn:hover,html body #siteHeader .lang-wrap:hover .lang-btn{
+  background:#eff6ff!important;color:#1e40af!important;border:0!important;box-shadow:none!important}
+/* Solo el link activo lleva fondo azul */
+html body #siteHeader .menu>a.active,html body #siteHeader .dropbtn.active,
+html body nav.menu>a.active,html body nav.menu .dropdown>button.active,
+html body #siteHeader .drop-panel a.active{
+  background:#2563eb!important;background-image:none!important;color:#fff!important;
+  border:0!important;box-shadow:none!important}
+html body #siteHeader .menu>a.active:hover,html body #siteHeader .dropbtn.active:hover{
+  background:#1d4ed8!important;color:#fff!important}
+/* Google Translate: ocultar banner y marco, sin desplazar la pagina */
+.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}

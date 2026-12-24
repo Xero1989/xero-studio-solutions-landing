@@ -422,7 +422,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #C026D3;outline-offset:3p
 .faq-grid>div:first-child{text-align:center!important}
 section[aria-label="Preguntas frecuentes"] .wrap{width:min(860px,100% - 48px)!important;margin-inline:auto!important}
 section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frecuentes"] .wrap>p:first-child{text-align:center!important}
-</style><link rel="stylesheet" href="/assets/speechless-theme.css?v=4"></head>
+</style><link rel="stylesheet" href="/assets/speechless-theme.css?v=5"></head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
 
@@ -642,37 +642,7 @@ footer a{color:#525b6b!important}
 
   })();
 </script>
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script><script id="xero-menu-js">document.addEventListener('click',function(e){var b=e.target.closest('#siteHeader #burger');var d=e.target.closest('#siteHeader #dropBtn');if(b){e.preventDefault();e.stopPropagation();var m=document.getElementById('mobileMenu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(d){e.preventDefault();e.stopPropagation();var dd=document.getElementById('servicesDrop');var o2=dd.classList.toggle('open');d.setAttribute('aria-expanded',o2);}else if(!e.target.closest('#siteHeader .dropdown')){var dd2=document.getElementById('servicesDrop');if(dd2)dd2.classList.remove('open');}},true);</script><script id="xero-lang-menu-js">
-(function(){
-var btn=document.getElementById("langBtn"),menu=document.getElementById("langMenu");
-if(!btn||!menu)return;
-var wrap=btn.closest(".lang-wrap");
-var hoverMq=window.matchMedia("(hover:hover) and (pointer:fine)");
-function setOpen(open,suppress){
- menu.classList.toggle("open",open);btn.classList.toggle("open",open);
- btn.setAttribute("aria-expanded",open?"true":"false");
- if(wrap)wrap.classList.toggle("lang-suppressed",!!suppress);
-}
-if(wrap){
- wrap.addEventListener("mouseenter",function(){if(hoverMq.matches)setOpen(true);});
- wrap.addEventListener("mouseleave",function(){setOpen(false);});
- wrap.addEventListener("focusin",function(e){if(e.target===btn&&btn.matches(":focus-visible"))setOpen(true);});
- wrap.addEventListener("focusout",function(e){if(!wrap.contains(e.relatedTarget))setOpen(false);});
-}
-btn.addEventListener("click",function(e){
- e.stopPropagation();
- if(hoverMq.matches){setOpen(true);}else{setOpen(!menu.classList.contains("open"));}
-});
-menu.querySelectorAll(".lang-opt").forEach(function(opt){
- opt.addEventListener("click",function(){
-  var lang=opt.getAttribute("data-lang");setOpen(false,true);
-  if(lang&&lang!=="es"){window.location.href="/agente-de-voz/?lang="+encodeURIComponent(lang);}
- });
-});
-document.addEventListener("click",function(e){if(!e.target.closest(".lang-wrap"))setOpen(false);});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){setOpen(false,true);btn.blur();}});
-})();
-</script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script><script id="xero-menu-js">document.addEventListener('click',function(e){var b=e.target.closest('#siteHeader #burger');var d=e.target.closest('#siteHeader #dropBtn');if(b){e.preventDefault();e.stopPropagation();var m=document.getElementById('mobileMenu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);}else if(d){e.preventDefault();e.stopPropagation();var dd=document.getElementById('servicesDrop');var o2=dd.classList.toggle('open');d.setAttribute('aria-expanded',o2);}else if(!e.target.closest('#siteHeader .dropdown')){var dd2=document.getElementById('servicesDrop');if(dd2)dd2.classList.remove('open');}},true);</script>
 <script id="xero-anim-js">
 (function(){
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -704,5 +674,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){setOpen(fal
   setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)show(el);});},6000); /* red de seguridad en pantalla */
 })();
 </script>
+<script src="/assets/xero-lang.js?v=1" defer></script>
 </body>
 </html>
