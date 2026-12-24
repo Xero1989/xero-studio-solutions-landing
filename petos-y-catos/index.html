@@ -463,7 +463,19 @@ html body .calc-out .big{color:#fff!important;font-size:clamp(52px,6.5vw,76px)!i
 html body .calc-out p{color:#fff!important;opacity:.96;font-size:16px!important;line-height:1.65!important;position:relative;max-width:420px;margin:0 auto!important}
 /* section background images reinforced */
 .feature,#more,#calculator,#free,#faq{position:relative;background-size:cover!important;background-position:center!important}
-#voice{background-image:linear-gradient(rgba(255,255,255,.94),rgba(239,246,255,.93)) auto auto!important;align-items:center!important;column-gap:14px!important;justify-content:stretch!important}
+#voice{background-image:linear-gradient(rgba(255,255,255,.94),rgba(239,246,255,.93))!important}
+#chat{background-image:linear-gradient(rgba(239,246,255,.94),rgba(255,255,255,.93))!important}
+#posters{background-image:linear-gradient(rgba(255,255,255,.95),rgba(219,234,254,.92))!important}
+#store{background-image:linear-gradient(rgba(239,246,255,.94),rgba(255,255,255,.93))!important}
+#more{background-image:radial-gradient(circle at 12% 20%,rgba(37,99,235,.16),transparent 34%),radial-gradient(circle at 88% 80%,rgba(56,189,248,.18),transparent 36%),linear-gradient(#fff,#eff6ff)!important}
+#calculator{background-image:radial-gradient(circle at 85% 15%,rgba(37,99,235,.18),transparent 36%),linear-gradient(#eff6ff,#fff)!important}
+#free{background-image:linear-gradient(rgba(219,234,254,.9),rgba(255,255,255,.94))!important}
+#faq{background-image:radial-gradient(circle at 10% 85%,rgba(56,189,248,.16),transparent 34%),linear-gradient(#fff,#f8fbff)!important}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+</style>
+<style id="petos-menu-centered">
+/* demo menu: logo left, section links centered, language + Contact us right, all inside pill */
+html body #siteHeader .topbar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;align-items:center!important;column-gap:14px!important;justify-content:stretch!important}
 html body #siteHeader .logo{grid-column:1!important;justify-self:start!important;position:static!important;transform:none!important}
 html body #siteHeader .menu-group{display:contents!important}
 html body #siteHeader .menu{grid-column:2!important;justify-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;position:static!important;transform:none!important;margin:0 auto!important;min-width:0!important}
@@ -1107,6 +1119,7 @@ var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear(
 <script src="/assets/xero-anim.js?v=1" defer></script>
 <!-- Chat demo: propio de la página, sin agente nuevo -->
 <!-- Chat flotante de Xero Studio Solutions -->
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
 
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll('#siteHeader .menu>a'));var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
@@ -1122,10 +1135,10 @@ h1 .biz-name,h2 .biz-name{background:linear-gradient(92deg,#1d4ed8,#2563eb 55%,#
 </style>
 <script>
 (function(){
-var RE=/(Petos &amp; Catos|Petos &amp; Catos)/g;
+var RE=/(Petos & Catos)/g;
 function skip(n){var e=n.parentElement;while(e){var t=e.tagName;if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='NOSCRIPT'||e.classList.contains('biz-name'))return true;e=e.parentElement}return false}
 function process(root){
-  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return (!skip(n)&&/Petos &amp; Catos/.test(n.nodeValue))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return (!skip(n)&&/Petos & Catos/.test(n.nodeValue))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
     var frag=document.createDocumentFragment(),last=0,m;RE.lastIndex=0;
@@ -1139,7 +1152,7 @@ function process(root){
   });
 }
 function run(){process(document.body);
-  new MutationObserver(function(muts){muts.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1&&!n.classList.contains('biz-name'))process(n);else if(n.nodeType===3&&n.parentElement&&/Petos &amp; Catos/.test(n.nodeValue))process(n.parentElement)})})}).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(muts){muts.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1&&!n.classList.contains('biz-name'))process(n);else if(n.nodeType===3&&n.parentElement&&/Petos & Catos/.test(n.nodeValue))process(n.parentElement)})})}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
