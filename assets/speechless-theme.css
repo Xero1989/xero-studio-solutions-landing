@@ -79,3 +79,67 @@ th{background:#f5f3ff!important;color:#10101c!important}
 img{border-radius:20px}
 ::selection{background:#fbcfe8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v3 (2026-12-24): retoques página por página estilo Speechless.
+   Este archivo se carga al final del <head> para ganar a los <style> viejos. */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+h1,h2{font-weight:850!important;line-height:1.04!important}
+h2{font-size:clamp(32px,4.4vw,54px)!important}
+.lede,.sub,.hero-copy p,.sec-head p,.hero-points li{color:#55556e!important}
+.grad-text,.grad{background:linear-gradient(92deg,#2563eb,#7c3aed 55%,#db2777)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.sec,.band-light{background:transparent!important}
+.band,.band-dark,.dark-sec{background:linear-gradient(180deg,#faf9ff,#f3f0ff)!important;
+  border-top:1.5px solid #e3defc!important;border-bottom:1.5px solid #e3defc!important}
+/* Menú superior y desplegables claros */
+.topbar{background:rgba(255,255,255,.92)!important;border-bottom:1.5px solid #e3defc!important}
+.menu{background:#fff!important;border:2px solid #10101c!important;border-radius:999px!important;
+  box-shadow:4px 4px 0 #10101c!important}
+.menu a,.dropbtn,.lang-btn{color:#10101c!important;font-weight:700!important}
+.menu a:hover,.dropbtn:hover{background:#eef2ff!important;color:#1d4ed8!important;border-radius:999px!important}
+.dropdown .drop-panel,.drop-panel,.lang-menu,.mobile-menu{background:#fff!important;
+  border:2px solid #10101c!important;border-radius:20px!important;
+  box-shadow:8px 8px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+.drop-panel a,.lang-menu a,.lang-opt,.mobile-menu a{color:#10101c!important}
+.drop-panel a:hover,.lang-opt:hover,.mobile-menu a:hover{background:#f5f3ff!important;color:#1d4ed8!important}
+.logo,.logo-mark{color:#10101c!important}
+.burger{color:#10101c!important;background:#fff!important;border:2px solid #10101c!important;
+  border-radius:999px!important;box-shadow:3px 3px 0 #10101c!important}
+/* Footer claro estilo Speechless (antes oscuro #07031F) */
+footer{background:linear-gradient(180deg,#faf9ff,#f3f0ff)!important;color:#55556e!important;
+  border-top:2px solid #10101c!important}
+.footer-brand p{color:#55556e!important}
+.footer-col h3{color:#10101c!important}
+.footer-col a,.footer-bottom,.footer-bottom a{color:#55556e!important}
+.footer-col a:hover,.footer-bottom a:hover{color:#1d4ed8!important}
+.footer-bottom{border-top:1.5px solid #e3defc!important}
+/* Chips, tags, tabs, FAQ, citas, stats */
+.chip,.tag,.pill-violet,.estado{background:#eef2ff!important;color:#1e40af!important;
+  border:1.5px solid #bfdbfe!important;border-radius:999px!important;font-weight:700!important}
+.tab{background:#fff!important;color:#10101c!important;border:2px solid #10101c!important;
+  border-radius:999px!important;box-shadow:3px 3px 0 #10101c!important;font-weight:800!important}
+.tab.active{background:#2563eb!important;color:#fff!important}
+.faq-q,summary{color:#10101c!important;font-weight:800!important}
+.faq-a,.faq-item p{color:#55556e!important}
+.quote{background:#fff!important;border:2px solid #10101c!important;border-radius:24px!important;
+  box-shadow:8px 8px 0 rgba(16,16,28,.92)!important;color:#2b2b3d!important}
+.big-number,.stat .n,.price,.pk-price{color:#10101c!important;font-weight:850!important}
+.check,.ck{color:#059669!important}
+.ic,.drop-ic,.p-ic{background:linear-gradient(135deg,#2563eb,#db2777)!important;color:#fff!important;
+  border-radius:14px!important}
+.marquee{color:#8a8aa3!important}
+.cell{border-color:#e3defc!important;color:#3d3d55!important}
+.ph,.shot,.tp-img,.poster img,.float-card{border:2px solid #10101c!important;border-radius:24px!important;
+  box-shadow:8px 8px 0 rgba(16,16,28,.92)!important}
+.pk-card.hot,.pk-card.recomendado{border-color:#db2777!important;
+  box-shadow:8px 8px 0 #db2777!important}
+.pk-badge{background:#db2777!important;color:#fff!important;border-color:#10101c!important}
+.btn-wa{background:#128c4b!important;color:#fff!important}
+.btn-call,.mm-cta{background:#2563eb!important;color:#fff!important}
+.cta,.cta-band{background:linear-gradient(120deg,#dbeafe,#ede9ff 55%,#fce7f3)!important;
+  border:2px solid #10101c!important;border-radius:32px!important;
+  box-shadow:10px 10px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+.cta h2,.cta-band h2{color:#10101c!important}
+.cta p,.cta-band p{color:#3d3d55!important}
+::placeholder{color:#8a8aa3!important}
+a:hover{color:#1d4ed8}
