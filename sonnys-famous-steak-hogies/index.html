@@ -174,8 +174,7 @@ footer{padding:40px 0 120px;text-align:center;color:#a8937f;font-size:.92rem;lin
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <h3>Sonny's chat agent</h3>
         <p>The same knowledge of your business, in writing. Ask it about the menu, hours, or how to get there. Tap the chat button on this page and write to it like a customer would.</p>
-        <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b2c7a824e52e5486f6e4078"></script>
-        <p class="note">If the chat button does not appear, message us on WhatsApp and we will show it to you live.</p>
+        <p class="note">Use the round Sonny's chat bubble at the bottom-right of this page. If it does not appear, message us on WhatsApp and we will show it to you live.</p>
       </article>
       <article class="card">
         <span class="tag alt">Real example</span>
@@ -314,49 +313,55 @@ document.querySelectorAll('section,.card,.free,.cta-final,.carousel').forEach((e
 </script>
 
 <!-- Floating chat bubbles: Sonny's (bottom) + Xero Studio Solutions (above).
-     Classic round bubbles only — no rectangular button labels. A small round
-     badge (S / X) tells them apart; the name tooltip appears on hover. -->
+     Both loader scripts MUST sit directly under <body>: the loader appends
+     the <chat-widget> to the script's parent, so a script inside a card
+     embeds that chat in the card instead of floating it. Classic round
+     bubbles only, no rectangular labels; small round S / X badges tell
+     them apart. The Xero launcher is lifted inside its shadow DOM because
+     transforming the host element does not move the fixed bubble. -->
 <style>
-  .chat-bubble-badge{position:fixed;right:18px;z-index:2147483002;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none}
-  #badge-sonnys-chat{bottom:64px;background:#e8590c}
-  #badge-xero-chat{bottom:152px;background:#1c7ed6}
-  .chat-bubble-tip{position:fixed;right:92px;z-index:2147483002;pointer-events:none;background:rgba(20,12,8,.94);color:#fff;border:1px solid rgba(255,170,80,.55);border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .18s ease,transform .18s ease}
-  #tip-sonnys-chat{bottom:38px}
-  #tip-xero-chat{bottom:126px}
-  .chat-bubble-tip.show{opacity:1;transform:translateX(0)}
-  @media (max-width:640px){.chat-bubble-badge{right:14px;width:22px;height:22px;font-size:11px}#badge-sonnys-chat{bottom:58px}#badge-xero-chat{bottom:142px}.chat-bubble-tip{right:84px;font-size:11px}#tip-sonnys-chat{bottom:32px}#tip-xero-chat{bottom:116px}}
+  .chat-bubble-badge{position:fixed;right:14px;z-index:2147483002;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none}
+  #badge-sonnys-chat{bottom:66px;background:#e8590c}
+  #badge-xero-chat{bottom:154px;background:#1c7ed6}
+  @media (max-width:640px){.chat-bubble-badge{right:10px;width:22px;height:22px;font-size:11px}#badge-sonnys-chat{bottom:60px}#badge-xero-chat{bottom:148px}}
 </style>
 <div class="chat-bubble-badge" id="badge-xero-chat" aria-hidden="true">X</div>
 <div class="chat-bubble-badge" id="badge-sonnys-chat" aria-hidden="true">S</div>
-<div class="chat-bubble-tip" id="tip-xero-chat">Xero Studio Solutions</div>
-<div class="chat-bubble-tip" id="tip-sonnys-chat">Sonny's chat</div>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b2c7a824e52e5486f6e4078"></script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
 <script>
 (function(){
-  var XERO='6b25e722f164f86d01f62916';
+  var XERO='6b25e722f164f86d01f62916', LIFT=88;
+  function liftIn(root,depth){
+    if(!root||depth>6)return;
+    root.querySelectorAll('*').forEach(function(el){
+      var cs;
+      try{cs=getComputedStyle(el);}catch(e){return;}
+      if(cs.position==='fixed'){
+        var r=el.getBoundingClientRect();
+        // Launcher bubble only: small square near the bottom-right corner.
+        // The open panel is large, so it keeps its normal position.
+        if(r.width>30&&r.width<=96&&r.height>30&&r.height<=96&&window.innerHeight-r.bottom<140&&window.innerWidth-r.right<140){
+          if(!el.dataset.xeroLifted){
+            el.dataset.xeroLifted='1';
+            var base=parseFloat(cs.bottom)||20;
+            el.style.setProperty('bottom',(base+LIFT)+'px','important');
+            el.style.setProperty('z-index','2147483001','important');
+          }
+        }
+      }
+      if(el.shadowRoot)liftIn(el.shadowRoot,depth+1);
+    });
+  }
   function place(){
     document.querySelectorAll('chat-widget').forEach(function(el){
       var id=el.widgetId||el.getAttribute('widget-id')||'';
-      if(id===XERO){
-        el.style.setProperty('transform','translateY(-88px)','important');
-        el.style.setProperty('position','relative','important');
-        el.style.setProperty('z-index','2147483001','important');
-      }
+      if(id===XERO&&el.shadowRoot)liftIn(el.shadowRoot,0);
     });
   }
   place();
   new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
-  setInterval(place,1500);
-  // Name tooltip only while hovering a bubble (bottom-right corner zones).
-  var tipS=document.getElementById('tip-sonnys-chat');
-  var tipX=document.getElementById('tip-xero-chat');
-  document.addEventListener('mousemove',function(e){
-    var fromRight=window.innerWidth-e.clientX;
-    var fromBottom=window.innerHeight-e.clientY;
-    var near=fromRight<110;
-    tipS.classList.toggle('show',near&&fromBottom>10&&fromBottom<95);
-    tipX.classList.toggle('show',near&&fromBottom>=95&&fromBottom<185);
-  },{passive:true});
+  setInterval(place,1200);
 })();
 </script>
 </body>
