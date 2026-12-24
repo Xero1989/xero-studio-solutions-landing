@@ -447,3 +447,81 @@ html body .pk-card .pk-price,html body .plan .price,html body .pack .price{
   color:#000!important;opacity:1!important}
 html body .pk-price small,html body .price small,html body .precio small{
   opacity:1!important}
+
+/* ===== v7 (2026-12-24): animaciones modernas premium + scroll reveal ===== */
+html{scroll-behavior:smooth}
+.x-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,#2563eb,#38bdf8,#f9a8d4);
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html.x-anim .x-reveal{opacity:0;transform:translateY(34px) scale(.985);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform}
+html.x-anim .x-reveal-left{transform:translateX(-36px)}
+html.x-anim .x-reveal.x-in{opacity:1;transform:none}
+/* Hover premium: tarjetas que se levantan con sombra dura azul */
+html body .card,html body .pk-card,html body .plan,html body .pack,
+html body .svc-card,html body .service-card,html body .feature-card,
+html body .step,html body .price-card,html body .testimonial,html body article{
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .3s}
+html body .card:hover,html body .pk-card:hover,html body .plan:hover,html body .pack:hover,
+html body .svc-card:hover,html body .service-card:hover,html body .feature-card:hover,
+html body .step:hover,html body .price-card:hover,html body .testimonial:hover{
+  transform:translateY(-8px);
+  box-shadow:10px 12px 0 rgba(37,99,235,.9)!important;border-color:#10101c!important}
+/* Botones: lift + brillo al pasar */
+html body a.btn,html body button.btn,html body .cta-phone,html body .btn-primary,
+html body .pk-btn,html body input[type=submit]{
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}
+html body a.btn:hover,html body button.btn:hover,html body .cta-phone:hover,
+html body .btn-primary:hover,html body .pk-btn:hover{
+  transform:translateY(-3px) scale(1.02);box-shadow:6px 7px 0 rgba(16,16,28,.9)}
+html body a.btn:active,html body button.btn:active,html body .pk-btn:active{
+  transform:translateY(1px) scale(.99)}
+/* Imágenes con zoom suave dentro de su marco */
+html body .card img,html body .svc-card img,html body figure img,html body .arch img{
+  transition:transform .8s cubic-bezier(.22,1,.36,1)}
+html body .card:hover img,html body .svc-card:hover img,html body figure:hover img{
+  transform:scale(1.06)}
+/* Links de contenido: subrayado animado */
+html body main a:not(.btn):not(.pk-btn){background-image:linear-gradient(#2563eb,#2563eb);
+  background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;
+  transition:background-size .35s cubic-bezier(.22,1,.36,1),color .25s}
+html body main a:not(.btn):not(.pk-btn):hover{background-size:100% 2px}
+/* FAQ / details: apertura suave */
+html body details{transition:box-shadow .35s,transform .35s}
+html body details:hover{transform:translateY(-2px)}
+html body details summary{cursor:pointer;transition:color .25s}
+html body details summary:hover{color:#1d4ed8}
+/* Chips y badges: flotación sutil */
+@keyframes xFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+html body .chip,html body .badge-247,html body .float-card{animation:xFloat 5.5s ease-in-out infinite}
+/* Menú: entrada y hover suaves */
+html body #siteHeader .menu>a,html body #siteHeader .dropbtn,html body #siteHeader .lang-btn{
+  transition:background .3s,color .3s,transform .3s}
+html body #siteHeader .menu>a:hover,html body #siteHeader .dropbtn:hover{transform:translateY(-1px)}
+/* Inputs: foco premium */
+html body input,html body textarea,html body select{
+  transition:border-color .25s,box-shadow .25s}
+html body input:focus,html body textarea:focus,html body select:focus{
+  border-color:#2563eb!important;box-shadow:0 0 0 4px rgba(37,99,235,.16);outline:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.x-anim .x-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .x-progress{display:none}
+  html body .chip,html body .badge-247,html body .float-card{animation:none!important}
+  *{animation:none!important;transition:none!important}}
+
+/* ===== v8: títulos de sección premium que destacan ===== */
+html body section h2,html body .section-title,html body .sec-title,html body h2.title{
+  font-size:clamp(2.2rem,4.6vw,3.6rem)!important;line-height:1.05!important;
+  font-weight:900!important;letter-spacing:-.03em!important;color:#10101c!important;
+  position:relative;padding-bottom:.35em;margin-bottom:.55em}
+html body section h2::after,html body .section-title::after,html body .sec-title::after{
+  content:"";display:block;width:96px;height:6px;border-radius:99px;margin:.28em auto 0;
+  background:linear-gradient(90deg,#2563eb,#38bdf8,#f9a8d4);
+  box-shadow:3px 3px 0 rgba(16,16,28,.85)}
+html body section h2[style*="left"]::after{margin-left:0}
+html body .eyebrow,html body .kicker,html body .section-eyebrow{
+  display:inline-block;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:#1d4ed8!important;background:#eff6ff;border:2px solid #10101c;border-radius:99px;
+  padding:.35em 1.1em;box-shadow:3px 3px 0 rgba(16,16,28,.85);margin-bottom:1em}
