@@ -1,46 +1,81 @@
-/* Xero Studio Solutions — Speechless theme (Jorge, 2026-12-24)
-   Claro, hero conversacional, tarjetas hard-shadow, pastel glow.
-   Capa de tema sobre el contenido existente: no altera textos, precios,
-   formularios, widgets ni SEO. */
+/* Xero Studio Solutions — Speechless theme v2 (Jorge, 2026-12-24)
+   Paleta de https://go.speechless.so/ : blanco, tinta casi negra,
+   azul primario, glow pastel azul/rosa, tarjetas hard-shadow.
+   Capa de tema: no altera textos, precios, formularios, widgets ni SEO. */
 :root{
-  --navy:#ffffff!important;--navy2:#f7f5ff!important;--ink:#14102e!important;
-  --muted:#5b567a!important;--muted-dark:#5b567a!important;--lav:#ffffff!important;
-  --lav2:#f3f0ff!important;--surface:#ffffff!important;--line:#e4defc!important;
-  --line-dark:#e4defc!important;--purple:#4f46e5!important;--violet:#7c3aed!important;
-  --magenta:#db2777!important;--pink:#f472b6!important;--blue:#2563eb!important;
+  --bg:#ffffff!important;--bg2:#faf9ff!important;--surface:#ffffff!important;
+  --surface2:#f7f5ff!important;--navy:#ffffff!important;--navy2:#f7f5ff!important;
+  --ink:#10101c!important;--ink2:#2b2b3d!important;--hero-ink:#10101c!important;
+  --muted:#55556e!important;--mut:#55556e!important;--mut-d:#55556e!important;
+  --muted-dark:#55556e!important;--hero-muted:#55556e!important;
+  --lav:#f5f3ff!important;--lav2:#ede9ff!important;--line:#e3defc!important;
+  --line-dark:#e3defc!important;--brand:#2563eb!important;--brand2:#db2777!important;
+  --brand-ink:#ffffff!important;--purple:#4f46e5!important;--violet:#4f46e5!important;
+  --violet2:#7c3aed!important;--magenta:#db2777!important;--pink:#ec4899!important;
+  --blue:#2563eb!important;--gold:#db2777!important;--gold-soft:#fdf2f8!important;
+  --green:#059669!important;--orange:#2563eb!important;
   --grad-text:linear-gradient(92deg,#2563eb,#7c3aed 55%,#db2777)!important;
   --grad-btn:linear-gradient(92deg,#2563eb,#4f46e5)!important;
-  --radius:24px!important;--shadow:8px 8px 0 rgba(20,16,46,.92)!important;
+  --grad-icon:linear-gradient(135deg,#2563eb,#db2777)!important;
+  --grad:linear-gradient(92deg,#2563eb,#db2777)!important;
+  --radius:24px!important;--radius-s:16px!important;
+  --shadow:8px 8px 0 rgba(16,16,28,.92)!important;
+  --shadow-lg:10px 10px 0 rgba(16,16,28,.92)!important;
 }
 html{background:#fff}
 body{background:
   radial-gradient(720px 460px at 12% -80px,rgba(147,197,253,.45),transparent 65%),
   radial-gradient(760px 500px at 92% 40px,rgba(249,168,212,.42),transparent 65%),
   radial-gradient(680px 520px at 50% 115%,rgba(196,181,253,.35),transparent 65%),#fff!important;
-  color:#14102e!important}
-h1,h2,h3,h4{color:#14102e!important;letter-spacing:-.035em!important}
-p,li,span,small,label{color:inherit}
-.hero,.band-dark,section[class*="dark"],header[class*="dark"],footer{
-  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(243,240,255,.9))!important;color:#14102e!important}
-.hero h1{font-size:clamp(44px,6vw,76px)!important;text-align:left}
-.hero p,.band-dark p,.band-dark .sec-head p,footer p,footer a,footer li{color:#5b567a!important}
-.band-dark h2,.band-dark h3,footer h3,footer h4{color:#14102e!important}
-.card,.pk-card,.feat,.step,.stat,.faq-item,.trial,.tl-item{
-  background:#fff!important;border:2px solid #14102e!important;border-radius:24px!important;
-  box-shadow:8px 8px 0 rgba(20,16,46,.92)!important;color:#14102e!important}
-.card p,.pk-card p,.feat p,.step p,.faq-a{color:#5b567a!important}
-.card:hover,.pk-card:hover,.feat:hover{transform:translate(-2px,-2px);box-shadow:11px 11px 0 rgba(20,16,46,.92)!important}
-.btn,.btn-primary,.pk-btn,button[type="submit"],input[type="submit"]{
-  background:#2563eb!important;color:#fff!important;border:2px solid #14102e!important;
-  border-radius:999px!important;box-shadow:5px 5px 0 #14102e!important;font-weight:800!important}
-.btn:hover,.btn-primary:hover,.pk-btn:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 #14102e!important}
-.pill,.kicker,.kicker2,.pk-badge{background:#eef2ff!important;color:#4338ca!important;
-  border:1.5px solid #c7d2fe!important;border-radius:999px!important}
-input,select,textarea{background:#fff!important;color:#14102e!important;
-  border:2px solid #14102e!important;border-radius:16px!important;box-shadow:4px 4px 0 rgba(20,16,46,.85)}
-.topbar,header nav{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px);
-  border-bottom:1.5px solid #e4defc!important;color:#14102e!important}
-.topbar a,header nav a{color:#14102e!important}
+  color:#10101c!important}
+/* Fondos heredados oscuros -> claros, en todas las páginas */
+section,header,footer,main,.hero,.band,.band-dark,.band-light,.dark,.cta,.cta-band,
+[class*="dark"],[class*="band"],[class*="hero"],[class*="cta"]{
+  background-color:transparent!important;color:#10101c!important}
+.hero,[class*="hero"]{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(245,243,255,.92))!important}
+.band-dark,[class*="dark"]{background:linear-gradient(180deg,#faf9ff,#f3f0ff)!important}
+footer{background:#faf9ff!important;border-top:2px solid #10101c!important}
+h1,h2,h3,h4,h5,h6{color:#10101c!important;letter-spacing:-.035em!important}
+p,li,small,label,td,th,figcaption{color:#3d3d55!important}
+strong,b{color:#10101c}
+a{color:#1d4ed8}
+footer p,footer a,footer li,footer span{color:#55556e!important}
+footer h3,footer h4{color:#10101c!important}
+.hero h1{font-size:clamp(44px,6vw,76px)!important}
+.hero p{color:#55556e!important}
+/* Tarjetas hard-shadow Speechless */
+.card,.pk-card,.feat,.step,.stat,.faq-item,.trial,.tl-item,.price-card,.plan,
+[class*="card"],[class*="panel"],[class*="box"]{
+  background:#fff!important;border:2px solid #10101c!important;border-radius:24px!important;
+  box-shadow:8px 8px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+[class*="card"] p,[class*="card"] li,.feat p,.step p,.faq-a{color:#55556e!important}
+[class*="card"] h3,[class*="card"] h4{color:#10101c!important}
+.card:hover,.pk-card:hover,.feat:hover{transform:translate(-2px,-2px);
+  box-shadow:11px 11px 0 rgba(16,16,28,.92)!important}
+/* Botones azules pill */
+.btn,.btn-primary,.pk-btn,.cta-btn,button[type="submit"],input[type="submit"],
+a[class*="btn"],button[class*="btn"]{
+  background:#2563eb!important;color:#fff!important;border:2px solid #10101c!important;
+  border-radius:999px!important;box-shadow:5px 5px 0 #10101c!important;font-weight:800!important}
+.btn:hover,.btn-primary:hover,.pk-btn:hover,a[class*="btn"]:hover{
+  transform:translate(-1px,-1px);box-shadow:7px 7px 0 #10101c!important;color:#fff!important}
+.btn-ghost,.btn-outline,a[class*="ghost"],a[class*="outline"]{
+  background:#fff!important;color:#10101c!important}
+.btn-ghost:hover,.btn-outline:hover{color:#10101c!important}
+.pill,.kicker,.kicker2,.pk-badge,.badge,[class*="badge"],[class*="pill"]{
+  background:#eef2ff!important;color:#1e40af!important;
+  border:1.5px solid #bfdbfe!important;border-radius:999px!important}
+/* Formularios legibles */
+input,select,textarea{background:#fff!important;color:#10101c!important;
+  border:2px solid #10101c!important;border-radius:16px!important;
+  box-shadow:4px 4px 0 rgba(16,16,28,.85)}
+input::placeholder,textarea::placeholder{color:#8a8aa3!important}
+/* Menú fijo claro */
+.topbar,header nav,.nav,.navbar{background:rgba(255,255,255,.9)!important;
+  backdrop-filter:blur(14px);border-bottom:1.5px solid #e3defc!important;color:#10101c!important}
+.topbar a,header nav a,.nav a,.navbar a{color:#10101c!important}
+table{background:#fff!important;color:#10101c!important}
+th{background:#f5f3ff!important;color:#10101c!important}
 img{border-radius:20px}
 ::selection{background:#fbcfe8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
