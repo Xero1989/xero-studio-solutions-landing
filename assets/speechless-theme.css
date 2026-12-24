@@ -439,3 +439,11 @@ html body #siteHeader .menu>a.active:hover,html body #siteHeader .dropbtn.active
 .goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt{display:none!important}
 body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
+
+/* ===== v6 (2026-12-24): precios de tarjetas en negro como el titulo ===== */
+html body .pk-price,html body .price,html body .precio,html body .m-price,
+html body .card-foot .price,html body .callcard-foot .price,
+html body .pk-card .pk-price,html body .plan .price,html body .pack .price{
+  color:#000!important;opacity:1!important}
+html body .pk-price small,html body .price small,html body .precio small{
+  opacity:1!important}
