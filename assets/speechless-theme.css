@@ -1,0 +1,46 @@
+/* Xero Studio Solutions — Speechless theme (Jorge, 2026-12-24)
+   Claro, hero conversacional, tarjetas hard-shadow, pastel glow.
+   Capa de tema sobre el contenido existente: no altera textos, precios,
+   formularios, widgets ni SEO. */
+:root{
+  --navy:#ffffff!important;--navy2:#f7f5ff!important;--ink:#14102e!important;
+  --muted:#5b567a!important;--muted-dark:#5b567a!important;--lav:#ffffff!important;
+  --lav2:#f3f0ff!important;--surface:#ffffff!important;--line:#e4defc!important;
+  --line-dark:#e4defc!important;--purple:#4f46e5!important;--violet:#7c3aed!important;
+  --magenta:#db2777!important;--pink:#f472b6!important;--blue:#2563eb!important;
+  --grad-text:linear-gradient(92deg,#2563eb,#7c3aed 55%,#db2777)!important;
+  --grad-btn:linear-gradient(92deg,#2563eb,#4f46e5)!important;
+  --radius:24px!important;--shadow:8px 8px 0 rgba(20,16,46,.92)!important;
+}
+html{background:#fff}
+body{background:
+  radial-gradient(720px 460px at 12% -80px,rgba(147,197,253,.45),transparent 65%),
+  radial-gradient(760px 500px at 92% 40px,rgba(249,168,212,.42),transparent 65%),
+  radial-gradient(680px 520px at 50% 115%,rgba(196,181,253,.35),transparent 65%),#fff!important;
+  color:#14102e!important}
+h1,h2,h3,h4{color:#14102e!important;letter-spacing:-.035em!important}
+p,li,span,small,label{color:inherit}
+.hero,.band-dark,section[class*="dark"],header[class*="dark"],footer{
+  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(243,240,255,.9))!important;color:#14102e!important}
+.hero h1{font-size:clamp(44px,6vw,76px)!important;text-align:left}
+.hero p,.band-dark p,.band-dark .sec-head p,footer p,footer a,footer li{color:#5b567a!important}
+.band-dark h2,.band-dark h3,footer h3,footer h4{color:#14102e!important}
+.card,.pk-card,.feat,.step,.stat,.faq-item,.trial,.tl-item{
+  background:#fff!important;border:2px solid #14102e!important;border-radius:24px!important;
+  box-shadow:8px 8px 0 rgba(20,16,46,.92)!important;color:#14102e!important}
+.card p,.pk-card p,.feat p,.step p,.faq-a{color:#5b567a!important}
+.card:hover,.pk-card:hover,.feat:hover{transform:translate(-2px,-2px);box-shadow:11px 11px 0 rgba(20,16,46,.92)!important}
+.btn,.btn-primary,.pk-btn,button[type="submit"],input[type="submit"]{
+  background:#2563eb!important;color:#fff!important;border:2px solid #14102e!important;
+  border-radius:999px!important;box-shadow:5px 5px 0 #14102e!important;font-weight:800!important}
+.btn:hover,.btn-primary:hover,.pk-btn:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 #14102e!important}
+.pill,.kicker,.kicker2,.pk-badge{background:#eef2ff!important;color:#4338ca!important;
+  border:1.5px solid #c7d2fe!important;border-radius:999px!important}
+input,select,textarea{background:#fff!important;color:#14102e!important;
+  border:2px solid #14102e!important;border-radius:16px!important;box-shadow:4px 4px 0 rgba(20,16,46,.85)}
+.topbar,header nav{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(14px);
+  border-bottom:1.5px solid #e4defc!important;color:#14102e!important}
+.topbar a,header nav a{color:#14102e!important}
+img{border-radius:20px}
+::selection{background:#fbcfe8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
