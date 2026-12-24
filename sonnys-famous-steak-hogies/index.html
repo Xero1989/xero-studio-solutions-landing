@@ -312,5 +312,34 @@ document.querySelectorAll('section,.card,.free,.cta-final,.carousel').forEach((e
   go(0);start();
 })();
 </script>
+
+<!-- Xero Studio Solutions floating chat (in addition to Sonny's chat) -->
+<style>
+  .chat-float-label{position:fixed;right:96px;z-index:2147483000;pointer-events:none;background:rgba(20,12,8,.92);color:#fff;border:1px solid rgba(255,170,80,.55);border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+  #label-sonnys-chat{bottom:38px}
+  #label-xero-chat{bottom:126px}
+  @media (max-width:640px){.chat-float-label{right:88px;font-size:11px;padding:5px 10px}#label-sonnys-chat{bottom:34px}#label-xero-chat{bottom:118px}}
+</style>
+<div class="chat-float-label" id="label-xero-chat">Xero Studio Solutions</div>
+<div class="chat-float-label" id="label-sonnys-chat">Sonny's chat</div>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
+<script>
+(function(){
+  var XERO='6b25e722f164f86d01f62916';
+  function place(){
+    document.querySelectorAll('chat-widget').forEach(function(el){
+      var id=el.widgetId||el.getAttribute('widget-id')||'';
+      if(id===XERO){
+        el.style.setProperty('transform','translateY(-88px)','important');
+        el.style.setProperty('position','relative','important');
+        el.style.setProperty('z-index','2147483001','important');
+      }
+    });
+  }
+  place();
+  new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
+  setInterval(place,1500);
+})();
+</script>
 </body>
 </html>
