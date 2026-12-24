@@ -472,6 +472,23 @@ html body .calc-out p{color:#fff!important;opacity:.96;font-size:16px!important;
 #faq{background-image:radial-gradient(circle at 10% 85%,rgba(56,189,248,.16),transparent 34%),linear-gradient(#fff,#f8fbff)!important}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 </style>
+<style id="sonny-menu-centered">
+/* demo menu: logo left, section links centered, language + Contact us right, all inside pill */
+html body #siteHeader .topbar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;align-items:center!important;column-gap:14px!important;justify-content:stretch!important}
+html body #siteHeader .logo{grid-column:1!important;justify-self:start!important;position:static!important;transform:none!important}
+html body #siteHeader .menu-group{display:contents!important}
+html body #siteHeader .menu{grid-column:2!important;justify-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;position:static!important;transform:none!important;margin:0 auto!important;min-width:0!important}
+html body #siteHeader .lang-wrap{grid-column:3!important;justify-self:end!important;position:relative!important}
+html body #siteHeader .cta-phone{grid-column:4!important;justify-self:end!important;position:static!important;transform:none!important}
+html body #siteHeader .burger{display:none!important}
+@media(max-width:1180px){
+ html body #siteHeader .topbar{grid-template-columns:auto minmax(0,1fr) auto auto!important}
+ html body #siteHeader .menu{display:none!important}
+ html body #siteHeader .lang-wrap{grid-column:3!important}
+ html body #siteHeader .cta-phone{display:none!important}
+ html body #siteHeader .burger{display:grid!important;grid-column:4!important;justify-self:end!important}
+}
+</style>
 </head>
 <body>
 
