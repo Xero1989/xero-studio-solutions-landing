@@ -1146,5 +1146,35 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
 document.querySelectorAll('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open')})});})();
 </script>
+
+<style id="biz-name-highlight">
+.biz-name{color:#1d4ed8!important;font-weight:900!important;letter-spacing:-.01em}
+h1 .biz-name,h2 .biz-name{background:linear-gradient(92deg,#1d4ed8,#2563eb 55%,#0ea5e9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#1d4ed8!important}
+.btn .biz-name,.btn-blue .biz-name,.btn-wa .biz-name{-webkit-text-fill-color:#fff;color:#fff!important;background:none}
+</style>
+<script>
+(function(){
+var RE=/(Sonny['’]s Famous Steak Hogies|Sonny['’]s|Sonny)/g;
+function skip(n){var e=n.parentElement;while(e){var t=e.tagName;if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='NOSCRIPT'||e.classList.contains('biz-name'))return true;e=e.parentElement}return false}
+function process(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return (!skip(n)&&/Sonny/.test(n.nodeValue))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var frag=document.createDocumentFragment(),last=0,m;RE.lastIndex=0;
+    while((m=RE.exec(n.nodeValue))){
+      frag.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));
+      var sp=document.createElement('span');sp.className='biz-name';sp.textContent=m[0];frag.appendChild(sp);
+      last=m.index+m[0].length;
+    }
+    frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+function run(){process(document.body);
+  new MutationObserver(function(muts){muts.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1&&!n.classList.contains('biz-name'))process(n);else if(n.nodeType===3&&n.parentElement&&/Sonny/.test(n.nodeValue))process(n.parentElement)})})}).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
 </body>
 </html>
