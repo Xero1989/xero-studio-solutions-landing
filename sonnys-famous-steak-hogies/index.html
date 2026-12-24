@@ -313,15 +313,23 @@ document.querySelectorAll('section,.card,.free,.cta-final,.carousel').forEach((e
 })();
 </script>
 
-<!-- Xero Studio Solutions floating chat (in addition to Sonny's chat) -->
+<!-- Floating chat bubbles: Sonny's (bottom) + Xero Studio Solutions (above).
+     Classic round bubbles only — no rectangular button labels. A small round
+     badge (S / X) tells them apart; the name tooltip appears on hover. -->
 <style>
-  .chat-float-label{position:fixed;right:96px;z-index:2147483000;pointer-events:none;background:rgba(20,12,8,.92);color:#fff;border:1px solid rgba(255,170,80,.55);border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
-  #label-sonnys-chat{bottom:38px}
-  #label-xero-chat{bottom:126px}
-  @media (max-width:640px){.chat-float-label{right:88px;font-size:11px;padding:5px 10px}#label-sonnys-chat{bottom:34px}#label-xero-chat{bottom:118px}}
+  .chat-bubble-badge{position:fixed;right:18px;z-index:2147483002;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none}
+  #badge-sonnys-chat{bottom:64px;background:#e8590c}
+  #badge-xero-chat{bottom:152px;background:#1c7ed6}
+  .chat-bubble-tip{position:fixed;right:92px;z-index:2147483002;pointer-events:none;background:rgba(20,12,8,.94);color:#fff;border:1px solid rgba(255,170,80,.55);border-radius:999px;padding:6px 12px;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .18s ease,transform .18s ease}
+  #tip-sonnys-chat{bottom:38px}
+  #tip-xero-chat{bottom:126px}
+  .chat-bubble-tip.show{opacity:1;transform:translateX(0)}
+  @media (max-width:640px){.chat-bubble-badge{right:14px;width:22px;height:22px;font-size:11px}#badge-sonnys-chat{bottom:58px}#badge-xero-chat{bottom:142px}.chat-bubble-tip{right:84px;font-size:11px}#tip-sonnys-chat{bottom:32px}#tip-xero-chat{bottom:116px}}
 </style>
-<div class="chat-float-label" id="label-xero-chat">Xero Studio Solutions</div>
-<div class="chat-float-label" id="label-sonnys-chat">Sonny's chat</div>
+<div class="chat-bubble-badge" id="badge-xero-chat" aria-hidden="true">X</div>
+<div class="chat-bubble-badge" id="badge-sonnys-chat" aria-hidden="true">S</div>
+<div class="chat-bubble-tip" id="tip-xero-chat">Xero Studio Solutions</div>
+<div class="chat-bubble-tip" id="tip-sonnys-chat">Sonny's chat</div>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
 <script>
 (function(){
@@ -339,6 +347,16 @@ document.querySelectorAll('section,.card,.free,.cta-final,.carousel').forEach((e
   place();
   new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
   setInterval(place,1500);
+  // Name tooltip only while hovering a bubble (bottom-right corner zones).
+  var tipS=document.getElementById('tip-sonnys-chat');
+  var tipX=document.getElementById('tip-xero-chat');
+  document.addEventListener('mousemove',function(e){
+    var fromRight=window.innerWidth-e.clientX;
+    var fromBottom=window.innerHeight-e.clientY;
+    var near=fromRight<110;
+    tipS.classList.toggle('show',near&&fromBottom>10&&fromBottom<95);
+    tipX.classList.toggle('show',near&&fromBottom>=95&&fromBottom<185);
+  },{passive:true});
 })();
 </script>
 </body>
