@@ -544,3 +544,17 @@ html body #siteHeader .lang-opt.active .code,html body .lang-opt:hover .code,
 html body .lang-opt:focus-visible .code,html body .lang-opt.active .code{
   background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.45)!important;color:#fff!important}
 html body #siteHeader .lang-opt:hover .check,html body #siteHeader .lang-opt.active .check{color:#fff!important}
+
+/* ===== v10: páginas de servicios = diseño/elementos de la home ===== */
+html,body{overflow-x:hidden!important;max-width:100%}
+img,video,iframe{max-width:100%}
+html body section{padding-top:clamp(56px,7vw,96px)!important;padding-bottom:clamp(56px,7vw,96px)!important}
+html body .hero,html body [class*="hero"]{padding-top:clamp(120px,12vw,170px)!important;text-align:center}
+html body .hero h1,html body [class*="hero"] h1{font-size:clamp(2.6rem,6vw,4.8rem)!important;font-weight:900!important;line-height:1.03!important;letter-spacing:-.035em!important;max-width:980px;margin-left:auto!important;margin-right:auto!important}
+html body .hero p,html body [class*="hero"] .lede{max-width:760px;margin-left:auto!important;margin-right:auto!important;font-size:1.15rem}
+html body .marquee-band{background:linear-gradient(92deg,#2563eb,#1d4ed8)!important;color:#fff!important;transform:rotate(-1.2deg) scale(1.02);padding:14px 0!important;overflow:hidden;border-top:2px solid #10101c;border-bottom:2px solid #10101c}
+html body .marquee,html body .marquee-track{color:#fff!important;font-weight:900;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+html body .faq,html body [class*="faq"]{max-width:860px;margin-left:auto!important;margin-right:auto!important}
+html body .grid,html body [class*="grid"]{min-width:0}
+html body .card,html body .feat,html body .step{height:100%}
+@media(max-width:720px){html body section{padding-top:48px!important;padding-bottom:48px!important}html body .hero{padding-top:110px!important}html body .btn,html body a[class*="btn"]{width:100%;text-align:center;box-sizing:border-box}}
