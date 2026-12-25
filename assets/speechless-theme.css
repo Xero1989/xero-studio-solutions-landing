@@ -558,3 +558,15 @@ html body .faq,html body [class*="faq"]{max-width:860px;margin-left:auto!importa
 html body .grid,html body [class*="grid"]{min-width:0}
 html body .card,html body .feat,html body .step{height:100%}
 @media(max-width:720px){html body section{padding-top:48px!important;padding-bottom:48px!important}html body .hero{padding-top:110px!important}html body .btn,html body a[class*="btn"]{width:100%;text-align:center;box-sizing:border-box}}
+
+/* ===== v11: uniformidad todo el sitio (2026-12-25) ===== */
+html,body{overflow-x:hidden!important}
+img,video,iframe,table{max-width:100%}
+img{height:auto}
+img:not([src]),img[src=""]{display:none!important}
+table{display:block;overflow-x:auto}
+html body .wrap{box-sizing:border-box}
+@media(max-width:720px){
+ html body .hero h1,html body [class*="hero"] h1{font-size:clamp(2rem,9vw,2.6rem)!important}
+ html body section{padding-left:16px;padding-right:16px}
+}
