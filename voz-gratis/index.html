@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Demo Voz Gratis | Xero Studio Solutions</title><link rel="stylesheet" href="../assets/speechless-theme.css?v=10"><style>
+body{font-family:system-ui,sans-serif;background:#fff;color:#10101c;margin:0}.wrap{max-width:860px;margin:auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:36px 10px}.hero h1{font-size:clamp(30px,6vw,52px);font-weight:900;margin:8px}.hero b{color:#2563eb}
+.badge{display:inline-block;background:#dbeafe;border:2px solid #10101c;border-radius:999px;padding:6px 14px;font-weight:800;box-shadow:3px 3px 0 #10101c}
+.card{border:2px solid #10101c;border-radius:20px;padding:22px;box-shadow:6px 6px 0 #10101c;background:#fff}
+button{background:#2563eb;color:#fff;border:2px solid #10101c;border-radius:999px;padding:14px 22px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:3px 3px 0 #10101c}
+button:disabled{opacity:.5}.mic{font-size:20px;padding:20px 30px}.rec{background:#dc2626}
+#log{margin-top:18px;display:flex;flex-direction:column;gap:10px}.msg{padding:12px 16px;border-radius:16px;max-width:85%}.yo{align-self:flex-end;background:#2563eb;color:#fff}.ag{align-self:flex-start;background:#eff6ff;border:2px solid #10101c}
+#status{font-weight:700;color:#1d4ed8;min-height:24px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+input,select{padding:12px;border:2px solid #10101c;border-radius:12px;font-size:16px}input{flex:1;min-width:200px}
+small{color:#444}.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}.stack div{border:2px solid #10101c;border-radius:16px;padding:14px;background:#fdf2f8}
+</style></head><body><div class="wrap">
+<div class="hero"><span class="badge">7 días gratis · Instalación gratis · CRM con app incluido</span>
+<h1>Agente de voz <b>gratis</b> en tu navegador</h1>
+<p>Whisper escucha, OpenRouter piensa en n8n y Kokoro habla. Sin costo por minuto de voz.</p></div>
+<div class="card">
+<div class="row"><button id="load">1. Cargar modelos gratis</button>
+<select id="voice"><option value="ef_dora">Voz español femenina</option><option value="em_alex">Voz español masculina</option><option value="af_heart">English female</option></select></div>
+<p id="status">Pulsa cargar. Primera vez descarga modelos y quedan en caché.</p>
+<div class="row"><button id="mic" class="mic" disabled>🎙️ Hablar</button></div>
+<div class="row"><input id="txt" placeholder="O escribe aquí…"><button id="send">Enviar</button></div>
+<div id="log"></div>
+<div class="stack"><div><b>Escucha</b><br>Whisper tiny en tu equipo · $0</div><div><b>Cerebro</b><br>OpenRouter vía n8n · modelo gratis/barato</div><div><b>Voz</b><br>Kokoro 82M local · $0</div></div>
+<p><small>Demo Capriccio Ristorante. No reserva real. Primera carga puede tardar y consumir datos; mejor Wi-Fi.</small></p>
+</div></div>
+<script type="module">
+const $=id=>document.getElementById(id),log=$('log'),status=$('status');let asr,tts,rec,chunks=[],hist=[];
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;log.append(d);d.scrollIntoView()}
+$('load').onclick=async()=>{try{$('load').disabled=true;status.textContent='Cargando Whisper…';
+const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/+esm');
+asr=await pipeline('automatic-speech-recognition','onnx-community/whisper-base',{dtype:'q8'});
+status.textContent='Cargando Kokoro…';
+const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'});
+tts._validate_voice=v=>v.at(0);status.textContent='Listo. Pulsa Hablar.';$('mic').disabled=false;
+await speak('Hola, soy tu agente de voz gratis. ¿En qué puedo ayudarte?');
+}catch(e){status.textContent='Error cargando: '+e.message;$('load').disabled=false}};
+async function speak(t){add(t,'ag');if(!tts)return;status.textContent='Kokoro hablando…';
+const a=await tts.generate(t,{voice:$('voice').value});await new Audio(URL.createObjectURL(a.toBlob())).play();status.textContent='Listo.'}
+async function ask(t){add(t,'yo');status.textContent='OpenRouter pensando en n8n…';
+const r=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/demo-agente-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:t,historial:hist})});
+const j=await r.json(),resp=j.data?.respuesta||'Perdona, repite por favor.';
+hist.push({quien:'cliente',texto:t},{quien:'agente',texto:resp});await speak(resp)}
+$('send').onclick=()=>{const t=$('txt').value.trim();if(t){$('txt').value='';ask(t)}};
+$('mic').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(s);
+rec.ondataavailable=e=>chunks.push(e.data);
+rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());$('mic').textContent='🎙️ Hablar';$('mic').classList.remove('rec');status.textContent='Whisper transcribiendo…';
+const buf=await new Blob(chunks).arrayBuffer(),ctx=new AudioContext({sampleRate:16000}),ab=await ctx.decodeAudioData(buf);
+const out=await asr(ab.getChannelData(0),{language:'spanish',task:'transcribe'});const t=(out.text||'').trim();
+if(t)await ask(t);else status.textContent='No te escuché, intenta otra vez.'};
+rec.start();$('mic').textContent='⏹️ Detener';$('mic').classList.add('rec');status.textContent='Escuchando… habla y pulsa Detener.'};
+</script></body></html>
