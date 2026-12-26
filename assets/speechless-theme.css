@@ -570,3 +570,36 @@ html body .wrap{box-sizing:border-box}
  html body .hero h1,html body [class*="hero"] h1{font-size:clamp(2rem,9vw,2.6rem)!important}
  html body section{padding-left:16px;padding-right:16px}
 }
+
+/* ===== v12: desplegable Servicios — icono visible en hover/seleccionado (2026-12-26) ===== */
+/* Causa: svg.ic heredaba color:#fff!important; al pasar .drop-ic a fondo blanco el glifo quedaba blanco sobre blanco */
+html body #siteHeader .drop-panel{
+  border:2px solid #10101c!important;border-radius:20px!important;background:#fff!important;
+  box-shadow:8px 8px 0 rgba(16,16,28,.92)!important;padding:10px!important;
+  max-width:min(640px,calc(100vw - 24px))!important;box-sizing:border-box!important}
+html body #siteHeader .drop-panel a{border-radius:14px!important;box-sizing:border-box!important}
+html body #siteHeader .drop-panel a .drop-ic{
+  background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:#fff!important;
+  border:2px solid #10101c!important;box-shadow:3px 3px 0 rgba(16,16,28,.85)!important;flex:none!important}
+html body #siteHeader .drop-panel a .drop-ic svg,
+html body #siteHeader .drop-panel a .drop-ic svg.ic{
+  background:transparent!important;box-shadow:none!important;color:#fff!important;
+  fill:none!important;stroke:#fff!important}
+html body #siteHeader .drop-panel a:hover .drop-ic,
+html body #siteHeader .drop-panel a:focus-visible .drop-ic,
+html body #siteHeader .drop-panel a.active .drop-ic{
+  background:#fff!important;background-image:none!important;color:#1d4ed8!important;
+  border:2px solid #10101c!important;box-shadow:3px 3px 0 rgba(16,16,28,.85)!important}
+html body #siteHeader .drop-panel a:hover .drop-ic svg,
+html body #siteHeader .drop-panel a:focus-visible .drop-ic svg,
+html body #siteHeader .drop-panel a.active .drop-ic svg,
+html body #siteHeader .drop-panel a:hover .drop-ic svg.ic,
+html body #siteHeader .drop-panel a:focus-visible .drop-ic svg.ic,
+html body #siteHeader .drop-panel a.active .drop-ic svg.ic{
+  background:transparent!important;box-shadow:none!important;color:#1d4ed8!important;
+  fill:none!important;stroke:#1d4ed8!important}
+html body #siteHeader .drop-panel a:focus-visible{
+  outline:3px solid #10101c!important;outline-offset:2px!important}
+@media(max-width:560px){
+  html body #siteHeader .drop-panel{grid-template-columns:1fr!important}
+}
