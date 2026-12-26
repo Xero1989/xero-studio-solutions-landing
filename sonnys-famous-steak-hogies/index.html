@@ -582,24 +582,43 @@ html body #siteHeader .burger{display:none!important}
         <small>Try it in Spanish too — just start speaking.</small>
       </div>
     </div>
-    <div class="panel reveal">
-      <div class="panel-head"><span class="avatar">S</span><span><b>Sonny's voice agent</b><small>Live demo · English &amp; Español</small></span><span class="live">LIVE</span></div>
-      <div class="voice-body">
+    <div class="panel reveal" id="sonnyVoicePanel">
+      <div class="panel-head"><span class="avatar">S</span><span><b>Sonny's voice agent</b><small>Talk in your browser · English &amp; Español</small></span><span class="live">LIVE</span></div>
+      <style>
+      #sonnyVoicePanel .sv-body{padding:22px 22px 18px;text-align:center}
+      #sonnyVoicePanel .sv-status{font-size:14px;color:#4b5563;min-height:42px;margin:10px auto 14px;max-width:420px}
+      #sonnyVoicePanel .sv-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+      #sonnyVoicePanel select{padding:11px 14px;border:2px solid #10101c;border-radius:999px;font-weight:700;background:#fff;color:#10101c}
+      #sonnyVoicePanel .sv-mic{font-size:17px;padding:15px 26px}
+      #sonnyVoicePanel .sv-mic.rec{background:#dc2626!important}
+      #sonnyVoicePanel .sv-mic:disabled{opacity:.55;cursor:wait}
+      #sonnyVoicePanel .sv-log{text-align:left;max-height:300px;overflow:auto;padding:6px 22px 4px;display:flex;flex-direction:column;gap:10px}
+      #sonnyVoicePanel .sv-note{font-size:12.5px;color:#6b7280;padding:10px 22px 18px;text-align:center}
+      #sonnyVoicePanel .sv-note a{color:#1d4ed8;font-weight:700}
+      #sonnyVoicePanel .wave.speaking i{animation-duration:.45s!important;background:#2563eb}
+      </style>
+      <div class="sv-body">
         <div class="wave" id="wave" aria-hidden="true"></div>
-        <div class="voice-num">+1 507-502-5956</div>
-        <p>Call Camila, our demo agent number and talk to it like a real guest. Go ahead — try to stump it.</p>
-        <a class="btn btn-blue" href="tel:+15075025956">Call us here →</a>
-        <div class="say-chips">
+        <p class="sv-status" id="svStatus">Tap start and talk to Sonny's agent right here — no phone call needed. First time it downloads the free voice models (Wi-Fi recommended), then they stay cached.</p>
+        <div class="sv-row">
+          <select id="svLang" aria-label="Language">
+            <option value="auto">🌐 Auto · EN / ES</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="pt">Português</option>
+            <option value="it">Italiano</option>
+          </select>
+          <button class="btn btn-blue sv-mic" id="svStart" type="button">🎙️ Start talking</button>
+        </div>
+        <div class="say-chips" style="margin-top:16px">
           <span>“Can I order a steak hogie for pickup?”</span>
           <span>“¿A qué hora cierran hoy?”</span>
           <span>“Do you deliver near 66th Ave?”</span>
-          <span>“Quiero reservar para 6 personas”</span>
         </div>
       </div>
-      <div class="transcript">
-        <div class="bubble guest"><small>Guest</small>Hi, can I get two steak hogies with peppers and onions for pickup?</div>
-        <div class="bubble agent"><small>Sonny's agent</small>Of course! Two steak hogies, peppers and onions, for pickup. Can I get your name and phone number so we can text you when they're ready?</div>
-      </div>
+      <div class="sv-log" id="svLog" aria-live="polite"></div>
+      <p class="sv-note">Free browser voice: Whisper listens on your device, Kokoro speaks, Sonny's AI brain answers. Demo only — no real order is placed.<br>Prefer the phone? Call Camila, our demo agent: <a href="tel:+15075025956">+1 507-502-5956</a></p>
     </div>
   </div>
 </section>
@@ -971,13 +990,22 @@ function agentReply(q){
     ? "Buena pregunta. En la versión instalada respondo con tu menú, precios y horario reales. Prueba preguntarme por el menú, el horario o un pedido — o llama a Camila, nuestra agente demo que simula la recepcionista de Sonny's: +1 507-502-5956."
     : "Great question. In the installed version I answer with your real menu, prices and hours. Try asking about the menu, hours or an order — or call Camila, our demo agent who simulates Sonny's receptionist: +1 507-502-5956.";
 }
+var chatHist=[];
 function sendChat(text){
   if(!text.trim()) return;
   addBubble(text,"guest");
   var t=document.createElement("div");
   t.className="bubble agent typing"; t.innerHTML="<i></i><i></i><i></i>";
   chatLog.appendChild(t); chatLog.scrollTop=chatLog.scrollHeight;
-  setTimeout(function(){ t.remove(); addBubble(agentReply(text),"agent"); }, reduce?60:850);
+  fetch("https://n8n-obdp.srv1774131.hstgr.cloud/webhook/demo-agente-chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({negocio:"sonnys",mensaje:text,historial:chatHist})})
+    .then(function(r){return r.json()})
+    .then(function(j){
+      var resp=j&&j.data&&j.data.respuesta;
+      t.remove();
+      if(resp){chatHist.push({quien:"cliente",texto:text},{quien:"agente",texto:resp});addBubble(resp,"agent");}
+      else addBubble(agentReply(text),"agent");
+    })
+    .catch(function(){ t.remove(); addBubble(agentReply(text),"agent"); });
 }
 addBubble("Hi! I'm Sonny's chat agent demo. Ask me about the menu, hours or ordering — in English or Español. 👋","agent");
 document.getElementById("chatForm").addEventListener("submit",function(e){
@@ -1179,6 +1207,119 @@ function run(){process(document.body);
   new MutationObserver(function(muts){muts.forEach(function(mu){mu.addedNodes.forEach(function(n){if(n.nodeType===1&&!n.classList.contains('biz-name'))process(n);else if(n.nodeType===3&&n.parentElement&&/Sonny/.test(n.nodeValue))process(n.parentElement)})})}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var asr=null,tts=null,ready=false,busy=false,rec=null,stream=null,chunks=[],hist=[],audioEl=null,vadTimer=null,startedAt=0,heardSpeech=false,lastLoud=0;
+var VOICES={en:'af_heart',es:'ef_dora',fr:'ff_siwis',pt:'pf_dora',it:'if_sara'};
+var WHISPER_LANG={en:'english',es:'spanish',fr:'french',pt:'portuguese',it:'italian'};
+var GREET={en:"Hi! Welcome to Sonny's Famous Steak Hogies. I can help with the menu, hours, or an order. What can I get you?",es:"¡Hola! Bienvenido a Sonny's Famous Steak Hogies. Puedo ayudarte con el menú, el horario o un pedido. ¿Qué te gustaría?",fr:"Bonjour ! Bienvenue chez Sonny's Famous Steak Hogies. Je peux vous aider avec le menu, les horaires ou une commande.",pt:"Olá! Bem-vindo ao Sonny's Famous Steak Hogies. Posso ajudar com o menu, horários ou um pedido.",it:"Ciao! Benvenuto da Sonny's Famous Steak Hogies. Posso aiutarti con il menu, gli orari o un ordine."};
+function status(t){$('svStatus').textContent=t}
+function bubble(text,who){var d=document.createElement('div');d.className='bubble '+(who==='guest'?'guest':'agent');d.innerHTML='<small>'+(who==='guest'?'You':"Sonny's agent")+'</small>';d.appendChild(document.createTextNode(text));$('svLog').appendChild(d);$('svLog').scrollTop=$('svLog').scrollHeight;return d}
+function detectLang(t){var sel=$('svLang').value;if(sel!=='auto')return sel;if(/[áéíóúñ¿¡]|\b(hola|gracias|quiero|hora|cierran|abren|pedido|reserva|donde|dónde|menú)\b/i.test(t))return 'es';if(/\b(bonjour|merci|commande|horaire)\b/i.test(t))return 'fr';if(/\b(obrigado|pedido|horário)\b/i.test(t))return 'pt';if(/\b(grazie|ordine|orario)\b/i.test(t))return 'it';return 'en'}
+async function speak(text,lang){
+  bubble(text,'agent');hist.push({quien:'agente',texto:text});
+  if(!tts)return;
+  status(lang==='es'?'Hablando…':'Speaking…');
+  $('wave').classList.add('speaking');
+  try{
+    var a=await tts.generate(text,{voice:VOICES[lang]||VOICES.en});
+    audioEl=new Audio(URL.createObjectURL(a.toBlob()));
+    await audioEl.play();
+    await new Promise(function(r){audioEl.onended=r;audioEl.onerror=r});
+  }catch(e){}
+  $('wave').classList.remove('speaking');
+}
+async function ask(text){
+  bubble(text,'guest');
+  var lang=detectLang(text);
+  status(lang==='es'?'Pensando…':'Thinking…');
+  var resp=null;
+  try{
+    var r=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/demo-agente-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({negocio:'sonnys',mensaje:text,historial:hist})});
+    var j=await r.json();resp=j&&j.data&&j.data.respuesta;
+  }catch(e){}
+  if(!resp)resp=lang==='es'?'Perdona, no pude responder en este momento. ¿Me repites tu pregunta?':'Sorry, I could not answer right now. Could you repeat that?';
+  hist.push({quien:'cliente',texto:text});
+  await speak(resp,detectLang(resp)==='en'&&lang!=='en'?lang:detectLang(resp));
+  status(lang==='es'?'Toca el micrófono y habla.':'Tap the microphone and talk.');
+  $('svStart').textContent=lang==='es'?'🎙️ Hablar':'🎙️ Talk';
+}
+async function loadModels(){
+  status('Loading free voice models… first time can take a minute on Wi-Fi.');
+  var tr=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/+esm');
+  var device=('gpu' in navigator)?'webgpu':'wasm';
+  try{asr=await tr.pipeline('automatic-speech-recognition','onnx-community/whisper-base',{device:device,dtype:device==='webgpu'?'fp32':'q8'})}
+  catch(e){asr=await tr.pipeline('automatic-speech-recognition','onnx-community/whisper-base',{dtype:'q8'})}
+  status('Loading Kokoro voice…');
+  var kk=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+  try{tts=await kk.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:device==='webgpu'?'fp32':'q8',device:device})}
+  catch(e){tts=await kk.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'})}
+  if(tts._validate_voice)tts._validate_voice=function(v){return v.at(0)};
+  ready=true;
+}
+function stopRec(){if(rec&&rec.state==='recording')rec.stop()}
+async function startRec(){
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  chunks=[];heardSpeech=false;lastLoud=Date.now();startedAt=Date.now();
+  rec=new MediaRecorder(stream);
+  rec.ondataavailable=function(e){chunks.push(e.data)};
+  rec.onstop=async function(){
+    clearInterval(vadTimer);
+    stream.getTracks().forEach(function(t){t.stop()});
+    $('svStart').classList.remove('rec');$('svStart').textContent='🎙️ Talk';
+    status('Transcribing…');
+    try{
+      var buf=await new Blob(chunks).arrayBuffer();
+      var ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
+      var ab=await ctx.decodeAudioData(buf);
+      var sel=$('svLang').value;
+      var opts={task:'transcribe'};if(sel!=='auto')opts.language=WHISPER_LANG[sel];
+      var out=await asr(ab.getChannelData(0),opts);
+      var t=(out.text||'').trim();
+      if(t)await ask(t);else status('I did not catch that — tap Talk and try again.');
+    }catch(e){status('Audio error: '+e.message)}
+    busy=false;$('svStart').disabled=false;
+  };
+  // simple silence detection: stop after 1.5s quiet once speech heard, max 25s
+  try{
+    var ac=new (window.AudioContext||window.webkitAudioContext)();
+    var src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=512;src.connect(an);
+    var data=new Uint8Array(an.frequencyBinCount);
+    vadTimer=setInterval(function(){
+      an.getByteTimeDomainData(data);
+      var sum=0;for(var i=0;i<data.length;i++){var v=(data[i]-128)/128;sum+=v*v}
+      var rms=Math.sqrt(sum/data.length);
+      if(rms>0.035){heardSpeech=true;lastLoud=Date.now()}
+      if((heardSpeech&&Date.now()-lastLoud>1500)||Date.now()-startedAt>25000)stopRec();
+    },120);
+  }catch(e){}
+  rec.start();
+  $('svStart').classList.add('rec');$('svStart').textContent='⏹️ Stop';
+  status('Listening… speak now. I stop automatically when you finish.');
+}
+$('svStart').addEventListener('click',async function(){
+  if(rec&&rec.state==='recording'){stopRec();return}
+  if(busy)return;busy=true;$('svStart').disabled=true;
+  try{
+    if(!ready){
+      await loadModels();
+      var lang=$('svLang').value==='auto'?'en':$('svLang').value;
+      await speak(GREET[lang]||GREET.en,lang);
+      status('Tap Talk and speak — English or Español.');
+      $('svStart').textContent='🎙️ Talk';busy=false;$('svStart').disabled=false;return;
+    }
+    $('svStart').disabled=false;
+    await startRec();
+  }catch(e){
+    status('Could not start: '+e.message+' — check microphone permission, or call Camila at +1 507-502-5956.');
+    busy=false;$('svStart').disabled=false;$('svStart').textContent='🎙️ Start talking';
+  }
+});
 })();
 </script>
 </body>
