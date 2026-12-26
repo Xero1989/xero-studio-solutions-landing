@@ -816,3 +816,72 @@ html body footer a.logo *,html body footer a.logo:hover *{text-decoration:none!i
 /* Servicios: fondo hero claro como home (foto atenuada, texto legible) */
 html body.page-servicio .hero-bg{opacity:.16!important}
 html body.page-servicio .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(245,243,255,.88))!important}
+
+/* ===== v17: auditoría servicios = home siempre (2026-12-26) ===== */
+/* Hero-strip (24/7, Automático, A tu medida...): tarjetas blancas home con icono */
+html body.page-servicio .hero-strip{background:transparent!important;border-top:0!important;backdrop-filter:none!important}
+html body.page-servicio .hero-strip-in{gap:16px!important;padding-bottom:56px!important}
+html body.page-servicio .hero-strip-in>div{background:#fff!important;border:2px solid #10101c!important;border-radius:20px!important;box-shadow:5px 5px 0 rgba(16,16,28,.9)!important;padding:20px 16px!important;text-align:center!important}
+html body.page-servicio .hero-strip-in>div::before{content:"✦";display:grid;place-items:center;width:40px;height:40px;margin:0 auto 10px;border-radius:12px;background:#2563eb;color:#fff;font-size:19px}
+html body.page-servicio .hero-strip b{color:#10101c!important;font-size:26px!important;display:block!important}
+html body.page-servicio .hero-strip span{color:#525b6b!important;font-size:14px!important}
+@media(max-width:720px){html body.page-servicio .hero-strip-in{padding-bottom:44px!important;gap:12px!important}}
+/* Marquee superior Chat/Tienda: banda inclinada azul de la home */
+html body.page-servicio .marquee-band .marquee-track span,html body.page-tienda .marquee-band .marquee-track span{color:#fff!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+/* Secciones foto CTA (demo-cta): tarjeta clara home, texto legible, sin foto oscura */
+html body .demo-cta{background:#fff!important;background-image:none!important;border:2px solid #10101c!important;border-radius:28px!important;box-shadow:10px 10px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+html body .demo-cta>img,html body .demo-cta .shade{display:none!important}
+html body .demo-cta .inner{position:relative!important;max-width:780px!important;margin:0 auto!important;text-align:center!important;padding:clamp(36px,5vw,60px) clamp(22px,5vw,56px)!important}
+html body .demo-cta h2{color:#10101c!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+html body .demo-cta p{color:#525b6b!important;font-size:17px!important;text-align:center!important}
+html body .demo-cta .big-number{color:#2563eb!important}
+/* Chat: demo oscura ilegible -> sección clara home, widget intacto */
+html body .demo-section{background:linear-gradient(180deg,#f8fbff,#eff6ff)!important;color:#10101c!important}
+html body .demo-section h2{color:#10101c!important;text-align:left!important;margin-left:0!important}
+html body .demo-section .kicker{margin-left:0!important}
+html body .demo-section .sub{color:#525b6b!important;text-align:left!important;margin-left:0!important}
+html body .demo-points li{color:#10101c!important;background:#fff!important;border:2px solid #10101c!important;border-radius:18px!important;padding:16px!important;box-shadow:5px 5px 0 rgba(16,16,28,.9)!important}
+html body .demo-points small{color:#525b6b!important}
+html body .demo-points .dp-ic{background:#2563eb!important;color:#fff!important;border:0!important;width:44px!important;height:44px!important;border-radius:13px!important}
+/* Chat contact-cta morado -> tarjeta clara home centrada */
+html body .contact-cta{background:#fff!important;background-image:none!important;border:2px solid #10101c!important;box-shadow:10px 10px 0 rgba(16,16,28,.92)!important;color:#10101c!important;text-align:center!important}
+html body .contact-cta .kicker{color:#1d4ed8!important;margin-left:auto!important;margin-right:auto!important}
+html body .contact-cta h2{color:#10101c!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+html body .contact-cta .sub{color:#525b6b!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+html body .contact-cta .cta-row{justify-content:center!important}
+/* Reviews: simulador oscuro -> tarjeta clara home; teléfono queda como mock */
+html body .sim-wrap{background:#fff!important;background-image:none!important;border:2px solid #10101c!important;box-shadow:10px 10px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+html body .sim-wrap h2{color:#10101c!important;text-align:left!important;margin-left:0!important}
+html body .sim-wrap .kicker{color:#1d4ed8!important;margin-left:0!important}
+html body .sim-wrap .sub{color:#525b6b!important;text-align:left!important;margin-left:0!important}
+html body .sim-step{background:#f8fbff!important;border:2px solid #dbeafe!important;color:#10101c!important;border-radius:18px!important;text-align:left!important}
+html body .sim-step.active{background:#eff6ff!important;border-color:#2563eb!important;box-shadow:5px 5px 0 rgba(37,99,235,.35)!important}
+html body .sim-step b{color:#10101c!important}
+html body .sim-step span span,html body .sim-step small{color:#525b6b!important}
+html body .sim-step .n{background:#2563eb!important;color:#fff!important}
+/* Reviews hero: tarjeta Google + toast sólidos legibles */
+html body .hero-gcard{background:#fff!important;border:2px solid #10101c!important;backdrop-filter:none!important;box-shadow:8px 8px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+html body .hero-gcard h3,html body .hero-gcard .rating-num,html body .hero-gcard b{color:#10101c!important}
+html body .hero-gcard p,html body .hero-gcard .cat,html body .hero-gcard blockquote,html body .hero-gcard .review-txt{color:#525b6b!important}
+html body .float-toast{background:#fff!important;border:2px solid #10101c!important;backdrop-filter:none!important;box-shadow:6px 6px 0 rgba(16,16,28,.92)!important;color:#10101c!important}
+html body .float-toast b{color:#10101c!important}
+html body .float-toast span span{color:#525b6b!important}
+/* Páginas hero mock: texto sobre foto con velo oscuro y blanco legible */
+html body .preview-hero .shade{background:linear-gradient(180deg,transparent 25%,rgba(5,7,18,.88))!important}
+html body .preview-hero .txt b,html body .preview-hero .txt span{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.6)!important}
+/* Final: casi-negro home en todos los servicios, sin degradado neón/morado */
+html body.page-servicio .final,html body.page-tienda .final{background:#10101c!important;background-image:none!important;color:#fff!important}
+html body.page-servicio .final h2,html body.page-tienda .final h2{color:#fff!important}
+html body.page-servicio .final p,html body.page-tienda .final p{color:#cbd5e1!important}
+html body.page-servicio .final .kicker,html body.page-tienda .final .kicker{color:#93c5fd!important}
+html body.page-servicio .final .cta-row,html body.page-tienda .final .cta-row{justify-content:center!important}
+/* Más servicios: centrado real (título, texto y pills) como Redes */
+html body .more{text-align:center!important}
+html body .more .kicker,html body .more h2,html body .more .sub{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+html body .more .chips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important}
+html body .more .chip{background:#fff!important;border:2px solid #10101c!important;color:#10101c!important;box-shadow:4px 4px 0 rgba(16,16,28,.9)!important}
+html body .more .chip svg{color:#2563eb!important}
+/* Fondos de sección sin tinte morado/rosa: claro home */
+html body.page-servicio .biz{background:linear-gradient(120deg,#fff,#eff6ff 65%,#dbeafe)!important}
+html body.page-servicio .how{background-image:none!important}
+html body .hero-tienda .hero-strip div.cell-s::before{content:"✦";display:grid;place-items:center;width:40px;height:40px;margin:0 auto 10px;border-radius:12px;background:#2563eb;color:#fff;font-size:19px}
