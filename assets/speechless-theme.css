@@ -619,3 +619,76 @@ html body .hero .hero-actions{margin-top:26px!important;margin-bottom:24px!impor
   html body .hero .hero-grid{padding-top:24px!important;padding-bottom:56px!important}
   html body .hero .hero-actions{margin-top:22px!important}
 }
+
+/* ===== v14: hero voz + cinta + timeline home + negocios + footer (2026-12-26) ===== */
+/* Recuadro blanco: [class*="hero"] pintaba fondo en cada hijo anidado del hero */
+html body .hero [class*="hero"]{background:transparent!important;background-image:none!important}
+/* Hero Agente de Voz: espaciado equilibrado como home, imagen completa */
+html body .hero-voz{padding-top:118px!important;padding-bottom:0!important;text-align:left!important}
+html body .hero-voz .hero-grid{padding-top:28px!important;padding-bottom:64px!important;align-items:center!important}
+html body .hero-voz .hero-visual{padding-top:0!important;margin-top:0!important;align-self:center!important}
+html body .hero-voz h1{margin:18px 0 16px!important;margin-left:0!important;margin-right:0!important;text-align:left!important}
+html body .hero-voz .sub{margin:0!important;text-align:left!important}
+html body .hero-voz .hero-ctas{margin:26px 0 16px!important;padding-top:0!important;justify-content:flex-start!important}
+html body .hero-voz .hero-note{margin:0!important;text-align:left!important}
+html body .hero-voz .trust{margin-top:20px!important;justify-content:flex-start!important}
+html body .hero-voz .trust span{background:#fff!important;border:2px solid #10101c!important;color:#10101c!important;box-shadow:3px 3px 0 rgba(16,16,28,.9)!important}
+html body .hero-voz .hero-img{width:min(450px,100%)!important;height:auto!important;aspect-ratio:4/5!important;object-fit:contain!important;object-position:center!important;border-radius:28px!important;border:2px solid #10101c!important;box-shadow:10px 10px 0 rgba(16,16,28,.92)!important;display:block!important}
+html body .hero-voz .chip-lang{left:2%!important}
+html body .hero-voz .chip-cal{right:2%!important}
+html body .hero-voz .chip-chat{left:2%!important}
+html body .hero-voz .orb{opacity:.35!important}
+/* Cinta inferior: faltaba la animación del track (la superior usa .mq-track) */
+@keyframes xMarquee{to{transform:translateX(-50%)}}
+html body .marquee-band .marquee-track{display:flex!important;width:max-content!important;animation:xMarquee 26s linear infinite!important;padding:2px 0!important}
+html body .marquee-band:hover .marquee-track{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html body .marquee-band .marquee-track{animation:none!important}}
+/* Timeline = pasos de la home (.steps/.step): mismas medidas y hover */
+html body .timeline{max-width:1060px!important}
+html body .timeline::before{top:8px!important;bottom:8px!important}
+html body .tl-item{width:calc(50% - 52px)!important;padding:26px 28px!important;margin-bottom:30px!important;border-radius:20px!important;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s!important}
+html body .tl-item:nth-child(even){margin-left:auto!important}
+html body .tl-item:hover{transform:translateY(-6px)!important}
+html body .tl-item::after{top:30px!important;width:18px!important;height:18px!important;transition:transform .35s,background .35s!important}
+html body .tl-item:nth-child(odd)::after{right:-61px!important}
+html body .tl-item:nth-child(even)::after{left:-61px!important}
+html body .tl-item:hover::after{transform:scale(1.35)!important}
+html body .tl-item .step{font-size:12.5px!important;letter-spacing:.16em!important}
+html body .tl-item h3{font-size:20px!important;margin:7px 0 8px!important}
+html body .tl-item p{font-size:15px!important;margin:0!important}
+@media(max-width:760px){
+  html body .timeline::before{left:15px!important}
+  html body .tl-item{width:auto!important;margin-left:46px!important}
+  html body .tl-item::after{left:-40px!important;right:auto!important}
+}
+/* Por tipo de negocio: elementos home (pill, tabs hard-shadow, tarjeta) */
+html body #negocios .tabs{gap:10px!important;margin-bottom:30px!important}
+html body #negocios .tab{background:#fff!important;border:2px solid #10101c!important;color:#10101c!important;border-radius:999px!important;box-shadow:4px 4px 0 rgba(16,16,28,.9)!important;font-weight:800!important;transition:transform .25s,box-shadow .25s,background .25s!important}
+html body #negocios .tab:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 rgba(16,16,28,.9)!important}
+html body #negocios .tab.active{background:#2563eb!important;color:#fff!important;border-color:#10101c!important}
+html body #negocios .tab-panel{background:#fff!important;border:2px solid #10101c!important;border-radius:24px!important;box-shadow:8px 8px 0 rgba(16,16,28,.92)!important;padding:clamp(20px,3.5vw,34px)!important;gap:30px!important;text-align:left!important}
+html body #negocios .tp-img{border:2px solid #10101c!important;border-radius:20px!important;box-shadow:6px 6px 0 rgba(16,16,28,.9)!important;height:320px!important;object-fit:cover!important;width:100%!important}
+html body #negocios .tab-panel h3{color:#10101c!important;font-weight:900!important}
+html body #negocios .checks svg{color:#2563eb!important}
+@media(max-width:760px){html body #negocios .tp-img{height:220px!important}}
+/* Footer premium compartido: tinta near-black, glow pastel, acento azul */
+html body footer{background:radial-gradient(720px 360px at 12% -80px,rgba(37,99,235,.5),transparent 65%),radial-gradient(640px 340px at 92% 0,rgba(249,168,212,.32),transparent 65%),linear-gradient(180deg,#14142b,#10101c)!important;color:#cbd5e1!important;border-top:4px solid #2563eb!important;padding:56px 0 36px!important}
+html body footer .logo{color:#fff!important}
+html body footer .logo small{color:#93c5fd!important}
+html body footer .footer-brand p{color:#cbd5e1!important}
+html body footer .footer-col h3{color:#93c5fd!important}
+html body footer .footer-col a,html body footer a{color:#e2e8f0!important}
+html body footer .footer-col a:hover,html body footer a:hover{color:#fff!important;text-decoration:underline!important;text-underline-offset:4px!important}
+html body footer .footer-bottom{border-top:1px solid rgba(147,197,253,.35)!important;color:#94a3b8!important}
+html body footer .footer-bottom a{color:#cbd5e1!important}
+@media(max-width:720px){
+  html body .hero-voz{padding-top:104px!important}
+  html body .hero-voz .hero-grid{padding-top:20px!important;padding-bottom:48px!important}
+  html body .hero-voz .hero-ctas{margin-top:22px!important}
+}
+/* v14b: [class*="hero"] también metía padding-top 120-170px en .hero-note/.hero-img */
+html body .hero .hero-note,html body .hero .hero-img,html body .hero .hero-sub{padding-top:0!important}
+html body .hero-voz .pill{margin-left:0!important}
+html body .tl-item .step{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important}
+html body footer .logo span{color:#fff!important}
+html body footer .logo small{color:#93c5fd!important}
