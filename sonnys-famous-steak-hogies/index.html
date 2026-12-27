@@ -710,24 +710,6 @@ html body #siteHeader .burger{display:none!important}
   </div>
 </section>
 
-<!-- ================= DASHBOARD ================= -->
-<section style="border-top:1px solid var(--line);background:#fff">
-  <div class="wrap">
-    <h2 class="sec-title reveal">Every call and order ends up somewhere useful.</h2>
-    <p class="sec-sub reveal">Summaries, orders and new guests — all in one dashboard and mobile app, so nothing gets lost between the counter and the kitchen.</p>
-    <div class="dash-tabs reveal" id="dashTabs">
-      <button type="button" class="on" data-tab="calls">Calls</button>
-      <button type="button" data-tab="orders">Orders</button>
-      <button type="button" data-tab="chats">Chats</button>
-      <button type="button" data-tab="reviews">Reviews</button>
-    </div>
-    <div class="dash reveal">
-      <div class="dash-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Sonny's dashboard · Xero Studio Solutions</span></div>
-      <div class="dash-body" id="dashBody"></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CALCULATOR ================= -->
 <section id="calculator">
   <div class="wrap">
@@ -1058,8 +1040,8 @@ function renderDash(key){
   html+='<div class="dash-summary"><b>AI summary:</b> Everything above was answered, booked or sold automatically — and saved to your CRM and mobile app. Your team only sees what needs a human.</div>';
   dashBody.innerHTML=html;
 }
-renderDash("calls");
-document.getElementById("dashTabs").addEventListener("click",function(e){
+if(dashBody)renderDash("calls");
+var dashTabsEl=document.getElementById("dashTabs");if(dashTabsEl)dashTabsEl.addEventListener("click",function(e){
   if(e.target.tagName!=="BUTTON") return;
   Array.prototype.forEach.call(this.children,function(b){ b.classList.remove("on"); });
   e.target.classList.add("on");
