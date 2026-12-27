@@ -1108,6 +1108,9 @@ document.querySelectorAll('#mobileMenu a').forEach(function(a){a.addEventListene
 .biz-name{color:#1d4ed8!important;font-weight:900!important;letter-spacing:-.01em}
 h1 .biz-name,h2 .biz-name{background:linear-gradient(92deg,#1d4ed8,#2563eb 55%,#0ea5e9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#1d4ed8!important}
 .btn .biz-name,.btn-blue .biz-name,.btn-wa .biz-name{-webkit-text-fill-color:#fff;color:#fff!important;background:none}
+.faq summary{display:block;position:relative;padding-right:44px}
+.faq summary::after{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 </style>
 <script>
 (function(){
