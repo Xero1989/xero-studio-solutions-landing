@@ -662,7 +662,7 @@ btn.addEventListener("click",function(e){
 menu.querySelectorAll(".lang-opt").forEach(function(opt){
  opt.addEventListener("click",function(){
   var lang=opt.getAttribute("data-lang");setOpen(false,true);
-  if(lang&&lang!=="es"){window.location.href="/agente-de-voz/?lang="+encodeURIComponent(lang);}
+  /* Stay on /paquetes/: /assets/xero-lang.js applies ES/EN/FR in place and sets ?lang= on the current URL. */
  });
 });
 document.addEventListener("click",function(e){if(!e.target.closest(".lang-wrap"))setOpen(false);});
