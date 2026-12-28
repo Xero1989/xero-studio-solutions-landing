@@ -27,4 +27,4 @@ document.getElementById('camila').onclick=function(){var b=document.querySelecto
 async function sendChat(){var i=document.getElementById('chatin'),log=document.getElementById('chatlog');var m=i.value.trim();if(!m)return;i.value='';log.innerHTML+='<br><strong>Tú:</strong> '+m;hist.push({role:'user',content:m});
 try{var r=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/demo-agente-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:m,historial:hist,negocio:"rolando-molina-dds-west-miami"})});var j=await r.json();var t=(j&&(j.respuesta||j.reply||j.data))||'—';if(typeof t==='object')t=JSON.stringify(t);log.innerHTML+='<br><strong>Rolando Molina DDS PA:</strong> '+t;hist.push({role:'assistant',content:t});}catch(e){log.innerHTML+='<br>—';}}
 document.getElementById('chatsend').onclick=sendChat;document.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
-</script></body></html>
+</script><script src="/assets/xero-demo-actividad.js?v=1" defer></script></body></html>
