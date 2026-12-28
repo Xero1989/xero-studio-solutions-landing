@@ -186,6 +186,17 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 .progreso .aline{opacity:.35;padding:7px 0;font-weight:700}
 .progreso .aline.on{opacity:1;color:#1d4ed8}
 .progreso .aline.done{opacity:1;color:#15803d}
+
+.wiz{margin-top:26px}.wiz .step{display:none}.wiz .step.on{display:block;animation:slideIn .4s}
+.wizbar{display:flex;gap:6px;margin:18px 0}.wizbar i{flex:1;height:10px;border:2px solid #10101c;border-radius:99px;background:#eff6ff}.wizbar i.on{background:#2563eb}
+.wiz h3{font-family:"Plus Jakarta Sans";font-size:24px;margin:6px 0}.wiz .sub2{color:#525b6b;line-height:1.5}
+.tchip{padding:10px 15px;border-radius:999px;border:2px solid #10101c;background:#fff;font-weight:700;cursor:pointer;font-family:inherit;margin:0 7px 9px 0}
+.tchip.sel{background:#2563eb;color:#fff;box-shadow:3px 3px 0 #10101c}
+.wiznav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.wiznav .btn-main{width:auto;margin:0;flex:1}
+.wiz textarea{width:100%;padding:15px 17px;border:2px solid #10101c;border-radius:16px;font-family:inherit;font-size:16px}
+.addrow{display:flex;gap:9px;margin-top:10px}.addrow input{flex:1}.addrow button{padding:0 18px;border-radius:14px;border:2px solid #10101c;background:#10101c;color:#fff;font-weight:800;cursor:pointer}
+.resumen{background:#f8fafc;border:2px solid #10101c;border-radius:18px;padding:18px;line-height:1.65;text-align:left}
+.scan{display:none;margin-top:16px}.scan .aline{opacity:.35;padding:6px 0;font-weight:700}.scan .aline.on{opacity:1;color:#1d4ed8}.scan .aline.done{opacity:1;color:#15803d}
 </style>
 
 <section class="hero"><div class="wrap hero-grid">
@@ -193,28 +204,43 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 <span class="eyebrow">Recepcionista telefónica con IA</span>
 <h1>Pega tu web.<br><span>Tu recepcionista se crea sola.</span></h1>
 <p class="lead">Pon la URL de tu negocio — tu página web o tu ficha de Google Maps — y nosotros leemos tus servicios, tu horario y tu información para crear tu recepcionista telefónica real: atiende llamadas 24/7 en español e inglés, agenda citas y guarda cada cliente en tu CRM con app móvil.</p>
-<form class="formcard" id="formCrear">
-<label for="fUrl">URL de tu negocio *</label>
-<input id="fUrl" type="text" inputmode="url" placeholder="tunegocio.com o tu link de Google Maps" required>
-<label for="fEmail">Tu correo *</label>
-<input id="fEmail" type="email" placeholder="tucorreo@ejemplo.com" required>
-<label for="fPlan">Plan</label>
-<select id="fPlan">
-<option>Servicio Esencial $197/mes</option>
-<option selected>Servicio Crecimiento $297/mes</option>
-<option>Servicio Completo $497/mes</option>
-</select>
+<form class="formcard wiz" id="formCrear">
+<div class="wizbar" id="wizbar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="step on" data-step="0">
+<h3>¿Qué hace tu negocio?</h3><p class="sub2">Pega tu página web o tu ficha de Google Maps. Al crearla, leemos tu información pública para configurarla con tus datos reales.</p>
+<label for="fUrl">URL de tu negocio *</label><input id="fUrl" type="text" inputmode="url" placeholder="tunegocio.com o tu link de Google Maps">
+<label>Tipo de negocio</label><div id="cats"><button type="button" class="tchip cat">Barbería</button><button type="button" class="tchip cat">Dental</button><button type="button" class="tchip cat">Taller</button><button type="button" class="tchip cat">Restaurante</button><button type="button" class="tchip cat">Limpieza</button><button type="button" class="tchip cat">Mudanzas</button><button type="button" class="tchip cat">Uñas / salón</button><button type="button" class="tchip cat">Grooming</button><button type="button" class="tchip cat">Plomería</button><button type="button" class="tchip cat">Aire acondicionado</button><button type="button" class="tchip cat">Electricista</button><button type="button" class="tchip cat">Abogados</button><button type="button" class="tchip cat">Contadores</button><button type="button" class="tchip cat">Realtor</button><button type="button" class="tchip cat">Med spa</button><button type="button" class="tchip cat">Otro</button></div>
+<label for="fDesc">O descríbelo con tus palabras</label><input id="fDesc" type="text" placeholder="Ej.: barbería en Hialeah, citas y walk-ins">
+<div class="scan" id="scan"><div class="aline">Leyendo tu negocio…</div><div class="aline">Detectando servicios y horario…</div><div class="aline">Preparando tu recepcionista…</div></div>
+</div>
+<div class="step" data-step="1"><p class="mini"><b>Paso 1 de 5</b></p><h3>Voz y mensaje de bienvenida</h3>
+<label>Voz preferida</label><div><button type="button" class="tchip voz sel">Femenina natural</button><button type="button" class="tchip voz">Masculina natural</button></div>
+<label for="fSaludo">Saludo al contestar</label><textarea id="fSaludo" rows="3">Hola, gracias por llamar. ¿En qué puedo ayudarle?</textarea>
+<p class="mini">Según tu estado, puede que debas avisar que la llamada se graba. <button type="button" class="linklike" id="btnEscuchar">▶ Escuchar el saludo</button></p></div>
+<div class="step" data-step="2"><p class="mini"><b>Paso 2 de 5</b></p><h3>¿Qué datos debe recoger?</h3><p class="sub2">Elige lo que capturará en cada llamada. El número del cliente se guarda siempre; deja al menos uno.</p>
+<div id="datos"><button type="button" class="tchip dato sel">Nombre</button><button type="button" class="tchip dato sel">Teléfono</button><button type="button" class="tchip dato sel">Servicio que necesita</button><button type="button" class="tchip dato sel">Día y hora preferidos</button></div>
+<div class="addrow"><input id="datoCustom" placeholder="Añadir otro dato…"><button type="button" data-add="datos" data-from="datoCustom">Añadir</button></div></div>
+<div class="step" data-step="3"><p class="mini"><b>Paso 3 de 5</b></p><h3>Comportamiento</h3>
+<label>Servicios que ofrece <span class="mini">(solo prometerá estos)</span></label>
+<div id="servicios"><button type="button" class="tchip serv sel">Citas</button><button type="button" class="tchip serv sel">Presupuestos</button><button type="button" class="tchip serv sel">Información y precios</button></div>
+<div class="addrow"><input id="servCustom" placeholder="Añadir un servicio…"><button type="button" data-add="servicios" data-from="servCustom">Añadir</button></div>
+<label>Reglas que debe cumplir siempre</label>
+<div id="reglas"><button type="button" class="tchip regla sel">No inventar precios</button><button type="button" class="tchip regla sel">Confirmar antes de agendar</button><button type="button" class="tchip regla sel">Ofrecer la cita más cercana</button></div>
+<div class="addrow"><input id="reglaCustom" placeholder="Añadir una regla…"><button type="button" data-add="reglas" data-from="reglaCustom">Añadir</button></div></div>
+<div class="step" data-step="4"><p class="mini"><b>Paso 4 de 5</b></p><h3>Notificaciones y plan</h3><p class="sub2">¿A dónde llegan tus clientes y citas? También quedan en tu CRM con app móvil.</p>
+<label for="fEmail">Tu correo *</label><input id="fEmail" type="email" placeholder="tucorreo@ejemplo.com">
+<label for="fTel">Teléfono para avisos</label><input id="fTel" type="tel" placeholder="+1 305 555 0123">
+<label for="fZona">Zona horaria</label><select id="fZona"><option>America/New_York</option><option>America/Chicago</option><option>America/Denver</option><option>America/Los_Angeles</option><option>America/Puerto_Rico</option></select>
+<label for="fPlan">Plan</label><select id="fPlan"><option>Servicio Esencial $197/mes</option><option selected>Servicio Crecimiento $297/mes</option><option>Servicio Completo $497/mes</option></select>
+<p class="mini">7 días gratis · instalación gratis · CRM incluido con app móvil · sin tarjeta para probar</p></div>
+<div class="step" data-step="5"><p class="mini"><b>Paso 5 de 5</b></p><h3>Prueba tu recepcionista y sal en vivo</h3>
+<div class="resumen" id="resumen"></div>
+<p class="sub2" style="margin-top:16px">Al crearla recibes por correo tu número de prueba y tu acceso al CRM. La llamas, la pruebas 7 días gratis y, cuando te guste, desvías a ese número <b>todas tus llamadas</b> o solo <b>las que no contestes</b>, sin cambiar tu número. Te guiamos por WhatsApp +1 781 650 7411.</p>
 <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="light" style="margin:16px 0 2px"></div>
-<button class="btn-main" type="submit" id="btnCrear">Crear mi recepcionista · 7 días gratis →</button>
-<p class="mini" style="margin-top:14px">7 días gratis · instalación gratis · CRM incluido con app móvil · sin tarjeta para probar · si no te gusta, no pagas nada y se apaga</p>
-<div class="progreso" id="progreso">
-<div class="aline">Leyendo la información de tu negocio…</div>
-<div class="aline">Creando tu recepcionista y su base de conocimientos…</div>
-<div class="aline">Asignando tu número de prueba y tu CRM…</div>
-<div class="aline">Enviándote los datos por correo…</div>
-</div>
-<div id="resultado" role="status"></div>
+<div class="progreso" id="progreso"><div class="aline">Leyendo la información de tu negocio…</div><div class="aline">Creando tu recepcionista con tu configuración…</div><div class="aline">Asignando tu número de prueba y tu CRM…</div><div class="aline">Enviándote los datos por correo…</div></div>
+<div id="resultado" role="status"></div></div>
+<div class="wiznav"><button type="button" class="btn-ghost" id="btnAtras" style="visibility:hidden">← Atrás</button><button type="button" class="btn-main" id="btnSiguiente">Crear mi recepcionista →</button></div>
 </form>
 <div class="stats">
 <div><b>24/7</b><span>atiende tus llamadas</span></div>
@@ -284,6 +310,8 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 <details><summary>¿Habla español?</summary><p>Sí, y también inglés: detecta el idioma de cada cliente y le responde en ese idioma, recogiendo los mismos datos y agendando igual.</p></details>
 <details><summary>¿Dónde veo mis clientes y citas?</summary><p>En tu CRM incluido, con app móvil: cada llamada, cliente y cita queda guardado para que lo veas desde tu teléfono.</p></details>
 <details><summary>¿Cuánto cuesta después de la prueba?</summary><p>Esencial $197/mes, Crecimiento $297/mes o Completo $497/mes, con instalación gratis y CRM con app incluido. El cobro es manual por WhatsApp con factura. Si no te gusta en los 7 días gratis, no pagas nada y se apaga.</p></details>
+<details><summary>¿Puedo controlar cuándo contesta?</summary><p>Sí: con el desvío de tu compañía eliges si contesta siempre, solo cuando estás ocupado, cuando no contestas o con el teléfono apagado, y cuánto suena tu línea antes.</p></details>
+<details><summary>¿Y si responde algo mal?</summary><p>Tú defines los servicios y las reglas que debe cumplir, y cada llamada queda guardada en tu CRM para revisarla. Solo usa la información pública de tu negocio y lo que configures aquí; si algo no aparece, no lo inventa.</p></details>
 <details><summary>¿Y si mi negocio no tiene página web?</summary><p>Usa el link de tu ficha de Google Maps. Y si tampoco tienes, escríbenos por WhatsApp +1 781 650 7411 y te la creamos con tus datos.</p></details>
 </section>
 
@@ -361,43 +389,56 @@ footer a{color:#e2e8f0!important}
 
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b25e722f164f86d01f62916"></script>
 <script>
-function elegir(plan){var s=document.getElementById('fPlan');s.value=plan;document.getElementById('formCrear').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('fUrl').focus();}
+function elegir(plan){var s=document.getElementById('fPlan');s.value=plan;document.getElementById('formCrear').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('formCrear').scrollIntoView({behavior:'smooth',block:'center'});}
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-$("formCrear").addEventListener("submit",function(e){
- e.preventDefault();
- var url=$("fUrl").value.trim(),email=$("fEmail").value.trim(),plan=$("fPlan").value;
- if(!url){alert("Pega la URL de tu negocio o tu link de Google Maps");return}
- if(!email||email.indexOf("@")<1){alert("Pon un correo válido para enviarte tu número y tus credenciales");return}
- var btn=$("btnCrear"),out=$("resultado"),prog=$("progreso");
- btn.disabled=true;btn.textContent="Creando tu recepcionista…";out.innerHTML="";
- prog.style.display="block";
- var lines=prog.querySelectorAll(".aline");lines.forEach(function(l){l.className="aline"});
- var i=0;lines[0].classList.add("on");
- var tick=setInterval(function(){if(i<3){lines[i].classList.remove("on");lines[i].classList.add("done");i++;lines[i].classList.add("on")}},1400);
- var msg="Hola, quiero crear mi recepcionista telefónica con Xero Studio Solutions.%0A%0AURL del negocio: "+encodeURIComponent(url)+"%0AEmail: "+encodeURIComponent(email)+"%0APlan: "+encodeURIComponent(plan);
- var wa='<p style="margin-top:16px"><a class="btn-main" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Escríbenos por WhatsApp +1 781 650 7411</a></p>';
- var token=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||"";
- fetch("https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-formulario",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:url,web:url,email:email,plan:plan,origenPagina:"crear-recepcionista",empresa_web:$("empresa_web").value||"","cf-turnstile-response":token})})
- .then(function(r){return r.json()}).then(function(j){
-  clearInterval(tick);lines.forEach(function(l){l.className="aline done"});
-  var d=(j&&j.data)||{};
-  if(d.error||d.duplicado){
-   out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">'+esc(d.mensaje||d.error)+'</h3>'+wa+'</div>';
-  }else{
-   var mins=d.minutosPrueba||(plan.indexOf("497")>-1?210:(plan.indexOf("297")>-1?140:70));
-   out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">Recibimos tu solicitud ✅</h3><p>'+esc(d.mensaje||"Tu recepcionista se está creando automáticamente.")+'</p><p>Plan: <strong>'+esc(d.plan||plan)+'</strong> · '+mins+' minutos gratis en tu prueba de 7 días.</p><p>Revisa tu correo <strong>'+esc(email)+'</strong>: ahí te llega tu número de prueba y tu acceso al CRM con app cuando esté lista. Si queda algo pendiente, te contactamos para terminarla contigo.</p>'+wa+'</div>';
-  }
-  btn.disabled=false;btn.textContent="Crear mi recepcionista · 7 días gratis →";
-  out.scrollIntoView({behavior:"smooth",block:"center"});
- }).catch(function(){
-  clearInterval(tick);prog.style.display="none";
-  out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">No pudimos crearla automáticamente ahora</h3><p>Envíanos tus datos por WhatsApp con un toque y te activamos la prueba.</p>'+wa+'</div>';
-  btn.disabled=false;btn.textContent="Crear mi recepcionista · 7 días gratis →";
- });
+function esc(s){return String(s||"").replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var paso=0,total=6;
+function sel(cls){return Array.prototype.map.call(document.querySelectorAll('.'+cls+'.sel'),function(b){return b.textContent.trim()})}
+function tipo(){var c=document.querySelector('.cat.sel');return c?c.textContent.trim():''}
+function mostrar(){
+ document.querySelectorAll('.wiz .step').forEach(function(el,i){el.classList.toggle('on',i===paso)});
+ document.querySelectorAll('#wizbar i').forEach(function(el,i){el.classList.toggle('on',i<=paso)});
+ $('btnAtras').style.visibility=paso?'visible':'hidden';
+ $('btnSiguiente').textContent=paso===0?'Crear mi recepcionista →':(paso===5?'Crear mi recepcionista · 7 días gratis →':'Continuar →');
+ if(paso===5){$('resumen').innerHTML='<b>Tu configuración</b><br>Negocio: '+esc($('fUrl').value||'—')+'<br>Tipo: '+esc(tipo()||$('fDesc').value||'—')+'<br>Voz: '+esc(sel('voz')[0]||'')+'<br>Saludo: “'+esc($('fSaludo').value)+'”<br>Recoge: '+esc(sel('dato').join(', '))+'<br>Servicios: '+esc(sel('serv').join(', '))+'<br>Reglas: '+esc(sel('regla').join(', '))+'<br>Avisos: '+esc($('fEmail').value)+($('fTel').value?' · '+esc($('fTel').value):'')+' · '+esc($('fZona').value)+'<br>Plan: <b>'+esc($('fPlan').value)+'</b> · 7 días gratis';}
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.tchip');if(b){if(b.classList.contains('cat')||b.classList.contains('voz')){var c=b.classList.contains('cat')?'cat':'voz';document.querySelectorAll('.'+c).forEach(function(x){x.classList.remove('sel')});b.classList.add('sel')}else b.classList.toggle('sel');return}
+ var a=e.target.closest('[data-add]');if(a){var inp=$(a.getAttribute('data-from'));if(inp.value.trim()){var n=document.createElement('button');n.type='button';n.className='tchip sel '+({datos:'dato',servicios:'serv',reglas:'regla'}[a.getAttribute('data-add')]);n.textContent=inp.value.trim();$(a.getAttribute('data-add')).appendChild(n);inp.value=''}return}
 });
+$('btnEscuchar').addEventListener('click',function(){try{var u=new SpeechSynthesisUtterance($('fSaludo').value);u.lang='es-US';speechSynthesis.speak(u)}catch(e){}});
+$('btnAtras').addEventListener('click',function(){if(paso>0){paso--;mostrar()}});
+$('btnSiguiente').addEventListener('click',function(){
+ if(paso===0){if(!$('fUrl').value.trim()){alert('Pega la URL de tu negocio o tu link de Google Maps');return}
+  var scan=$('scan');scan.style.display='block';var ls=scan.querySelectorAll('.aline');ls.forEach(function(l){l.className='aline'});
+  var i=0;ls[0].classList.add('on');var t=setInterval(function(){ls[i].classList.remove('on');ls[i].classList.add('done');i++;if(i<3)ls[i].classList.add('on');else{clearInterval(t);paso=1;mostrar()}},650);return}
+ if(paso===2&&!sel('dato').length){alert('Deja al menos un dato para recoger');return}
+ if(paso===4&&(!$('fEmail').value.trim()||$('fEmail').value.indexOf('@')<1)){alert('Pon un correo válido para enviarte tu número y tus credenciales');return}
+ if(paso<5){paso++;mostrar();return}
+ crear();
+});
+function crear(){
+ var url=$('fUrl').value.trim(),email=$('fEmail').value.trim(),plan=$('fPlan').value;
+ var config={tipoNegocio:tipo(),descripcion:$('fDesc').value.trim(),voz:sel('voz')[0]||'',saludo:$('fSaludo').value.trim(),datosRecoger:sel('dato'),servicios:sel('serv'),reglas:sel('regla'),telefonoAvisos:$('fTel').value.trim(),zonaHoraria:$('fZona').value};
+ var btn=$('btnSiguiente'),out=$('resultado'),prog=$('progreso');
+ btn.disabled=true;btn.textContent='Creando tu recepcionista…';out.innerHTML='';prog.style.display='block';
+ var lines=prog.querySelectorAll('.aline');lines.forEach(function(l){l.className='aline'});var i=0;lines[0].classList.add('on');
+ var tick=setInterval(function(){if(i<3){lines[i].classList.remove('on');lines[i].classList.add('done');i++;lines[i].classList.add('on')}},1400);
+ var msg='Hola, quiero crear mi recepcionista telefónica con Xero Studio Solutions.%0A%0AURL: '+encodeURIComponent(url)+'%0AEmail: '+encodeURIComponent(email)+'%0APlan: '+encodeURIComponent(plan);
+ var wa='<p style="margin-top:16px"><a class="btn-main" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Escríbenos por WhatsApp +1 781 650 7411</a></p>';
+ var token=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+ fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-formulario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url,web:url,email:email,plan:plan,tipo:config.tipoNegocio||config.descripcion,servicios:config.servicios.join(', '),configuracion:config,origenPagina:'crear-recepcionista',empresa_web:$('empresa_web').value||'','cf-turnstile-response':token})})
+ .then(function(r){return r.json()}).then(function(j){
+  clearInterval(tick);lines.forEach(function(l){l.className='aline done'});var d=(j&&j.data)||{};
+  if(d.error||d.duplicado){out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">'+esc(d.mensaje||d.error)+'</h3>'+wa+'</div>'}
+  else{var mins=d.minutosPrueba||(plan.indexOf('497')>-1?210:(plan.indexOf('297')>-1?140:70));
+   out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">Recibimos tu solicitud ✅</h3><p>'+esc(d.mensaje||'Tu recepcionista se está creando automáticamente con tu configuración.')+'</p><p>Plan: <strong>'+esc(d.plan||plan)+'</strong> · '+mins+' minutos gratis en tu prueba de 7 días.</p><p>Revisa tu correo <strong>'+esc(email)+'</strong>: ahí te llega tu número de prueba y tu acceso al CRM con app. Llámala, pruébala y luego desvía todas tus llamadas o solo las perdidas, sin cambiar tu número.</p>'+wa+'</div>'}
+  btn.disabled=false;mostrar();out.scrollIntoView({behavior:'smooth',block:'center'});
+ }).catch(function(){clearInterval(tick);prog.style.display='none';out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">No pudimos crearla automáticamente ahora</h3><p>Envíanos tus datos por WhatsApp con un toque y te activamos la prueba.</p>'+wa+'</div>';btn.disabled=false;mostrar()});
+}
+mostrar();
 })();
 </script>
 <script>
