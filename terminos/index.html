@@ -591,51 +591,51 @@ footer a{color:#e2e8f0!important}
 
   /* header scrolled */
   var header = document.getElementById('siteHeader');
-  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 10); }
+  function onScroll(){ if(header)header.classList.toggle('scrolled', window.scrollY > 10); }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
   /* services dropdown */
   var drop = document.getElementById('servicesDrop');
-  var dropBtn = document.getElementById('servicesBtn');
-  function closeDrop(){ drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); }
-  dropBtn.addEventListener('click', function(e){
+  var dropBtn = document.getElementById('dropBtn');
+  function closeDrop(){ if(drop)drop.classList.remove('open'); if(dropBtn)dropBtn.setAttribute('aria-expanded','false'); }
+  if(dropBtn&&drop)dropBtn.addEventListener('click', function(e){
     e.stopPropagation();
     var open = drop.classList.toggle('open');
     dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   document.addEventListener('click', function(e){
-    if (!drop.contains(e.target)) closeDrop();
+    if (drop && !(e.target&&drop.contains(e.target))) closeDrop();
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ closeDrop(); closeMobile(); }
   });
 
   /* mobile menu */
-  var burger = document.getElementById('burgerBtn');
+  var burger = document.getElementById('burger');
   var mobile = document.getElementById('mobileMenu');
   var icoOpen = document.getElementById('burgerOpen');
   var icoClose = document.getElementById('burgerClose');
   function closeMobile(){
-    mobile.classList.remove('open');
-    burger.setAttribute('aria-expanded','false');
-    burger.setAttribute('aria-label','Abrir menú');
-    icoOpen.style.display = '';
-    icoClose.style.display = 'none';
+    if(mobile)mobile.classList.remove('open');
+    if(burger)burger.setAttribute('aria-expanded','false');
+    if(burger)burger.setAttribute('aria-label','Abrir menú');
+    if(icoOpen)icoOpen.style.display = '';
+    if(icoClose)icoClose.style.display = 'none';
   }
-  burger.addEventListener('click', function(){
+  if(burger&&mobile)burger.addEventListener('click', function(){
     var open = mobile.classList.toggle('open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    icoOpen.style.display = open ? 'none' : '';
-    icoClose.style.display = open ? '' : 'none';
+    if(icoOpen)icoOpen.style.display = open ? 'none' : '';
+    if(icoClose)icoClose.style.display = open ? '' : 'none';
   });
-  mobile.querySelectorAll('a').forEach(function(a){
+  if(mobile)mobile.querySelectorAll('a').forEach(function(a){
     a.addEventListener('click', closeMobile);
   });
 
   /* footer year */
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var yEl=document.getElementById('year'); if(yEl)yEl.textContent = new Date().getFullYear();
 
   })();
 </script>

@@ -2,6 +2,15 @@
    Reveal al hacer scroll + stagger + barra de progreso + parallax suave.
    Sin dependencias. Respeta prefers-reduced-motion. No toca formularios,
    widgets de chat ni el cambio de idioma. */
+/* Guard errores JS (Clarity 2026-12-28): el click puede tener como target
+   document (scrollbar) o un nodo sin closest(); los handlers inline copiados
+   en cada página (xero-menu-js) hacían e.target.closest(...) y lanzaban
+   "e.target.closest is not a function". Shim mínimo: closest() -> null. */
+(function(){try{
+  if(window.Document&&!Document.prototype.closest)Document.prototype.closest=function(){return null;};
+  if(window.Node&&!Node.prototype.closest)Node.prototype.closest=function(sel){return this.parentElement&&this.parentElement.closest?this.parentElement.closest(sel):null;};
+}catch(e){}})();
+
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

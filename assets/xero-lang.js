@@ -86,7 +86,7 @@
       opt.setAttribute("aria-checked", on ? "true" : "false");
       if (on && flagEl) {
         var flag = opt.querySelector(".flag");
-        if (flag) flagEl.innerHTML = flag.innerHTML;
+        if (flag && flagEl.innerHTML !== flag.innerHTML) flagEl.innerHTML = flag.innerHTML;
       }
     });
   }
@@ -127,7 +127,7 @@
     setOpen(!menu.classList.contains("open"));
   });
   document.addEventListener("click", function (e) {
-    if (!e.target.closest(".lang-wrap")) setOpen(false);
+    if (!(e.target && e.target.closest && e.target.closest(".lang-wrap"))) setOpen(false);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") setOpen(false);
