@@ -8,6 +8,13 @@
   var slug = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
   if (!slug || slug === "demo") return;
   var negocio = (document.title || slug).split("|")[0].trim() || slug;
+  /* Origen por canal: ?origen=correo|whatsapp|facebook|instagram|tiktok.
+     Sin parámetro (o valor desconocido) = directo. Links viejos siguen igual. */
+  var origen = "directo";
+  try {
+    var o = (new URLSearchParams(location.search).get("origen") || "").toLowerCase();
+    if (["correo", "whatsapp", "facebook", "instagram", "tiktok"].indexOf(o) >= 0) origen = o;
+  } catch (e) {}
   var URL = "https://n8n-obdp.srv1774131.hstgr.cloud/webhook/actividad-demos";
   var sent = {};
   function send(evento) {
@@ -17,13 +24,13 @@
       fetch(URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: slug, negocio: negocio, evento: evento }),
+        body: JSON.stringify({ slug: slug, negocio: negocio, evento: evento, origen: origen }),
         keepalive: true
       }).catch(function () {});
     } catch (e) {}
   }
   try {
-    var k = "xero-demo-abrio-" + slug;
+    var k = "xero-demo-abrio-" + slug + "-" + origen;
     if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); send("abrio"); }
   } catch (e) { send("abrio"); }
   document.addEventListener("click", function (e) {
