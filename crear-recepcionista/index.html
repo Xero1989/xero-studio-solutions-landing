@@ -218,9 +218,30 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 @media(max-width:900px){.recep-wrap{margin-top:14px}.g1{left:6px}.g2{right:6px}}
 @media(prefers-reduced-motion:reduce){.recep-img,.glass,.hero::before,.recep-glow,.wave i{animation:none!important}}
 .scan{display:none;margin-top:16px}.scan .aline{opacity:.35;padding:6px 0;font-weight:700}.scan .aline.on{opacity:1;color:#1d4ed8}.scan .aline.done{opacity:1;color:#15803d}
+
+/* Hero con foto de fondo + URL centrada (Jorge, 2026-12-29) */
+.hero{background:#fff}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 28%;opacity:.34;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.74) 52%,rgba(255,255,255,.42) 100%),linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.92));pointer-events:none}
+.hero-grid,.hero-url-wrap{position:relative;z-index:2}
+.hero-url-wrap{padding:6px 0 38px;text-align:center}
+.hero-url-card{max-width:820px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:2px solid #10101c;border-radius:24px;box-shadow:8px 8px 0 #2563eb;padding:22px}
+.hero-url-card label{display:block;font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800;margin:0 0 6px}
+.hero-url-card p{margin:0 0 16px;color:#3f4a5c;line-height:1.5}
+.hero-url-row{display:flex;gap:12px}
+.hero-url-row input{flex:1;min-width:0;padding:16px 18px;border:2px solid #10101c;border-radius:16px;font:inherit;font-size:16px;background:#fff}
+.hero-url-row button{border:2px solid #10101c;border-radius:16px;background:#2563eb;color:#fff;font:inherit;font-weight:800;padding:0 24px;cursor:pointer;box-shadow:4px 4px 0 #10101c;white-space:nowrap}
+.hero-url-note{margin-top:12px!important;font-size:14px;font-weight:700}
+@media(max-width:640px){.hero-url-row{flex-direction:column}.hero-url-row button{padding:16px}.hero::after{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.82))}}
 </style>
 
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-url-wrap"><div class="hero-url-card">
+<label for="heroUrl">Pega la URL de tu negocio</label>
+<p>Analizamos tu información pública y armamos tu recepcionista automáticamente, sin inventar datos.</p>
+<form class="hero-url-row" id="heroUrlForm"><input id="heroUrl" type="text" inputmode="url" autocomplete="url" placeholder="tunegocio.com o tu link de Google Maps"><button type="submit">Crear mi recepcionista →</button></form>
+<p class="hero-url-note">7 días gratis · instalación gratis · CRM incluido con app móvil</p>
+</div></div>
+<div class="wrap hero-grid">
 <div>
 <span class="eyebrow">Recepcionista telefónica con IA</span>
 <h1 class="hero-in">Crea y prueba tu <span>Recepcionista de teléfono</span></h1>
@@ -276,7 +297,8 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 <div class="glass g2">✅ Cita agendada<small>Confirmación enviada al cliente</small></div>
 <div class="glass g3">7 días gratis<small>Instalación gratis · CRM con app</small></div>
 </div>
-</div></section>
+</div>
+</section>
 
 <section class="section wrap center">
 <span class="eyebrow">Para negocios locales</span>
@@ -480,6 +502,19 @@ var w=document.getElementById('recepWrap');
 if(w&&matchMedia('(hover:hover)').matches){w.addEventListener('mousemove',function(e){var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to('.recep-img',{rotationY:x*7,rotationX:-y*7,duration:.5});gsap.to('.g1',{x:x*-16,y:y*-12,duration:.5});gsap.to('.g2',{x:x*18,y:y*14,duration:.5})});
 w.addEventListener('mouseleave',function(){gsap.to('.recep-img,.g1,.g2',{rotationX:0,rotationY:0,x:0,y:0,duration:.7,ease:'power3.out'})})}
 })();
+</script>
+<script>
+(function(){var img=document.querySelector('.recep-img'),bg=document.getElementById('heroBg');if(img&&bg){bg.style.backgroundImage='url("'+img.src+'")';}
+var hero=document.getElementById('heroUrl'),f=document.getElementById('fUrl'),form=document.getElementById('heroUrlForm');
+if(!hero||!f||!form)return;
+hero.addEventListener('input',function(){f.value=hero.value;});
+f.addEventListener('input',function(){hero.value=f.value;});
+form.addEventListener('submit',function(e){e.preventDefault();f.value=hero.value.trim();
+if(!f.value){hero.focus();alert('Pega la URL de tu negocio o tu link de Google Maps');return;}
+document.getElementById('formCrear').scrollIntoView({behavior:'smooth',block:'center'});
+var step0=document.querySelector('.step.on[data-step="0"]');
+if(step0){setTimeout(function(){document.getElementById('btnSiguiente').click();},450);}
+});})();
 </script>
 </body>
 </html>
