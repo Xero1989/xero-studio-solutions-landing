@@ -235,7 +235,7 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 <p class="mini">7 días gratis · instalación gratis · CRM incluido con app móvil · sin tarjeta para probar</p></div>
 <div class="step" data-step="5"><p class="mini"><b>Paso 5 de 5</b></p><h3>Prueba tu recepcionista y sal en vivo</h3>
 <div class="resumen" id="resumen"></div>
-<p class="sub2" style="margin-top:16px">Al crearla recibes por correo tu número de prueba y tu acceso al CRM. La llamas, la pruebas 7 días gratis y, cuando te guste, desvías a ese número <b>todas tus llamadas</b> o solo <b>las que no contestes</b>, sin cambiar tu número. Te guiamos por WhatsApp +1 781 650 7411.</p>
+<p class="sub2" style="margin-top:16px">Al crearla, tu número de prueba sale aquí mismo en la página para llamarla al instante, y tu acceso al CRM te llega por correo. La llamas, la pruebas 7 días gratis y, cuando te guste, desvías a ese número <b>todas tus llamadas</b> o solo <b>las que no contestes</b>, sin cambiar tu número. Te guiamos por WhatsApp +1 781 650 7411.</p>
 <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="light" style="margin:16px 0 2px"></div>
 <div class="progreso" id="progreso"><div class="aline">Leyendo la información de tu negocio…</div><div class="aline">Creando tu recepcionista con tu configuración…</div><div class="aline">Asignando tu número de prueba y tu CRM…</div><div class="aline">Enviándote los datos por correo…</div></div>
@@ -278,7 +278,7 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 <div class="paso"><div class="num">1</div><h3>Pegas tu URL</h3><p>Tu página web o tu ficha de Google Maps. Nada más: sin formularios largos.</p></div>
 <div class="paso"><div class="num">2</div><h3>Leemos tu negocio</h3><p>Capturamos tus servicios, horario, dirección e información pública para que responda con tus datos reales, sin inventar.</p></div>
 <div class="paso"><div class="num">3</div><h3>Se crea tu recepcionista</h3><p>Queda configurada con su voz, su saludo y su base de conocimientos, lista para atender y agendar.</p></div>
-<div class="paso"><div class="num">4</div><h3>Recibes tu número</h3><p>Te enviamos por correo tu número de prueba y tu acceso al CRM con app móvil para ver clientes y citas.</p></div>
+<div class="paso"><div class="num">4</div><h3>Recibes tu número</h3><p>Tu número de prueba sale aquí mismo en la página al terminar, listo para tocar y llamar. Tu acceso al CRM con app móvil te llega por correo.</p></div>
 <div class="paso"><div class="num">5</div><h3>Pruebas y sales en vivo</h3><p>La llamas, la pruebas 7 días gratis y, cuando quieras, desvías tus llamadas — todas o solo las perdidas — sin cambiar tu número.</p></div>
 </div>
 <p class="mini" style="margin-top:22px">Honesto: la creación es automática, pero si tu web no se puede leer o falta un dato, tu solicitud queda pendiente y te contactamos para terminarla contigo. Tu prueba empieza cuando recibes tu número y tus credenciales.</p>
@@ -434,7 +434,9 @@ function crear(){
   clearInterval(tick);lines.forEach(function(l){l.className='aline done'});var d=(j&&j.data)||{};
   if(d.error||d.duplicado){out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">'+esc(d.mensaje||d.error)+'</h3>'+wa+'</div>'}
   else{var mins=d.minutosPrueba||(plan.indexOf('497')>-1?210:(plan.indexOf('297')>-1?140:70));
-   out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">Recibimos tu solicitud ✅</h3><p>'+esc(d.mensaje||'Tu recepcionista se está creando automáticamente con tu configuración.')+'</p><p>Plan: <strong>'+esc(d.plan||plan)+'</strong> · '+mins+' minutos gratis en tu prueba de 7 días.</p><p>Revisa tu correo <strong>'+esc(email)+'</strong>: ahí te llega tu número de prueba y tu acceso al CRM con app. Llámala, pruébala y luego desvía todas tus llamadas o solo las perdidas, sin cambiar tu número.</p>'+wa+'</div>'}
+   var num=d.numeroDemo||d.numero||'';
+   var numHtml=num?'<p style="margin:18px 0 6px;font-size:18px"><strong>Tu recepcionista ya está lista. Llámala ahora para probarla:</strong></p><p style="margin:0 0 14px"><a href="tel:'+esc(String(num).replace(/[^+0-9]/g,''))+'" style="font-size:clamp(30px,6vw,44px);font-weight:800;color:#1d4ed8;text-decoration:none">'+esc(num)+'</a></p>':'';
+   out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">'+(num?'Tu recepcionista está lista ✅':'Recibimos tu solicitud ✅')+'</h3><p>'+esc(d.mensaje||'Tu recepcionista se está creando automáticamente con tu configuración.')+'</p>'+numHtml+'<p>Plan: <strong>'+esc(d.plan||plan)+'</strong> · '+mins+' minutos gratis en tu prueba de 7 días.</p><p>También revisa tu correo <strong>'+esc(email)+'</strong>: ahí te llega tu acceso al CRM con app'+(num?' y tu número de prueba':' y tu número de prueba')+'. Llámala, pruébala y luego desvía todas tus llamadas o solo las perdidas, sin cambiar tu número.</p>'+wa+'</div>'}
   btn.disabled=false;mostrar();out.scrollIntoView({behavior:'smooth',block:'center'});
  }).catch(function(){clearInterval(tick);prog.style.display='none';out.innerHTML='<div class="okbox2"><h3 style="margin:0 0 8px">No pudimos crearla automáticamente ahora</h3><p>Envíanos tus datos por WhatsApp con un toque y te activamos la prueba.</p>'+wa+'</div>';btn.disabled=false;mostrar()});
 }
