@@ -502,6 +502,22 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .plan-entrada-precio .btn-main{width:100%}
 @media(max-width:760px){.plan-entrada{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.plan-entrada{transition:none}}
+
+ /* Tarjeta $47 diferenciada (Jorge 2026-12-29) */
+ .entrada-head{max-width:760px;margin:0 auto 26px}
+ .entrada-head h2{font-size:clamp(30px,4vw,44px);margin:12px 0 8px}
+ .entrada-head .lead{font-size:17px;margin:0}
+ .plan-entrada{grid-template-columns:1.35fr .65fr}
+ .entrada-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .entrada-feat{background:rgba(255,255,255,.82);border:1.5px solid #dbeafe;border-radius:18px;padding:18px 18px 16px;box-shadow:0 10px 24px rgba(37,99,235,.08);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s}
+ .entrada-feat:hover{transform:translateY(-4px);border-color:#2563eb;box-shadow:0 16px 32px rgba(37,99,235,.16)}
+ .entrada-feat .ic{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:0 8px;height:38px;border-radius:12px;background:#2563eb;color:#fff;font-weight:800;font-size:18px;margin-bottom:10px;box-shadow:0 8px 18px rgba(37,99,235,.35)}
+ .entrada-feat h3{font-size:18px;margin:0 0 4px;color:#10101c}
+ .entrada-feat p{margin:0;color:#525b6b;font-size:15px;line-height:1.45}
+ .entrada-nota{grid-column:1/-1;display:flex;gap:10px;align-items:center;background:#10101c;color:#fff;border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.45}
+ .entrada-nota b{color:#93c5fd;white-space:nowrap}
+ @media(max-width:760px){.entrada-feats{grid-template-columns:1fr}.entrada-nota{flex-direction:column;align-items:flex-start;gap:2px}}
+ @media(prefers-reduced-motion:reduce){.entrada-feat{transition:none}}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -543,28 +559,24 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 </section>
 
 <section class="section wrap center" style="padding-top:10px">
-<div class="plan-entrada">
-<div>
+<div class="entrada-head">
 <span class="eyebrow">Plan de entrada</span>
 <h2>Tu recepcionista sin complicaciones</h2>
-<p class="lead">Cada llamada que no contestas puede ser un cliente que se va con otro. Tu recepcionista atiende al instante, en el idioma de tu cliente, y te envía su nombre, teléfono y lo que necesita para que le devuelvas la llamada y cierres la venta.</p>
-<ul>
-<li>100 minutos incluidos al mes</li>
-<li>Multilenguaje 24/7</li>
-<li>Te llega cada cliente con nombre, teléfono y motivo, listo para devolverle la llamada</li>
-<li>Trabaja mientras atiendes, manejas o descansas: ningún cliente queda sin respuesta</li>
-<li class="sin">Ideal para empezar hoy, sin contratar a nadie</li>
-<li class="sin">Cuando quieras agenda de citas y CRM con app, subes a un plan profesional</li>
-<li>7 días gratis · instalación gratis</li>
-</ul>
-<p class="mini" style="margin-top:16px">Si necesitas agenda de citas y CRM con app, elige uno de los planes profesionales de abajo, un nivel distinto con agenda y CRM.</p>
+<p class="lead">Para empezar hoy: atiende las llamadas que no puedes contestar y te pasa cada cliente listo para cerrar.</p>
+</div>
+<div class="plan-entrada">
+<div class="entrada-feats">
+<div class="entrada-feat"><span class="ic">✓</span><h3>100 minutos al mes</h3><p>Cada llamada atendida, ningún cliente perdido.</p></div>
+<div class="entrada-feat"><span class="ic">24/7</span><h3>Multilenguaje 24/7</h3><p>Responde al instante, en el idioma de tu cliente.</p></div>
+<div class="entrada-feat"><span class="ic">→</span><h3>Cliente listo para cerrar</h3><p>Te llega nombre, teléfono y motivo, listo para devolver la llamada.</p></div>
+<div class="entrada-feat"><span class="ic">★</span><h3>Siempre trabajando</h3><p>Mientras atiendes, manejas o descansas.</p></div>
+<div class="entrada-nota"><b>Para usarla:</b><span>redirige a su número las llamadas perdidas o que no contestes. Al activarla queda configurada y lista.</span></div>
 </div>
 <div class="plan-entrada-precio">
 <div class="amount">$47<span>/mes</span></div>
-<p class="mini">100 minutos · cada llamada atendida</p>
+<p class="mini">7 días gratis · instalación gratis</p>
 <a class="btn-main" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20activar%20la%20recepcionista%20de%20entrada%20de%20%2447/mes." target="_blank" rel="noopener">Activar</a>
-<p class="mini" style="margin:14px 0 0">Al activarla queda configurada y lista para usar. Para que atienda tus llamadas, redirige a su número las llamadas perdidas o que no contestes.</p>
-<p class="mini" style="margin:10px 0 0">7 días gratis, sin compromiso. Si no te gusta, no pagas nada y se apaga.</p>
+<p class="mini" style="margin:14px 0 0">Sin compromiso: si no te gusta, no pagas nada y se apaga.</p>
 </div>
 </div>
 </section>
