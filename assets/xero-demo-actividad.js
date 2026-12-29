@@ -86,3 +86,10 @@
     if (e.key === "Enter" && e.target && e.target.closest && e.target.closest("#chatin, #chatInput, .chat-input, [data-chat-input]")) send("chat");
   }, true);
 })();
+
+/* Cursor flecha premium en todo el dominio (Jorge, 2026-12-29) */
+(function(){try{
+  if(!window.__xeroCursorLoader){window.__xeroCursorLoader=1;
+    var s=document.createElement('script');s.src='/assets/xero-cursor.js?v=1';s.defer=true;
+    (document.body||document.documentElement).appendChild(s);}
+}catch(e){}})();
