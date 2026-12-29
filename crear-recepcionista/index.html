@@ -316,6 +316,11 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .hero-form-col .hero-url-row input{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .hero-form-col .hero-url-card label,.hero-form-col .hero-url-desc,.hero-form-col .hero-url-note{text-shadow:0 1px 0 rgba(255,255,255,.65)}
 
+/* Formulario pequeno SIEMPRE visible en hero principal (Jorge 2026-12-29) */
+.hero-form-col{position:relative;z-index:3;display:flex!important;visibility:visible!important;opacity:1!important}
+.hero-form-col .hero-url-wrap{display:block!important;visibility:visible!important;opacity:1!important;width:100%}
+.hero-form-col .hero-url-card{display:flex!important;visibility:visible!important;opacity:1;background:rgba(255,255,255,.66)}
+.hero-form-col .hero-url-card.ocultando{opacity:0!important}
 /* Solo hero arriba: formulario se oculta, loading con pasos, resultado con boton llamar (Jorge 2026-12-29) */
 .hero-url-card{transition:opacity .45s ease,transform .45s ease}
 .hero-url-card.ocultando{opacity:0;transform:translateY(18px) scale(.97);pointer-events:none}
@@ -556,7 +561,7 @@ var lw=document.querySelector('.lang-wrap');if(lw){var lb=lw.querySelector('.lan
 <script>
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap)return;gsap.registerPlugin(ScrollTrigger);
 gsap.from('.hero .eyebrow,.hero h1,.hero .lead',{y:36,opacity:0,duration:.9,stagger:.13,ease:'power3.out'});
-gsap.from('.hero-url-card',{y:44,opacity:0,duration:1,delay:.35,ease:'power3.out'});
+gsap.fromTo('.hero-url-card',{y:44},{y:0,duration:1,delay:.35,ease:'power3.out',clearProps:'transform'});
 gsap.from('.stats div',{y:24,opacity:0,stagger:.12,delay:.7,duration:.7,ease:'power3.out'});
 document.querySelectorAll('.section .card,.paso,.planx,.faq details').forEach(function(el){gsap.from(el,{y:34,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
 })();
