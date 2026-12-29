@@ -584,7 +584,7 @@ con sombra dura negra desplazada, circulo azul claro con + */
 <label for="heroUrl">Crea tu recepcionista gratis aquí</label>
 <p class="hero-url-desc">Pega la URL de tu negocio: analizamos tu información pública y armamos tu recepcionista automáticamente, sin inventar datos.</p>
 <form class="hero-url-row" id="heroUrlForm" novalidate><input id="heroUrl" type="text" inputmode="url" autocomplete="url" required aria-describedby="heroUrlError" placeholder="tunegocio.com o tu link de Google Maps"><small class="field-error" id="heroUrlError" aria-live="polite"></small><input id="heroEmail" type="email" autocomplete="email" required aria-describedby="heroEmailError" placeholder="Tu correo (ahí te llega tu acceso)"><small class="field-error" id="heroEmailError" aria-live="polite"></small><input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="light" style="margin:2px 0"></div><button type="submit" id="heroBtn">Crear mi recepcionista gratis →</button></form>
-<p class="hero-url-note">7 días gratis · instalación gratis · CRM incluido con app móvil</p>
+<p class="hero-url-note">7 días gratis · instalación gratis · CRM incluido con app móvil</p><p class="hero-url-note" style="margin-top:6px;font-size:12.5px;opacity:.85">Prueba gratis: 10 minutos de llamadas</p>
 </div></div>
 <div class="hero-creating" id="heroCreating" hidden aria-live="polite"><div class="hero-orb"><i></i><i></i><i></i><i></i><i></i></div><div style="flex:1;min-width:0"><b id="heroCreatingTitle">Creando tu recepcionista…</b><p id="heroCreatingText">Leyendo la información de tu negocio…</p><div class="hero-progress"><span id="heroProgressBar"></span></div><ul class="hero-steps" id="heroSteps"><li><i>✓</i>Leyendo tu negocio</li><li><i>✓</i>Creando tu recepcionista</li><li><i>✓</i>Asignando tu número de prueba</li><li><i>✓</i>Enviándote tu acceso por correo</li></ul></div></div>
 <div class="hero-result" id="heroResult" hidden aria-live="polite"><span id="heroResultTitle">✅ Tu recepcionista está lista</span><p id="heroResultText">Llámala ahora para probarla completamente gratis:</p><a id="heroResultNumber" href="#"></a><a class="hero-call-btn" id="heroCallBtn" href="#">📞 Llamarla y probarla gratis</a><small id="heroResultNote">7 días gratis · instalación gratis · CRM incluido con app móvil</small><button type="button" class="hero-again" id="heroAgain" hidden>Crear otra recepcionista</button></div>
@@ -818,7 +818,7 @@ form.addEventListener('submit',function(e){
      $('heroResultText').textContent=tt().callNow;
      var dg=String(num).replace(/\D/g,'');if(dg.length===11&&dg[0]==='1')dg=dg.slice(1);$('heroResultNumber').textContent=dg.length===10?'+1 '+dg.slice(0,3)+'-'+dg.slice(3,6)+'-'+dg.slice(6):num;$('heroResultNumber').href=tel;
      $('heroCallBtn').textContent=tt().callBtn;$('heroCallBtn').href=tel;$('heroCallBtn').removeAttribute('target');
-     var mins=d.minutosPrueba||(plan.indexOf('497')>-1?210:(plan.indexOf('297')>-1?140:70));
+     var mins=d.minutosPrueba||10;
      $('heroResultNote').textContent=tt().note(String(d.plan||plan).replace('Servicio ','').replace('/mes',langNow()==='en'?'/month':'/mois'),mins,email);
     }else{
      $('heroResultTitle').textContent=tt().gotIt;
