@@ -354,20 +354,22 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .field-error.show{display:block}
 .hero-url-row input[aria-invalid="true"]{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.20)}
 
-/* FAQ estilo homepage (Jorge 2026-12-29): sec-head centrado, kicker, lista 840,
-   details blancos suaves con +/– circular, como el inicio */
+/* FAQ identica homepage (Jorge 2026-12-29): misma band-light, sec-head, kicker,
+   lista 840 y details blancos suaves con +/– circular del inicio */
+.faq{padding:76px 0;background:radial-gradient(760px 420px at 8% 0%,rgba(167,139,250,.22),transparent 60%),radial-gradient(680px 400px at 96% 12%,rgba(56,189,248,.16),transparent 60%),#F1EFFF}
 .faq .sec-head{max-width:840px;margin:0 auto 44px;text-align:center}
 .faq .kicker{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#9333EA;background:#E9E5FF;padding:8px 18px;border-radius:999px}
 .faq .sec-head h2{font-size:clamp(31px,4.4vw,48px);margin:20px 0 14px}
-.faq .grad{font-style:normal;background:linear-gradient(92deg,#38BDF8 0%,#818CF8 38%,#C084FC 68%,#F472B6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq .grad{font-style:normal;background:linear-gradient(92deg,#38BDF8 0%,#818CF8 38%,#C084FC 68%,#F472B6 100%);background-size:220% auto;animation:gradShift 6s ease-in-out infinite alternate;-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes gradShift{from{background-position:0% center}to{background-position:100% center}}
 .faq .faq-list{max-width:840px;margin:0 auto;text-align:left}
-.faq details{background:#fff;border:1px solid #ECE8FC;border-radius:18px;padding:4px 24px;margin:0 0 14px;box-shadow:0 18px 42px rgba(76,29,149,.11);transition:border-color .3s,box-shadow .3s;max-width:none}
-.faq details:hover,.faq details[open]{border-color:#C4B5FD}
+.faq details{background:#fff;border:1px solid #ECE8FC;border-radius:18px;padding:4px 24px;margin:0 0 14px;box-shadow:0 18px 42px rgba(76,29,149,.11);max-width:none}
 .faq summary{cursor:pointer;font-weight:700;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;padding:18px 0;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:#E9E5FF;color:#9333EA;display:grid;place-items:center;font-size:20px;font-weight:800;transition:transform .35s,background .35s,color .35s}
-.faq details[open] summary::after{content:"–";background:linear-gradient(135deg,#7C3AED,#C026D3);color:#fff;transform:rotate(180deg)}
-.faq details p{color:#5D5A7D;line-height:1.6;padding-bottom:20px;margin:0}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:#E9E5FF;color:#9333EA;display:grid;place-items:center;font-size:20px;font-weight:800}
+.faq details[open] summary::after{content:"–";background:linear-gradient(135deg,#7C3AED,#C026D3);color:#fff}
+.faq details p{color:#5D5A7D;padding-bottom:20px;margin:0}
+@media(prefers-reduced-motion:reduce){.faq .grad{animation:none}}
 /* Switch idioma: xero-lang.js abre .lang-menu.open */
 .lang-menu.open{display:block}
 .lang-btn .chev{transition:transform .3s}
@@ -488,7 +490,7 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 <p class="mini" style="margin-top:20px">La prueba de 7 días incluye minutos de prueba limitados según el plan. Si no te gusta durante la prueba, no pagas nada y se apaga.</p>
 </section>
 
-<section class="section wrap faq" id="faq" style="padding-top:10px">
+<section class="faq" id="faq"><div class="wrap">
 <div class="sec-head">
 <span class="kicker">Preguntas frecuentes</span>
 <h2>Lo que todo <em class="grad">negocio pregunta</em></h2>
@@ -503,9 +505,9 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 <details><summary>¿Y si responde algo mal?</summary><p>Tú defines los servicios y las reglas que debe cumplir, y cada llamada queda guardada en tu CRM para revisarla. Solo usa la información pública de tu negocio y lo que configures aquí; si algo no aparece, no lo inventa.</p></details>
 <details><summary>¿Y si mi negocio no tiene página web?</summary><p>Usa el link de tu ficha de Google Maps. Y si tampoco tienes, escríbenos por WhatsApp +1 781 650 7411 y te la creamos con tus datos.</p></details>
 </div>
-</section>
+</div></section>
 
-<section class="wrap" style="padding-bottom:64px">
+<section class="wrap" style="padding-top:64px;padding-bottom:64px">
 <div class="cta-final">
 <h2 style="font-family:'Plus Jakarta Sans';font-size:clamp(28px,4vw,42px);margin:0 0 12px">Tu próxima llamada perdida puede ser tu próximo cliente</h2>
 <p style="color:#dbeafe;line-height:1.6;max-width:680px;margin:0 auto 24px">Pega tu URL, prueba tu recepcionista 7 días gratis y escúchala atender como si llevara años en tu negocio.</p>
