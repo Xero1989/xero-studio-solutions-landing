@@ -349,6 +349,10 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .hero-form-col .hero-again{color:#1d4ed8;margin-top:16px}
 .hero-form-col .hero-result #heroResultNote{display:block;margin-top:18px;line-height:1.55}
 .hero-form-col .hero-result .hero-call-btn{margin-bottom:2px}
+/* Validaciones inline: texto rojo pequeno bajo cada input, sin modal/alerta (Jorge 2026-12-29) */
+.field-error{display:none;color:#dc2626;font-size:13px;font-weight:700;line-height:1.35;margin:-6px 2px 0;text-align:left}
+.field-error.show{display:block}
+.hero-url-row input[aria-invalid="true"]{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.20)}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -362,7 +366,7 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 <span class="hero-free-badge">Pruébalo gratis</span>
 <label for="heroUrl">Crea tu recepcionista gratis aquí</label>
 <p class="hero-url-desc">Pega la URL de tu negocio: analizamos tu información pública y armamos tu recepcionista automáticamente, sin inventar datos.</p>
-<form class="hero-url-row" id="heroUrlForm"><input id="heroUrl" type="text" inputmode="url" autocomplete="url" placeholder="tunegocio.com o tu link de Google Maps"><input id="heroEmail" type="email" autocomplete="email" placeholder="Tu correo (ahí te llega tu acceso)"><input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="light" style="margin:2px 0"></div><button type="submit" id="heroBtn">Crear mi recepcionista gratis →</button></form>
+<form class="hero-url-row" id="heroUrlForm" novalidate><input id="heroUrl" type="text" inputmode="url" autocomplete="url" required aria-describedby="heroUrlError" placeholder="tunegocio.com o tu link de Google Maps"><small class="field-error" id="heroUrlError" aria-live="polite"></small><input id="heroEmail" type="email" autocomplete="email" required aria-describedby="heroEmailError" placeholder="Tu correo (ahí te llega tu acceso)"><small class="field-error" id="heroEmailError" aria-live="polite"></small><input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="light" style="margin:2px 0"></div><button type="submit" id="heroBtn">Crear mi recepcionista gratis →</button></form>
 <p class="hero-url-note">7 días gratis · instalación gratis · CRM incluido con app móvil</p>
 </div></div>
 <div class="hero-creating" id="heroCreating" hidden aria-live="polite"><div class="hero-orb"><i></i><i></i><i></i><i></i><i></i></div><div style="flex:1;min-width:0"><b id="heroCreatingTitle">Creando tu recepcionista…</b><p id="heroCreatingText">Leyendo la información de tu negocio…</p><div class="hero-progress"><span id="heroProgressBar"></span></div><ul class="hero-steps" id="heroSteps"><li><i>✓</i>Leyendo tu negocio</li><li><i>✓</i>Creando tu recepcionista</li><li><i>✓</i>Asignando tu número de prueba</li><li><i>✓</i>Enviándote tu acceso por correo</li></ul></div></div>
@@ -503,13 +507,38 @@ function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"
 var form=$('heroUrlForm'),card=document.querySelector('.hero-url-card'),creating=$('heroCreating'),result=$('heroResult'),bar=$('heroProgressBar'),txt=$('heroCreatingText'),steps=$('heroSteps').querySelectorAll('li');
 var msgs=['Leyendo la información de tu negocio…','Creando tu recepcionista con tus datos…','Asignando tu número de prueba y tu CRM…','Enviándote tu acceso por correo…'];
 function setStep(i){steps.forEach(function(li,j){li.className=j<i?'done':(j===i?'on':'')});txt.textContent=msgs[Math.min(i,3)];bar.style.width=[22,48,74,90][Math.min(i,3)]+'%'}
-function mostrarFormulario(){result.hidden=true;creating.hidden=true;card.classList.remove('fuera');card.style.display='';requestAnimationFrame(function(){card.classList.remove('ocultando')});$('heroBtn').disabled=false}
+function mostrarFormulario(){result.hidden=true;creating.hidden=true;card.classList.remove('fuera');card.style.display='';requestAnimationFrame(function(){card.classList.remove('ocultando')});$('heroBtn').disabled=false;setError($('heroUrl'),$('heroUrlError'),'');setError($('heroEmail'),$('heroEmailError'),'')}
 $('heroAgain').addEventListener('click',mostrarFormulario);
+/* Validaciones inline (Jorge 2026-12-29): requeridos, URL real y correo valido, error rojo bajo el input, nunca modal/alerta */
+function setError(input,errEl,msg){if(msg){errEl.textContent=msg;errEl.classList.add('show');input.setAttribute('aria-invalid','true')}else{errEl.textContent='';errEl.classList.remove('show');input.removeAttribute('aria-invalid')}return !msg}
+function validarUrl(v){
+ if(!v)return 'Este campo es obligatorio: pega la URL de tu negocio o tu link de Google Maps.';
+ if(/\s/.test(v))return 'Esa URL tiene espacios. Pégala completa, por ejemplo tunegocio.com';
+ var candidato=/^[a-z][a-z0-9+.-]*:\/\//i.test(v)?v:'https://'+v,u;
+ try{u=new URL(candidato)}catch(e){return 'Esa no parece una URL real. Revisa el dominio, por ejemplo tunegocio.com o tu link de Google Maps.'}
+ if((u.protocol!=='http:'&&u.protocol!=='https:')||u.username||u.password)return 'Esa no parece una URL real. Pega tu página web o tu link de Google Maps.';
+ var host=u.hostname.toLowerCase();
+ if(!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(host)||/(^|\.)(example\.(com|org|net)|localhost|invalid|test)$/.test(host))return 'Esa no parece una URL real. Revisa el dominio, por ejemplo tunegocio.com o tu link de Google Maps.';
+ return '';
+}
+function validarEmail(v){
+ if(!v)return 'Este campo es obligatorio: ahí te llega tu acceso al CRM.';
+ if(v.indexOf('..')>-1||!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,63}$/.test(v))return 'Ese correo no parece válido. Revisa que tenga @ y dominio, por ejemplo nombre@tunegocio.com.';
+ return '';
+}
+function validarCampo(input,errEl,fn){return setError(input,errEl,fn(input.value.trim()))}
+[['heroUrl','heroUrlError',validarUrl],['heroEmail','heroEmailError',validarEmail]].forEach(function(c){
+ var input=$(c[0]),errEl=$(c[1]);
+ input.addEventListener('blur',function(){validarCampo(input,errEl,c[2])});
+ input.addEventListener('input',function(){if(input.getAttribute('aria-invalid')==='true')validarCampo(input,errEl,c[2])});
+});
 form.addEventListener('submit',function(e){
  e.preventDefault();
  var url=$('heroUrl').value.trim(),email=$('heroEmail').value.trim();
- if(!url){$('heroUrl').focus();alert('Pega la URL de tu negocio o tu link de Google Maps');return}
- if(!email||email.indexOf('@')<1){$('heroEmail').focus();alert('Pon tu correo: ahí te llega tu acceso al CRM');return}
+ var urlOk=validarCampo($('heroUrl'),$('heroUrlError'),validarUrl);
+ var emailOk=validarCampo($('heroEmail'),$('heroEmailError'),validarEmail);
+ if(!urlOk){$('heroUrl').focus();return}
+ if(!emailOk){$('heroEmail').focus();return}
  var plan=planElegido;
  var config={tipoNegocio:'',descripcion:'',voz:'Femenina natural',saludo:'Hola, gracias por llamar. ¿En qué puedo ayudarle?',datosRecoger:['Nombre','Teléfono','Servicio que necesita','Día y hora preferidos'],servicios:['Citas','Presupuestos','Información y precios'],reglas:['No inventar precios','Confirmar antes de agendar','Ofrecer la cita más cercana'],telefonoAvisos:'',zonaHoraria:'America/New_York'};
  $('heroBtn').disabled=true;
