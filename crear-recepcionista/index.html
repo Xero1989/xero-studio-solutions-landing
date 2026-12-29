@@ -385,6 +385,23 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .tipos span:hover{transform:translateY(-4px) scale(1.05);background:#2563eb;color:#fff}
 .btn-main{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
 @media(prefers-reduced-motion:reduce){.hero-free-badge::after{animation:none}.card,.paso,.planx,.tipos span{transition:none}}
+
+/* Plan de entrada $47 solo recados (Jorge 2026-12-29) */
+.plan-entrada{max-width:920px;margin:0 auto;background:linear-gradient(135deg,#eff6ff,#fff 55%);border:2px solid #10101c;border-radius:28px;box-shadow:9px 9px 0 #10101c;padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,44px);align-items:center;text-align:left;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.plan-entrada:hover{transform:translateY(-6px)}
+.plan-entrada::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,.14),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.plan-entrada:hover::before{opacity:1}
+.plan-entrada h2{font-size:clamp(27px,3.6vw,38px);margin:14px 0 10px}
+.plan-entrada .lead{font-size:17px}
+.plan-entrada ul{color:#3f4756;line-height:1.95;padding-left:20px;margin:16px 0 0;font-size:16px}
+.plan-entrada .sin{color:#64748b}
+.plan-entrada-precio{text-align:center;background:#fff;border:2px solid #10101c;border-radius:22px;box-shadow:6px 6px 0 #2563eb;padding:26px 20px;position:relative}
+.plan-entrada-precio .amount{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:58px;font-weight:800;line-height:1;color:#10101c}
+.plan-entrada-precio .amount span{font-size:19px;color:#525b6b}
+.plan-entrada-precio .mini{margin:10px 0 18px}
+.plan-entrada-precio .btn-main{width:100%}
+@media(max-width:760px){.plan-entrada{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.plan-entrada{transition:none}}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -442,6 +459,32 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 </div>
 <p class="mini" style="margin-top:20px">La prueba de 7 días incluye minutos de prueba limitados según el plan. Si no te gusta durante la prueba, no pagas nada y se apaga.</p>
 </section>
+
+<section class="section wrap center" style="padding-top:10px">
+<div class="plan-entrada">
+<div>
+<span class="eyebrow">Plan de entrada</span>
+<h2>Solo recados, sin complicaciones</h2>
+<p class="lead">¿Solo necesitas que alguien conteste y te pase el recado? Tu recepcionista atiende, recoge nombre, teléfono y motivo de la llamada, y te lo envía. Nada más.</p>
+<ul>
+<li>60 minutos incluidos al mes</li>
+<li>Multilenguaje 24/7</li>
+<li>Toma recados y te los pasa</li>
+<li class="sin">Sin CRM ni app móvil</li>
+<li class="sin">Sin agenda de citas</li>
+<li>7 días gratis · instalación gratis</li>
+</ul>
+<p class="mini" style="margin-top:16px">Si necesitas agenda de citas y CRM con app, elige uno de los planes de arriba.</p>
+</div>
+<div class="plan-entrada-precio">
+<div class="amount">$47<span>/mes</span></div>
+<p class="mini">60 minutos · solo recados</p>
+<a class="btn-main" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20activar%20la%20recepcionista%20de%20entrada%20de%20%2447/mes%2C%20solo%20recados." target="_blank" rel="noopener">Activar por WhatsApp</a>
+<p class="mini" style="margin:14px 0 0">7 días gratis, sin compromiso. Si no te gusta, no pagas nada y se apaga.</p>
+</div>
+</div>
+</section>
+
 
 <section class="section wrap faq" id="faq" style="padding-top:10px">
 <div class="sec-head">
@@ -645,7 +688,7 @@ document.querySelectorAll('.dropdown .dropbtn').forEach(function(x){x.addEventLi
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Spotlight que sigue el mouse en tarjetas (estilo Aceternity/Magic UI) */
 if(matchMedia('(pointer:fine)').matches&&!reduced){
- document.querySelectorAll('.card,.paso,.planx').forEach(function(el){
+ document.querySelectorAll('.card,.paso,.planx,.plan-entrada').forEach(function(el){
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();
    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
@@ -694,6 +737,8 @@ document.querySelectorAll('.section .card').forEach(function(el){
  gsap.from(el,{y:38,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
 gsap.from('.faq details',{y:34,opacity:0,stagger:.09,duration:.7,ease:'power3.out',
  scrollTrigger:{trigger:'.faq-list',start:'top 88%'}});
+gsap.from('.plan-entrada',{y:52,opacity:0,scale:.97,duration:.95,ease:'power3.out',
+ scrollTrigger:{trigger:'.plan-entrada',start:'top 88%'}});
 /* CTA final con zoom suave */
 gsap.from('.cta-final',{y:52,opacity:0,scale:.965,duration:.95,ease:'power3.out',
  scrollTrigger:{trigger:'.cta-final',start:'top 90%'}});
