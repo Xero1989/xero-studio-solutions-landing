@@ -336,6 +336,10 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .hero-again{margin-top:12px;background:none;border:none;color:#bfdbfe;font-weight:700;cursor:pointer;text-decoration:underline;font-size:14px;padding:0}
 .hero-url-row{flex-direction:column;flex-wrap:nowrap}.hero-url-row input{flex:none;width:100%;box-sizing:border-box}.hero-url-row button{width:100%;padding:16px}
 @media(prefers-reduced-motion:reduce){.hero-creating,.hero-result{animation:none}.hero-url-card{transition:none}}
+/* Resultado/loading EN EL LUGAR del formulario pequeno, sin correrse abajo (Jorge captura 2026-12-29): la tarjeta invisible seguia ocupando su alto por display:flex!important y empujaba el panel. */
+.hero-form-col .hero-url-card.fuera{display:none!important}
+.hero-form-col .hero-creating,.hero-form-col .hero-result{margin:0;width:100%}
+.hero-form-col{justify-content:center}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -490,7 +494,7 @@ function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"
 var form=$('heroUrlForm'),card=document.querySelector('.hero-url-card'),creating=$('heroCreating'),result=$('heroResult'),bar=$('heroProgressBar'),txt=$('heroCreatingText'),steps=$('heroSteps').querySelectorAll('li');
 var msgs=['Leyendo la información de tu negocio…','Creando tu recepcionista con tus datos…','Asignando tu número de prueba y tu CRM…','Enviándote tu acceso por correo…'];
 function setStep(i){steps.forEach(function(li,j){li.className=j<i?'done':(j===i?'on':'')});txt.textContent=msgs[Math.min(i,3)];bar.style.width=[22,48,74,90][Math.min(i,3)]+'%'}
-function mostrarFormulario(){result.hidden=true;creating.hidden=true;card.style.display='';requestAnimationFrame(function(){card.classList.remove('ocultando')});$('heroBtn').disabled=false}
+function mostrarFormulario(){result.hidden=true;creating.hidden=true;card.classList.remove('fuera');card.style.display='';requestAnimationFrame(function(){card.classList.remove('ocultando')});$('heroBtn').disabled=false}
 $('heroAgain').addEventListener('click',mostrarFormulario);
 form.addEventListener('submit',function(e){
  e.preventDefault();
@@ -502,8 +506,7 @@ form.addEventListener('submit',function(e){
  $('heroBtn').disabled=true;
  card.classList.add('ocultando');
  setTimeout(function(){
-  card.style.display='none';result.hidden=true;creating.hidden=false;setStep(0);
-  creating.scrollIntoView({behavior:'smooth',block:'center'});
+  card.classList.add('fuera');card.style.display='none';result.hidden=true;creating.hidden=false;setStep(0);
   var i=0,tick=setInterval(function(){if(i<3){i++;setStep(i)}},3500);
   var msg='Hola, quiero crear mi recepcionista telefónica con Xero Studio Solutions.%0A%0AURL: '+encodeURIComponent(url)+'%0AEmail: '+encodeURIComponent(email)+'%0APlan: '+encodeURIComponent(plan);
   var wa='https://wa.me/17816507411?text='+msg;
@@ -535,7 +538,6 @@ form.addEventListener('submit',function(e){
      $('heroCallBtn').textContent='💬 Escríbenos por WhatsApp';$('heroCallBtn').href=wa;$('heroCallBtn').target='_blank';
     }
     $('heroAgain').hidden=false;
-    result.scrollIntoView({behavior:'smooth',block:'center'});
    },650);
   }).catch(function(){
    clearInterval(tick);creating.hidden=true;result.hidden=false;
