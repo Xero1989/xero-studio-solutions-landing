@@ -105,8 +105,13 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 
 /* Hero1 + Hero2 + cursor flecha premium (Jorge, 2026-12-29) */
 .hero{padding-bottom:72px}.hero-bg{opacity:.30}
-.hero-grid{grid-template-columns:1.05fr .95fr;gap:52px}
-.hero-form-col{max-width:560px;width:100%;justify-self:end}
+.hero-grid{grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,64px);max-width:none;width:100%;padding-left:clamp(20px,4vw,72px);padding-right:clamp(20px,4vw,72px);align-items:stretch}
+.hero-text{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero-text .stats{justify-content:space-between;gap:18px}
+.hero-form-col{max-width:none;width:100%;justify-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero-form-col .hero-url-wrap,.hero-form-col .hero-url-card{width:100%;max-width:none}
+.hero-form-col .hero-url-card{height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero-text .eyebrow,.hero-url-card .hero-free-badge{align-self:flex-start}
 .hero2{position:relative;overflow:hidden;padding:72px 0 84px;background:linear-gradient(180deg,#fff,#f4f8ff)}
 .hero2::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 88% 12%,rgba(96,165,250,.32),transparent 65%),radial-gradient(560px 420px at 8% 88%,rgba(249,168,212,.24),transparent 65%);pointer-events:none}
 .hero2-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center;max-width:1340px}
@@ -280,8 +285,8 @@ h1 span{color:#2563eb}.lead{font-size:19px;color:#3f4756;line-height:1.55}
 /* Hero 3 columnas + fondo desde arriba + cursor premium (Jorge, 2026-12-29) */
 header#siteHeader{margin-bottom:-88px}
 .hero{padding-top:152px}
-.hero .wrap{max-width:1340px}
-.hero-grid{grid-template-columns:.92fr 1.02fr .96fr;gap:36px;align-items:center}
+.hero .wrap{max-width:none;width:100%}
+.hero-grid{grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,64px);align-items:stretch;padding-left:clamp(20px,4vw,72px);padding-right:clamp(20px,4vw,72px)}
 .hero-text .stats{margin-top:34px}
 .hero-form-col{min-width:0}
 .hero-form-col .hero-url-wrap{padding:0}
@@ -299,6 +304,10 @@ header#siteHeader{margin-bottom:-88px}
 .xero-cursor-ring.is-down{width:28px;height:28px;background:rgba(37,99,235,.25)}
 body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-cursor-on input,body.xero-cursor-on select,body.xero-cursor-on textarea,body.xero-cursor-on label,body.xero-cursor-on summary{cursor:none}
 @media(pointer:coarse),(prefers-reduced-motion:reduce){.xero-cursor-dot,.xero-cursor-ring{display:none!important}}
+/* Cursor flecha premium FINAL: sin bolita ni anillo (Jorge, 2026-12-29) */
+.xero-cursor-ring{display:none!important}
+.xero-cursor-dot{width:34px;height:38px;background:none!important;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(16,16,28,.35));transform-origin:4px 2px}
+.xero-cursor-dot svg{display:block;width:100%;height:100%;overflow:visible}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -600,23 +609,18 @@ if(!window.matchMedia('(pointer:fine)').matches)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(window.innerWidth<900)return;
 var dot=document.createElement('div');dot.className='xero-cursor-dot';dot.setAttribute('aria-hidden','true');dot.innerHTML='<svg viewBox="0 0 30 34"><defs><linearGradient id="xcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><path d="M4 2 L26 17 L16.5 19.5 L21 30 L15.5 32.5 L11 21.5 L4 27 Z" fill="url(#xcg)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>';
-var ring=document.createElement('div');ring.className='xero-cursor-ring';ring.setAttribute('aria-hidden','true');
-document.body.appendChild(dot);document.body.appendChild(ring);
+document.body.appendChild(dot);
 document.body.classList.add('xero-cursor-on');
 var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,px=mx,shown=false,tilt=0,scale=1;
 addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;
- if(!shown){shown=true;dot.style.opacity='1';ring.style.opacity='1';}
+ if(!shown){shown=true;dot.style.opacity='1';}
  dot.style.transform='translate('+(mx-3)+'px,'+(my-2)+'px) rotate('+tilt+'deg) scale('+scale+')';
  var t=e.target.closest?e.target.closest('a,button,input,select,textarea,label,summary,.tchip,.chip'):null;
- ring.classList.toggle('is-hover',!!t);scale=t?1.18:1;tilt=Math.max(-18,Math.min(18,(mx-px)*1.4));px=mx;
+ scale=t?1.18:1;tilt=Math.max(-18,Math.min(18,(mx-px)*1.4));px=mx;
 },{passive:true});
-addEventListener('mousedown',function(){ring.classList.add('is-down');scale=.86});
-addEventListener('mouseup',function(){ring.classList.remove('is-down');scale=1});
-document.addEventListener('mouseleave',function(){dot.style.opacity='0';ring.style.opacity='0';shown=false});
-(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
- var w=ring.offsetWidth/2;
- ring.style.transform='translate('+(rx-w)+'px,'+(ry-w)+'px)';
- requestAnimationFrame(loop);})();
+addEventListener('mousedown',function(){scale=.86});
+addEventListener('mouseup',function(){scale=1});
+document.addEventListener('mouseleave',function(){dot.style.opacity='0';shown=false});
 })();
 </script>
 </body>
