@@ -626,9 +626,10 @@ con sombra dura negra desplazada, circulo azul claro con + */
 </div>
 <div class="plan-entrada-precio">
 <div class="amount">$47<span>/mes</span></div>
-<p class="mini">7 días gratis · instalación gratis</p>
-<a class="btn-main" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20activar%20la%20recepcionista%20de%20entrada%20de%20%2447/mes." target="_blank" rel="noopener">Activar</a>
-<p class="mini" style="margin:14px 0 0">Sin compromiso: si no te gusta, no pagas nada y se apaga.</p>
+<p class="mini">$47/mes · sin contrato</p>
+<button type="button" class="btn-main" id="activar47Btn">Activar</button>
+<p class="mini" style="margin:14px 0 0">Se cobra al activar. Cancela cuando quieras.</p>
+<p class="mini" id="activar47Status" aria-live="polite" style="margin:10px 0 0"></p>
 </div>
 </div>
 </section>
@@ -677,6 +678,41 @@ con sombra dura negra desplazada, circulo azul claro con + */
 <p style="margin-top:18px;color:#bfdbfe">Xero Studio Solutions · agency@xerostudiosolutions.com · +1 781 650 7411</p>
 </div>
 </section>
+
+<style>
+.activar-modal{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(16,16,28,.55);backdrop-filter:blur(6px)}
+.activar-modal.open{display:flex}
+.activar-box{width:100%;max-width:430px;background:rgba(255,255,255,.92);border:1.5px solid #dbeafe;border-radius:24px;box-shadow:0 30px 70px rgba(37,99,235,.35);padding:28px 26px;position:relative;text-align:left}
+.activar-box h3{margin:0 0 8px;font-size:22px}
+.activar-box p{margin:0 0 14px;color:#33334d;line-height:1.5;font-size:15px}
+.activar-box label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 6px}
+.activar-box input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #bfdbfe;border-radius:14px;font-size:16px}
+.activar-box .btn-main{width:100%;margin-top:16px;border:none;cursor:pointer}
+.activar-close{position:absolute;top:10px;right:14px;border:none;background:none;font-size:24px;cursor:pointer;color:#55556e}
+.activar-msg{font-size:14px;margin-top:12px;min-height:20px;color:#1d4ed8}
+.activar-msg.err{color:#dc2626}
+</style>
+<div class="activar-modal" id="activarModal" role="dialog" aria-modal="true" aria-labelledby="activarModalTitle">
+<div class="activar-box">
+<button type="button" class="activar-close" id="activarClose" aria-label="Cerrar">×</button>
+<h3 id="activarModalTitle">Activa tu recepcionista</h3>
+<p id="activarModalText">Escribe el correo con el que creaste tu recepcionista y te enviamos un código de 6 dígitos para activarla por $47/mes con tarjeta, sin contrato.</p>
+<div id="activarPasoEmail">
+<label for="activarEmail">Tu correo</label>
+<input id="activarEmail" type="email" autocomplete="email" placeholder="nombre@tunegocio.com">
+<small class="field-error" id="activarEmailError" aria-live="polite"></small>
+<input id="activar_honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+<div id="activarTurnstile" style="margin-top:12px"></div>
+<button type="button" class="btn-main" id="activarEnviarCodigo">Enviarme el código</button>
+</div>
+<div id="activarPasoCodigo" hidden>
+<label for="activarCodigo">Código de 6 dígitos</label>
+<input id="activarCodigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+<button type="button" class="btn-main" id="activarVerificar">Verificar y activar</button>
+</div>
+<p class="activar-msg" id="activarMsg" aria-live="polite"></p>
+</div>
+</div>
 </main>
 
 <!-- PLANTILLA:FOOTER inicio -->
@@ -802,7 +838,7 @@ form.addEventListener('submit',function(e){
   var token=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
   fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/crear-agente-formulario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url,web:url,email:email,plan:plan,tipo:'',servicios:config.servicios.join(', '),configuracion:config,origenPagina:'crear-recepcionista',empresa_web:$('empresa_web').value||'','cf-turnstile-response':token})})
   .then(function(r){return r.json()}).then(function(j){
-   clearInterval(tick);var d=(j&&j.data)||{};
+   clearInterval(tick);var d=(j&&j.data)||{};if(d.tokenActivacion){try{localStorage.setItem('xero-activar-token',d.tokenActivacion)}catch(e){}}
    steps.forEach(function(li){li.className='done'});bar.style.width='100%';
    setTimeout(function(){
     creating.hidden=true;result.hidden=false;
@@ -838,6 +874,93 @@ form.addEventListener('submit',function(e){
   });
  },480);
 });
+})();
+</script>
+
+<script>
+/* Activar $47: checkout con tarjeta. WhatsApp solo soporte, nunca paso de pago. */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var API='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/';
+var btn=$('activar47Btn'),status=$('activar47Status'),modal=$('activarModal'),msg=$('activarMsg');
+if(!btn||!modal)return;
+function langNow(){var l=document.documentElement.getAttribute('lang');if(l==='en'||l==='fr')return l;try{l=localStorage.getItem('xero-lang')}catch(e){}return (l==='en'||l==='fr')?l:'es'}
+var T={
+es:{activando:'Preparando tu pago seguro…',pendiente:'Tu recepcionista está lista y tu número reservado. El pago con tarjeta se está habilitando; en cuanto esté activo podrás pagar aquí mismo.',yaActiva:'✅ Tu recepcionista ya está activa.',error:'No pudimos validar tu activación. Pide un código con tu correo.',enviando:'Enviando código…',enviado:'Si ese correo tiene una recepcionista, te enviamos un código de 6 dígitos. Revisa tu bandeja.',verificando:'Verificando…',codigoMal:'Ese código no es válido o ya venció. Pide uno nuevo.',mailBad:'Ese correo no parece válido. Revisa que tenga @ y dominio.',red:'Hubo un problema de conexión. Inténtalo de nuevo.',soporte:'¿Necesitas ayuda? WhatsApp +1 781 650 7411'},
+en:{activando:'Preparing your secure payment…',pendiente:'Your receptionist is ready and your number is reserved. Card payment is being enabled; as soon as it is live you can pay right here.',yaActiva:'✅ Your receptionist is already active.',error:'We could not validate your activation. Request a code with your email.',enviando:'Sending code…',enviado:'If that email has a receptionist, we sent you a 6-digit code. Check your inbox.',verificando:'Verifying…',codigoMal:'That code is not valid or has expired. Request a new one.',mailBad:'That email does not look valid. Check it has @ and a domain.',red:'There was a connection problem. Please try again.',soporte:'Need help? WhatsApp +1 781 650 7411'},
+fr:{activando:'Préparation de votre paiement sécurisé…',pendiente:'Votre réceptionniste est prête et votre numéro est réservé. Le paiement par carte est en cours d’activation ; dès qu’il sera actif, vous pourrez payer ici même.',yaActiva:'✅ Votre réceptionniste est déjà active.',error:'Nous n’avons pas pu valider votre activation. Demandez un code avec votre e-mail.',enviando:'Envoi du code…',enviado:'Si cet e-mail a une réceptionniste, nous vous avons envoyé un code à 6 chiffres. Vérifiez votre boîte.',verificando:'Vérification…',codigoMal:'Ce code n’est pas valide ou a expiré. Demandez-en un nouveau.',mailBad:'Cet e-mail ne semble pas valide. Vérifiez qu’il contient @ et un domaine.',red:'Problème de connexion. Réessayez.',soporte:'Besoin d’aide ? WhatsApp +1 781 650 7411'}};
+function tt(){return T[langNow()]}
+function setStatus(t){if(status)status.textContent=t||''}
+function setMsg(t,err){msg.textContent=t||'';msg.className='activar-msg'+(err?' err':'')}
+function tokenGuardado(){try{return localStorage.getItem('xero-activar-token')||''}catch(e){return ''}}
+function guardarToken(t){try{localStorage.setItem('xero-activar-token',t)}catch(e){}}
+function post(path,body){return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+var turnstileId=null;
+function abrirModal(){
+  modal.classList.add('open');setMsg('');
+  $('activarPasoEmail').hidden=false;$('activarPasoCodigo').hidden=true;
+  if(window.turnstile&&turnstileId===null){
+    try{turnstileId=window.turnstile.render('#activarTurnstile',{sitekey:'0x4AAAAAAG-YdjWhmTBJ4Hjz',theme:'light'})}catch(e){}
+  }else if(window.turnstile&&turnstileId!==null){try{window.turnstile.reset(turnstileId)}catch(e){}}
+  setTimeout(function(){$('activarEmail').focus()},80);
+}
+function cerrarModal(){modal.classList.remove('open')}
+$('activarClose').addEventListener('click',cerrarModal);
+modal.addEventListener('click',function(e){if(e.target===modal)cerrarModal()});
+function activarConToken(token){
+  setStatus(tt().activando);btn.disabled=true;
+  return post('activar-recepcionista',{token:token}).then(function(j){
+    var d=(j&&j.data)||{};btn.disabled=false;
+    if(d.estado==='checkout'&&d.checkoutUrl){window.location.href=d.checkoutUrl;return}
+    if(d.estado==='pendiente-pago'){setStatus((d.mensaje||tt().pendiente)+' '+tt().soporte);return}
+    if(d.estado==='ya-activa'){setStatus(tt().yaActiva+(d.numero?' '+d.numero:''));return}
+    setStatus(tt().error);abrirModal();
+  }).catch(function(){btn.disabled=false;setStatus(tt().red)});
+}
+btn.addEventListener('click',function(){
+  var t=tokenGuardado();
+  if(t)activarConToken(t);else abrirModal();
+});
+$('activarEnviarCodigo').addEventListener('click',function(){
+  var email=$('activarEmail').value.trim();
+  var ok=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,63}$/.test(email);
+  var errEl=$('activarEmailError');
+  if(!ok){errEl.textContent=tt().mailBad;errEl.classList.add('show');$('activarEmail').focus();return}
+  errEl.textContent='';errEl.classList.remove('show');
+  var ts='';
+  if(window.turnstile&&turnstileId!==null){try{ts=window.turnstile.getResponse(turnstileId)||''}catch(e){}}
+  setMsg(tt().enviando);
+  post('activar-recepcionista-solicitar-codigo',{email:email,empresa_web:$('activar_honeypot').value||'','cf-turnstile-response':ts})
+  .then(function(){setMsg(tt().enviado);$('activarPasoEmail').hidden=true;$('activarPasoCodigo').hidden=false;$('activarCodigo').focus()})
+  .catch(function(){setMsg(tt().red,true)});
+});
+$('activarVerificar').addEventListener('click',function(){
+  var email=$('activarEmail').value.trim(),codigo=$('activarCodigo').value.replace(/\D/g,'');
+  setMsg(tt().verificando);
+  post('activar-recepcionista-verificar-codigo',{email:email,codigo:codigo}).then(function(j){
+    var d=(j&&j.data)||{};
+    if(d.ok&&d.token){guardarToken(d.token);cerrarModal();activarConToken(d.token)}
+    else setMsg(tt().codigoMal,true);
+  }).catch(function(){setMsg(tt().red,true)});
+});
+/* Link unico del correo: ?activar=TOKEN */
+try{
+  var params=new URLSearchParams(window.location.search);
+  var tok=params.get('activar');
+  if(tok){
+    guardarToken(tok);
+    params.delete('activar');
+    var qs=params.toString();
+    history.replaceState(null,'',window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
+    btn.scrollIntoView({behavior:'smooth',block:'center'});
+    activarConToken(tok);
+  }else if(window.location.hash==='#activar'){
+    var t2=tokenGuardado();
+    btn.scrollIntoView({behavior:'smooth',block:'center'});
+    if(t2)activarConToken(t2);else abrirModal();
+  }
+}catch(e){}
 })();
 </script>
 <script>
@@ -950,7 +1073,7 @@ addEventListener('mouseup',function(){scale=1});
 document.addEventListener('mouseleave',function(){dot.style.opacity='0';shown=false});
 })();
 </script>
-<script src="/assets/xero-lang.js?v=4" defer></script>
+<script src="/assets/xero-lang.js?v=5" defer></script>
 <script src="/assets/xero-cursor.js?v=1" defer></script>
 </body>
 </html>
