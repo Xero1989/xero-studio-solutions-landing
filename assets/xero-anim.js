@@ -160,6 +160,6 @@
 /* Cursor flecha premium en todo el dominio (Jorge, 2026-12-29) */
 (function(){try{
   if(!window.__xeroCursorLoader){window.__xeroCursorLoader=1;
-    var s=document.createElement('script');s.src='/assets/xero-cursor.js?v=2';s.defer=true;
+    var s=document.createElement('script');s.src='/assets/xero-cursor.js?v=3';s.defer=true;
     (document.body||document.documentElement).appendChild(s);}
 }catch(e){}})();

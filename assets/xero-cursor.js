@@ -12,7 +12,7 @@ function init(){
  var st=document.createElement('style');
  st.textContent='.xero-cursor-dot{position:fixed;top:0;left:0;width:34px;height:38px;pointer-events:none;z-index:99999;opacity:0;will-change:transform;filter:drop-shadow(0 6px 10px rgba(16,16,28,.35));transform-origin:4px 2px}'
  +'.xero-cursor-dot svg{display:block;width:100%;height:100%;overflow:visible}'
- +'body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-cursor-on input,body.xero-cursor-on select,body.xero-cursor-on textarea,body.xero-cursor-on label,body.xero-cursor-on summary{cursor:none}'
+ +'body.xero-cursor-on,body.xero-cursor-on *{cursor:none!important}'
  +'@media(pointer:coarse),(prefers-reduced-motion:reduce){.xero-cursor-dot{display:none!important}}';
  document.head.appendChild(st);
  var dot=document.createElement('div');dot.className='xero-cursor-dot';dot.setAttribute('aria-hidden','true');
