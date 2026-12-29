@@ -346,7 +346,9 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 .hero-form-col .hero-result #heroResultTitle{font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800}
 .hero-form-col .hero-result #heroResultNumber{color:#10101c}
 .hero-form-col .hero-result small{color:#3f4a5c}
-.hero-form-col .hero-again{color:#1d4ed8}
+.hero-form-col .hero-again{color:#1d4ed8;margin-top:16px}
+.hero-form-col .hero-result #heroResultNote{display:block;margin-top:18px;line-height:1.55}
+.hero-form-col .hero-result .hero-call-btn{margin-bottom:2px}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -528,13 +530,13 @@ form.addEventListener('submit',function(e){
     if(d.error||d.duplicado){
      $('heroResultTitle').textContent='⚠️ '+(d.mensaje||d.error);
      $('heroResultText').textContent='Escríbenos y te la activamos al instante:';
-     $('heroResultNumber').textContent='+1 781 650 7411';$('heroResultNumber').href=wa;
+     $('heroResultNumber').textContent='+1 781-650-7411';$('heroResultNumber').href=wa;
      $('heroCallBtn').textContent='💬 Activarla por WhatsApp';$('heroCallBtn').href=wa;$('heroCallBtn').target='_blank';
     }else if(num){
      var tel='tel:'+String(num).replace(/[^+0-9]/g,'');
      $('heroResultTitle').textContent='✅ Tu recepcionista está lista';
      $('heroResultText').textContent='Llámala ahora para probarla completamente gratis:';
-     $('heroResultNumber').textContent=num;$('heroResultNumber').href=tel;
+     var dg=String(num).replace(/\D/g,'');if(dg.length===11&&dg[0]==='1')dg=dg.slice(1);$('heroResultNumber').textContent=dg.length===10?'+1 '+dg.slice(0,3)+'-'+dg.slice(3,6)+'-'+dg.slice(6):num;$('heroResultNumber').href=tel;
      $('heroCallBtn').textContent='📞 Llamarla y probarla gratis';$('heroCallBtn').href=tel;$('heroCallBtn').removeAttribute('target');
      var mins=d.minutosPrueba||(plan.indexOf('497')>-1?210:(plan.indexOf('297')>-1?140:70));
      $('heroResultNote').textContent='Plan '+(d.plan||plan)+' · '+mins+' minutos gratis en tu prueba de 7 días · revisa tu correo '+email+' para tu acceso al CRM con app';
@@ -550,7 +552,7 @@ form.addEventListener('submit',function(e){
    clearInterval(tick);creating.hidden=true;result.hidden=false;
    $('heroResultTitle').textContent='⚠️ No pudimos crearla automáticamente ahora';
    $('heroResultText').textContent='Envíanos tus datos por WhatsApp con un toque y te activamos la prueba:';
-   $('heroResultNumber').textContent='+1 781 650 7411';$('heroResultNumber').href=wa;
+   $('heroResultNumber').textContent='+1 781-650-7411';$('heroResultNumber').href=wa;
    $('heroCallBtn').textContent='💬 Activarla por WhatsApp';$('heroCallBtn').href=wa;$('heroCallBtn').target='_blank';
    $('heroAgain').hidden=false;
   });
