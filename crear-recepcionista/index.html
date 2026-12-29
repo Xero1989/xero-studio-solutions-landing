@@ -518,6 +518,20 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
  .entrada-nota b{color:#93c5fd;white-space:nowrap}
  @media(max-width:760px){.entrada-feats{grid-template-columns:1fr}.entrada-nota{flex-direction:column;align-items:flex-start;gap:2px}}
  @media(prefers-reduced-motion:reduce){.entrada-feat{transition:none}}
+
+/* Pasos premium rediseñados (Jorge 2026-12-29): sin texto solapado detras */
+.pasos{position:relative;z-index:1;isolation:isolate;align-items:stretch}
+.pasos::before{content:"";position:absolute;top:42px;left:6%;right:6%;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#93c5fd 18%,#2563eb 50%,#93c5fd 82%,transparent);opacity:.55;z-index:0}
+@media(max-width:1000px){.pasos::before{display:none}}
+.paso{position:relative;z-index:1;background:linear-gradient(165deg,#fff 55%,#eff6ff);border:1.5px solid #dbeafe;border-radius:24px;padding:26px 22px 24px;box-shadow:0 18px 42px rgba(37,99,235,.12);overflow:hidden}
+.paso::after{content:"";position:absolute;inset:auto -30% -55% auto;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.16),transparent 68%);pointer-events:none}
+.paso:hover{transform:translateY(-9px);box-shadow:0 28px 56px rgba(37,99,235,.22);border-color:#93c5fd}
+.paso .num{width:46px;height:46px;font-size:19px;border:none;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 10px 22px rgba(37,99,235,.4),0 0 0 6px #dbeafe;position:relative;z-index:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.paso:hover .num{transform:scale(1.12) rotate(-6deg)}
+.paso h3{position:relative;z-index:1;font-size:19.5px;line-height:1.25}
+.paso p{position:relative;z-index:1;font-size:15.5px}
+.pasos-nota{position:relative;z-index:0;max-width:820px;margin:30px auto 0;clear:both}
+@media(prefers-reduced-motion:reduce){.paso,.paso .num{transition:none}.paso:hover{transform:none}}
 </style>
 
 <section class="hero" id="heroPremium"><div class="hero-bg" id="heroBg" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-text"><span class="eyebrow">Recepcionista telefónica con IA</span>
@@ -555,7 +569,7 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 <div class="paso"><div class="num">4</div><h3>Recibes tu número</h3><p>Tu número de prueba sale aquí mismo en la página al terminar, listo para tocar y llamar. Tu acceso al CRM con app móvil te llega por correo.</p></div>
 <div class="paso"><div class="num">5</div><h3>Pruebas y sales en vivo</h3><p>La llamas, la pruebas 7 días gratis y, cuando quieras, desvías tus llamadas — todas o solo las perdidas — sin cambiar tu número.</p></div>
 </div>
-<p class="mini" style="margin-top:22px">Honesto: la creación es automática, pero si tu web no se puede leer o falta un dato, tu solicitud queda pendiente y te contactamos para terminarla contigo. Tu prueba empieza cuando recibes tu número y tus credenciales.</p>
+<p class="mini pasos-nota">Honesto: la creación es automática, pero si tu web no se puede leer o falta un dato, tu solicitud queda pendiente y te contactamos para terminarla contigo. Tu prueba empieza cuando recibes tu número y tus credenciales.</p>
 </section>
 
 <section class="section wrap center" style="padding-top:10px">
@@ -588,13 +602,13 @@ body.xero-cursor-on,body.xero-cursor-on a,body.xero-cursor-on button,body.xero-c
 <p class="lead" style="max-width:760px;margin:0 auto">Un nivel distinto al plan de entrada: estos planes profesionales agendan citas y guardan tus clientes. Todos incluyen 7 días gratis, instalación gratis y CRM incluido con app móvil. El cobro es manual por WhatsApp con factura, sin pagos escondidos.</p>
 <div class="planes">
 <div class="planx"><h3>Esencial</h3><div class="amount">$197<span>/mes</span></div>
-<ul><li>Recepcionista de voz que atiende y agenda citas</li><li>Personalización de tu recepcionista hecha por Jorge: ajusta y mejora su prompt a la medida de tu negocio</li><li>300 minutos incluidos · minuto extra $0.40</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>7 días gratis · instalación gratis</li></ul>
+<ul><li>Recepcionista de voz que atiende y agenda citas</li><li>Personalización de tu recepcionista</li><li>300 minutos incluidos · minuto extra $0.40</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>7 días gratis · instalación gratis</li></ul>
 <a class="btn-main" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20crear%20mi%20recepcionista%20con%20el%20plan%20profesional%20Esencial%20de%20%24197/mes%2C%20con%20la%20personalizaci%C3%B3n%20hecha%20por%20Jorge." target="_blank" rel="noopener">Crear con Esencial</a></div>
 <div class="planx dest"><span class="badge">Recomendado</span><h3 style="margin-top:10px">Crecimiento</h3><div class="amount">$297<span>/mes</span></div>
-<ul><li>Recepcionista de voz que atiende y agenda citas</li><li>Personalización de tu recepcionista hecha por Jorge: ajusta y mejora su prompt a la medida de tu negocio</li><li>600 minutos incluidos · minuto extra $0.30</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>7 días gratis · instalación gratis</li><li>Soporte prioritario</li></ul>
+<ul><li>Recepcionista de voz que atiende y agenda citas</li><li>Personalización de tu recepcionista</li><li>600 minutos incluidos · minuto extra $0.30</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>7 días gratis · instalación gratis</li><li>Soporte prioritario</li></ul>
 <a class="btn-main" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20crear%20mi%20recepcionista%20con%20el%20plan%20profesional%20Crecimiento%20de%20%24297/mes%2C%20con%20la%20personalizaci%C3%B3n%20hecha%20por%20Jorge." target="_blank" rel="noopener">Crear con Crecimiento</a></div>
 <div class="planx"><h3>Completo</h3><div class="amount">$497<span>/mes</span></div>
-<ul><li>Recepcionista de voz que atiende y agenda citas</li><li>Personalización de tu recepcionista hecha por Jorge: ajusta y mejora su prompt a la medida de tu negocio</li><li>1,000 minutos incluidos · minuto extra $0.20</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>7 días gratis · instalación gratis</li><li>Soporte prioritario</li></ul>
+<ul><li>Recepcionista de voz que atiende y agenda citas</li><li>Personalización de tu recepcionista</li><li>1,000 minutos incluidos · minuto extra $0.20</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>7 días gratis · instalación gratis</li><li>Soporte prioritario</li></ul>
 <a class="btn-main" href="https://wa.me/17816507411?text=Hola%2C%20quiero%20crear%20mi%20recepcionista%20con%20el%20plan%20profesional%20Completo%20de%20%24497/mes%2C%20con%20la%20personalizaci%C3%B3n%20hecha%20por%20Jorge." target="_blank" rel="noopener">Crear con Completo</a></div>
 </div>
 <p class="mini" style="margin-top:20px">La prueba de 7 días incluye minutos de prueba limitados según el plan. Si no te gusta durante la prueba, no pagas nada y se apaga.</p>
@@ -843,7 +857,7 @@ gsap.from('.tipos span',{y:24,opacity:0,scale:.9,stagger:.05,duration:.55,ease:'
 /* Pasos y planes: entrada en cascada por grupo */
 [['.pasos','.paso'],['.planes','.planx']].forEach(function(g){
  var items=document.querySelectorAll(g[1]);if(!items.length)return;
- gsap.from(items,{y:48,opacity:0,stagger:.13,duration:.85,ease:'power3.out',
+ gsap.from(items,{y:48,opacity:0,stagger:.13,duration:.85,ease:'power3.out',clearProps:'transform,opacity',
   scrollTrigger:{trigger:g[0],start:'top 86%'}});
 });
 /* Tarjetas y FAQ */
