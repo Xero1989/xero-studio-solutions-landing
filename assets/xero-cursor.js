@@ -12,13 +12,13 @@ function init(){
  var st=document.createElement('style');
  st.textContent='.xero-cursor-dot{position:fixed;top:0;left:0;width:34px;height:38px;pointer-events:none;z-index:99999;opacity:0;will-change:transform;filter:drop-shadow(0 6px 10px rgba(16,16,28,.35));transform-origin:4px 2px}'
  +'.xero-cursor-dot svg{display:block;width:100%;height:100%;overflow:visible}'
- +'body.xero-cursor-on,body.xero-cursor-on *{cursor:none!important}'
+ +'html.xero-cursor-on,html.xero-cursor-on body,html.xero-cursor-on *,html.xero-cursor-on *:hover,html.xero-cursor-on *:focus,html.xero-cursor-on *:active,html.xero-cursor-on a,html.xero-cursor-on button,html.xero-cursor-on input,html.xero-cursor-on select,html.xero-cursor-on textarea,html.xero-cursor-on label,html.xero-cursor-on [role=button]{cursor:none!important}'
  +'@media(pointer:coarse),(prefers-reduced-motion:reduce){.xero-cursor-dot{display:none!important}}';
  document.head.appendChild(st);
  var dot=document.createElement('div');dot.className='xero-cursor-dot';dot.setAttribute('aria-hidden','true');
  dot.innerHTML='<svg viewBox="0 0 30 34"><defs><linearGradient id="xcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><path d="M4 2 L26 17 L16.5 19.5 L21 30 L15.5 32.5 L11 21.5 L4 27 Z" fill="url(#xcg)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>';
  document.body.appendChild(dot);
- document.body.classList.add('xero-cursor-on');
+ document.body.classList.add('xero-cursor-on');document.documentElement.classList.add('xero-cursor-on');
  var mx=innerWidth/2,my=innerHeight/2,px=mx,shown=false,tilt=0,scale=1;
  function draw(){dot.style.transform='translate('+(mx-3)+'px,'+(my-2)+'px) rotate('+tilt+'deg) scale('+scale+')';}
  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;
