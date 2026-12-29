@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aplica el menú y el footer compartidos a las 11 páginas públicas.
+"""Aplica el menú único compartido a las páginas principales y el footer a las que ya lo usan.
 
 Uso:
     python3 _plantillas/build.py           # aplica las plantillas
@@ -35,6 +35,21 @@ PAGINAS = {
     "contacto/index.html": "ACTIVO_CONTACTO",
     "privacidad/index.html": None,
     "terminos/index.html": None,
+    "crear-agente/index.html": None,
+    "crear-recepcionista/index.html": None,
+    "crear-tienda/index.html": None,
+    "crear-posters/index.html": None,
+    "crear-posters-auto/index.html": None,
+    "crear-agente-voz-gratis/index.html": None,
+    "probar-camila/index.html": None,
+    "herramienta-posters/index.html": None,
+    "posters-desde-tu-web/index.html": None,
+    "voz-gratis/index.html": None,
+}
+# Footer compartido solo donde ya estaba marcado (no imponerlo en crear-*)
+SIN_FOOTER_COMPARTIDO = {
+    "crear-tienda/index.html", "crear-posters/index.html",
+    "crear-agente-voz-gratis/index.html", "herramienta-posters/index.html",
 }
 SERVICIOS = {
     "ACTIVO_AGENTE_DE_VOZ", "ACTIVO_AGENTE_DE_CHAT", "ACTIVO_TIENDA_ONLINE",
@@ -79,7 +94,8 @@ def main():
         ruta = ROOT / rel
         html = ruta.read_text(encoding="utf-8")
         nuevo = reemplazar_bloque(html, "MENU", menu_para(activo))
-        nuevo = reemplazar_bloque(nuevo, "FOOTER", footer)
+        if rel not in SIN_FOOTER_COMPARTIDO:
+            nuevo = reemplazar_bloque(nuevo, "FOOTER", footer)
         if nuevo != html:
             cambiadas.append(rel)
             if not check:
@@ -89,7 +105,7 @@ def main():
         if check:
             sys.exit(1)
     else:
-        print("Sin cambios: las 11 páginas ya usan las plantillas actuales.")
+        print(f"Sin cambios: las {len(PAGINAS)} páginas principales ya usan el menú único.")
 
 
 if __name__ == "__main__":
