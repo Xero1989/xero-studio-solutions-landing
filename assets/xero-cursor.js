@@ -7,7 +7,6 @@ try{
 if(window.__xeroCursor)return; window.__xeroCursor=1;
 if(!window.matchMedia('(pointer:fine)').matches)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-if(window.innerWidth<900)return;
 function init(){
  if(document.querySelector('.xero-cursor-dot'))return;
  var st=document.createElement('style');
