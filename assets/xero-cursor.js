@@ -33,3 +33,29 @@ function init(){
 if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 }catch(e){}
 })();
+
+/* Nota minutos demo (Jorge, 2026-12-30): letra chiquita junto al boton/numero
+   demo +1 754 242 6050 en paginas y demos: 10 minutos gratis por numero. */
+(function(){try{
+  function nota(){
+    if(document.querySelector('.xero-demo-minutos'))return;
+    var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+    var txt=en?'10 free trial minutes per phone number':'10 minutos de prueba gratis por número';
+    var targets=[];
+    document.querySelectorAll('a[href*="7542426050"]').forEach(function(a){targets.push(a);});
+    if(!targets.length){
+      document.querySelectorAll('p,span,div,li').forEach(function(el){
+        if(el.children.length===0&&el.textContent.indexOf('754 242 6050')>=0)targets.push(el);
+      });
+    }
+    targets.slice(0,6).forEach(function(t){
+      if(t.parentElement&&t.parentElement.querySelector('.xero-demo-minutos'))return;
+      var s=document.createElement('span');
+      s.className='xero-demo-minutos';
+      s.textContent=txt;
+      s.style.cssText='display:block;font-size:11px;line-height:1.35;opacity:.65;margin-top:4px;font-weight:400;letter-spacing:.01em';
+      t.insertAdjacentElement('afterend',s);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nota);else nota();
+}catch(e){}})();
