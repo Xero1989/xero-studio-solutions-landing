@@ -20,11 +20,11 @@
 <a class="cta" href="https://wa.me/17816507411?text=Hi%20Xero%20Studio%20Solutions%2C%20I%27m%20from%20Q%20Nails.%20I%20tried%20the%20demo%20and%20want%20my%207%20free%20days.">I want my 7 free days</a>
 <footer>Xero Studio Solutions · 7 days free · Free installation · CRM included with mobile app<br>WhatsApp +1 781 650 7411 · agency@xerostudiosolutions.com</footer>
 </div>
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6af54b155cfb44d5cd6f6003"></script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b347f45555108f259c470e3"></script>
 <script>
 var hist=[];
-document.getElementById('camila').onclick=function(){var b=document.querySelector('[data-widget-id="6af54b155cfb44d5cd6f6003"]');if(b)b.click();};
+document.getElementById('camila').onclick=function(){var b=document.querySelector('[data-widget-id="6b347f45555108f259c470e3"]');if(b)b.click();};
 async function sendChat(){var i=document.getElementById('chatin'),log=document.getElementById('chatlog');var m=i.value.trim();if(!m)return;i.value='';log.innerHTML+='<br><strong>Tú:</strong> '+m;hist.push({role:'user',content:m});
 try{var r=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/demo-agente-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:m,historial:hist,negocio:"q-nails-hollywood"})});var j=await r.json();var t=(j&&(j.respuesta||j.reply||j.data))||'—';if(typeof t==='object')t=JSON.stringify(t);log.innerHTML+='<br><strong>Q Nails:</strong> '+t;hist.push({role:'assistant',content:t});}catch(e){log.innerHTML+='<br>—';}}
 document.getElementById('chatsend').onclick=sendChat;document.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
-</script><script src="/assets/xero-demo-actividad.js?v=1" defer></script></body></html>
+</script><script src="/assets/xero-demo-actividad.js?v=2" defer></script></body></html>

@@ -20,11 +20,11 @@
 <a class="cta" href="https://wa.me/17816507411?text=Hola%20Xero%20Studio%20Solutions%2C%20soy%20de%20Gables%20Smile%20Dental%20%26%20Cosmetic.%20Prob%C3%A9%20la%20demo%20y%20quiero%20mis%207%20d%C3%ADas%20gratis.">Quiero mis 7 días gratis</a>
 <footer>Xero Studio Solutions · 7 días gratis · Instalación gratis · CRM incluido con app móvil<br>WhatsApp +1 781 650 7411 · agency@xerostudiosolutions.com</footer>
 </div>
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6af54b155cfb44d5cd6f6003"></script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b347f45555108f259c470e3"></script>
 <script>
 var hist=[];
-document.getElementById('camila').onclick=function(){var b=document.querySelector('[data-widget-id="6af54b155cfb44d5cd6f6003"]');if(b)b.click();};
+document.getElementById('camila').onclick=function(){var b=document.querySelector('[data-widget-id="6b347f45555108f259c470e3"]');if(b)b.click();};
 async function sendChat(){var i=document.getElementById('chatin'),log=document.getElementById('chatlog');var m=i.value.trim();if(!m)return;i.value='';log.innerHTML+='<br><strong>Tú:</strong> '+m;hist.push({role:'user',content:m});
 try{var r=await fetch('https://n8n-obdp.srv1774131.hstgr.cloud/webhook/demo-agente-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:m,historial:hist,negocio:"gables-smile-dental-coral-gables"})});var j=await r.json();var t=(j&&(j.respuesta||j.reply||j.data))||'—';if(typeof t==='object')t=JSON.stringify(t);log.innerHTML+='<br><strong>Gables Smile Dental &amp; Cosmetic:</strong> '+t;hist.push({role:'assistant',content:t});}catch(e){log.innerHTML+='<br>—';}}
 document.getElementById('chatsend').onclick=sendChat;document.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
-</script><script src="/assets/xero-demo-actividad.js?v=1" defer></script></body></html>
+</script><script src="/assets/xero-demo-actividad.js?v=2" defer></script></body></html>
