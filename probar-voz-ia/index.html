@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Probar voz IA — Camila | Xero Studio Solutions</title>
-<meta name="description" content="Prueba el widget de voz de Camila, recepcionista IA multilingüe de Xero Studio Solutions. 7 días gratis, instalación gratis, CRM incluido con app móvil.">
+<title>Probar voz IA — Valeria | Xero Studio Solutions</title>
+<meta name="description" content="Prueba el widget de voz de Valeria, recepcionista IA multilingüe de Xero Studio Solutions. 7 días gratis, instalación gratis, CRM incluido con app móvil.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@ h1 .azul{color:#2563eb}.lead{max-width:640px;margin:0 auto;color:#475569;font-si
 .msg{padding:11px 15px;border-radius:16px;max-width:86%;line-height:1.45}.msg.yo{align-self:flex-end;background:#2563eb;color:#fff}.msg.camila{align-self:flex-start;background:#eff6ff}
 .fila{display:flex;gap:10px}.fila input{flex:1;padding:14px 16px;border:1.5px solid #cbd5e1;border-radius:14px;font:inherit}
 .btn{background:#2563eb;color:#fff;border:0;border-radius:14px;padding:14px 22px;font-weight:800;cursor:pointer;font:inherit}
-.nota{font-size:13.5px;color:#64748b;margin-top:14px;line-height:1.5}.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+#colgar{display:none}#colgar.on{display:block}.nota{font-size:13.5px;color:#64748b;margin-top:14px;line-height:1.5}.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .badge{background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px}
 @media(prefers-reduced-motion:reduce){.esfera{animation:none!important}}
 </style></head><body>
@@ -197,14 +197,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- PLANTILLA:MENU fin -->
 <main class="hero">
 <span class="eyebrow">PRUEBA DE VOZ IA · MULTILINGÜE 24/7</span>
-<h1>Habla con <span class="azul">Camila</span> en tu idioma</h1>
-<p class="lead">Toca la esfera, permite el micrófono y pregúntale por los servicios de Xero Studio Solutions. Te responde en español, inglés, francés y más.</p>
-<section class="widget" aria-label="Widget de voz Camila">
-<button id="esfera" class="esfera" aria-label="Hablar con Camila"></button>
-<div id="estado" class="estado">Toca la esfera para hablar</div>
+<h1>Habla con <span class="azul">Valeria</span> en tu idioma</h1>
+<p class="lead">Toca la esfera una sola vez y empieza la llamada: Valeria te escucha, responde y vuelve a escuchar sola, como una llamada telefónica. En español, inglés, francés y más.</p>
+<section class="widget" aria-label="Widget de voz Valeria">
+<button id="esfera" class="esfera" aria-label="Iniciar llamada con Valeria"></button>
+<div id="estado" class="estado">Toca la esfera para iniciar la llamada</div>
+<div id="timer" class="nota" style="margin-top:4px;font-weight:800"></div>
+<button id="colgar" class="btn" style="display:none;background:#dc2626;margin:14px auto 0" type="button">Terminar llamada</button>
 <div id="transcript" class="transcript" aria-live="polite"></div>
 <form id="fila" class="fila"><input id="texto" maxlength="500" placeholder="O escribe tu pregunta aquí…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>
-<p class="nota" id="notaVoz">Cerebro IA conectado. La voz premium ElevenLabs está pendiente de conectar la cuenta; mientras tanto esta prueba usa la voz de respaldo de tu navegador.</p>
+<p class="nota" id="notaVoz">Voz premium ElevenLabs conectada. Llamada continua: no tienes que tocar nada entre turnos; puedes interrumpirla hablando.</p>
 </section>
 <div class="badges"><span class="badge">7 días gratis</span><span class="badge">Instalación gratis</span><span class="badge">CRM incluido con app móvil</span><span class="badge">WhatsApp +1 781 650 7411</span></div>
 </main>
@@ -273,40 +275,101 @@ footer a{color:#e2e8f0!important}
 <script src="/assets/xero-cursor.js?v=4" defer></script>
 <script>
 const WEBHOOK='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/probar-voz-ia';
-const esfera=document.getElementById('esfera'),estado=document.getElementById('estado'),box=document.getElementById('transcript');
-let historial=[],turnos=0,ocupado=false;
+const esfera=document.getElementById('esfera'),estado=document.getElementById('estado'),box=document.getElementById('transcript'),colgar=document.getElementById('colgar'),timerEl=document.getElementById('timer');
+let historial=[],turnos=0,enLlamada=false,ocupado=false,hablando=false,rec=null,recActivo=false,audioActual=null,segundos=0,timerInt=null,streamMic=null,analyser=null,vadInt=null,silencioDesde=0,ultimoFinal='',procesandoFinal=false;
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.from('.hero > *',{y:26,opacity:0,duration:.8,stagger:.09,ease:'power3.out'});}
 function add(t,rol){const d=document.createElement('div');d.className='msg '+rol;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;}
+function setEstado(t){estado.textContent=t;}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function pararAudio(){if(audioActual){try{audioActual.pause();audioActual.currentTime=0;}catch(e){}audioActual=null;}try{speechSynthesis.cancel();}catch(e){}hablando=false;esfera.classList.remove('hablando');}
+function iniciarVAD(){
+  // Barge-in: si el cliente habla mientras Valeria habla, se corta su audio y se escucha.
+  if(!streamMic||vadInt)return;
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const src=ctx.createMediaStreamSource(streamMic);analyser=ctx.createAnalyser();analyser.fftSize=512;src.connect(analyser);
+    const data=new Uint8Array(analyser.frequencyBinCount);let altoDesde=0;
+    vadInt=setInterval(()=>{
+      if(!enLlamada||!hablando){altoDesde=0;return;}
+      analyser.getByteTimeDomainData(data);let suma=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;suma+=v*v;}
+      const rms=Math.sqrt(suma/data.length);
+      if(rms>0.14){if(!altoDesde)altoDesde=Date.now();else if(Date.now()-altoDesde>350){pararAudio();setEstado('Te escucho…');escuchar();altoDesde=0;}}
+      else altoDesde=0;
+    },120);
+  }catch(e){}
+}
 function hablar(texto,audio){
- esfera.classList.remove('escuchando');esfera.classList.add('hablando');estado.textContent='Camila está hablando…';
- const fin=()=>{esfera.classList.remove('hablando');estado.textContent='Toca la esfera para hablar';};
- if(audio){const a=new Audio('data:audio/mpeg;base64,'+audio);a.onended=fin;a.onerror=fin;a.play().catch(fin);return;}
- try{const u=new SpeechSynthesisUtterance(texto);u.lang=/[áéíóúñ¿¡]/i.test(texto)?'es-US':(/bonjour|merci|vous/i.test(texto)?'fr-FR':'en-US');u.onend=fin;u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){fin();}
+  return new Promise(resolve=>{
+    if(!enLlamada){resolve();return;}
+    hablando=true;esfera.classList.remove('escuchando');esfera.classList.add('hablando');setEstado('Valeria está hablando… puedes interrumpirla');
+    const fin=()=>{hablando=false;esfera.classList.remove('hablando');resolve();};
+    if(audio){audioActual=new Audio('data:audio/mpeg;base64,'+audio);audioActual.onended=fin;audioActual.onerror=fin;audioActual.play().catch(fin);return;}
+    try{const u=new SpeechSynthesisUtterance(texto);u.lang=/[áéíóúñ¿¡]/i.test(texto)?'es-US':(/bonjour|merci|vous/i.test(texto)?'fr-FR':'en-US');u.onend=fin;u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){fin();}
+  });
 }
-async function preguntar(t){
- t=(t||'').trim();if(!t||ocupado)return;
- if(turnos>=20){estado.textContent='Prueba terminada. Escríbenos por WhatsApp +1 781 650 7411';return;}
- ocupado=true;turnos++;add(t,'yo');estado.textContent='Camila está pensando…';esfera.classList.add('escuchando');
- try{
-  const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:t,historial:historial})});
-  const j=await r.json();const d=j.data||{};
-  const resp=d.respuesta||'Perdona, no pude responder. ¿Me repites?';
-  add(resp,'camila');historial.push({rol:'yo',texto:t},{rol:'camila',texto:resp});
-  if(d.audio_base64)document.getElementById('notaVoz').textContent='Voz premium ElevenLabs conectada.';
-  hablar(resp,d.audio_base64);
- }catch(e){estado.textContent='Hubo un problema de conexión. Inténtalo otra vez.';esfera.classList.remove('escuchando');}
- ocupado=false;
+async function preguntar(t,esInicio){
+  t=(t||'').trim();if(!t||ocupado||!enLlamada)return;
+  if(turnos>=30){terminar('Prueba terminada. Escríbenos por WhatsApp +1 781 650 7411');return;}
+  ocupado=true;if(!esInicio){turnos++;add(t,'yo');}
+  setEstado('Valeria está pensando…');esfera.classList.add('escuchando');
+  try{
+    const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:esInicio?'__inicio__':t,historial:historial})});
+    const j=await r.json();const d=j.data||{};
+    const resp=d.respuesta||'Perdona, no pude responder. ¿Me repites?';
+    if(!enLlamada){ocupado=false;return;}
+    add(resp,'camila');if(!esInicio)historial.push({rol:'yo',texto:t});historial.push({rol:'camila',texto:resp});
+    ocupado=false;
+    await hablar(resp,d.audio_base64);
+  }catch(e){ocupado=false;if(enLlamada)setEstado('Hubo un problema de conexión. Sigue hablando o termina la llamada.');}
+  esfera.classList.remove('escuchando');
+  if(enLlamada&&!hablando)escuchar();
 }
-document.getElementById('fila').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('texto');preguntar(i.value);i.value='';});
-esfera.addEventListener('click',()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){estado.textContent='Tu navegador no permite micrófono aquí. Escribe tu pregunta abajo.';document.getElementById('texto').focus();return;}
- const rec=new SR();rec.lang='es-US';rec.interimResults=false;
- estado.textContent='Escuchando… habla ahora';esfera.classList.add('escuchando');
- rec.onresult=e=>preguntar(e.results[0][0].transcript);
- rec.onerror=()=>{esfera.classList.remove('escuchando');estado.textContent='No pude escuchar. Revisa el permiso del micrófono o escribe abajo.';};
- rec.onend=()=>esfera.classList.remove('escuchando');
- rec.start();
-});
-add('Hola, soy Camila de Xero Studio Solutions. Toca la esfera y pregúntame lo que quieras.','camila');
+function escuchar(){
+  if(!enLlamada||ocupado||hablando)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setEstado('Tu navegador no permite micrófono aquí. Escribe tu pregunta abajo.');return;}
+  if(recActivo)return;
+  rec=new SR();rec.lang=(navigator.language||'es-US');rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+  let finalTxt='',timerSilencio=null;
+  const enviar=()=>{const t=finalTxt.trim();finalTxt='';if(timerSilencio)clearTimeout(timerSilencio);
+    if(t&&t!==ultimoFinal){ultimoFinal=t;procesandoFinal=true;try{rec.stop();}catch(e){}preguntar(t,false).then(()=>{procesandoFinal=false;});}};
+  rec.onstart=()=>{recActivo=true;esfera.classList.add('escuchando');setEstado('Te escucho… habla con naturalidad');};
+  rec.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript;}
+    if(interim)setEstado('Te escucho: '+interim.slice(0,80));
+    if(timerSilencio)clearTimeout(timerSilencio);
+    if(finalTxt.trim())timerSilencio=setTimeout(enviar,900); // silencio = fin de turno, sin tocar nada
+  };
+  rec.onerror=e=>{recActivo=false;if(enLlamada&&!ocupado&&!hablando&&e.error!=='aborted')setTimeout(escuchar,600);};
+  rec.onend=()=>{recActivo=false;esfera.classList.remove('escuchando');
+    if(enLlamada&&!ocupado&&!hablando&&!procesandoFinal)setTimeout(escuchar,350);};
+  try{rec.start();}catch(e){recActivo=false;setTimeout(escuchar,600);}
+}
+async function iniciarLlamada(){
+  if(enLlamada)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setEstado('Tu navegador no permite micrófono aquí. Escribe tu pregunta abajo.');document.getElementById('texto').focus();return;}
+  try{streamMic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}
+  catch(e){setEstado('Necesito permiso del micrófono para la llamada. Actívalo y toca la esfera otra vez.');return;}
+  enLlamada=true;segundos=0;timerEl.textContent='00:00';colgar.classList.add('on');colgar.style.display='block';
+  timerInt=setInterval(()=>{segundos++;timerEl.textContent=fmt(segundos);if(segundos>=600)terminar('Llamada terminada (10 minutos). Escríbenos por WhatsApp +1 781 650 7411');},1000);
+  iniciarVAD();setEstado('Conectando con Valeria…');
+  preguntar('__inicio__',true);
+}
+function terminar(msg){
+  enLlamada=false;ocupado=false;pararAudio();
+  if(rec){try{rec.onend=null;rec.stop();}catch(e){}rec=null;}recActivo=false;
+  if(timerInt)clearInterval(timerInt);if(vadInt)clearInterval(vadInt);vadInt=null;
+  if(streamMic){streamMic.getTracks().forEach(t=>t.stop());streamMic=null;}
+  colgar.classList.remove('on');colgar.style.display='none';timerEl.textContent='';
+  esfera.classList.remove('escuchando','hablando');
+  setEstado(msg||'Llamada terminada. Toca la esfera para llamar otra vez.');
+}
+esfera.addEventListener('click',()=>{if(!enLlamada)iniciarLlamada();});
+colgar.addEventListener('click',()=>terminar());
+document.getElementById('fila').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('texto');const v=i.value;i.value='';
+  if(!enLlamada){enLlamada=true;colgar.classList.add('on');colgar.style.display='block';}
+  preguntar(v,false);});
+add('Hola, soy Valeria de Xero Studio Solutions. Toca la esfera una vez y hablamos como en una llamada.','camila');
 </script></body></html>
