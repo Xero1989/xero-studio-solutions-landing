@@ -583,6 +583,62 @@ section[aria-label="Preguntas frecuentes"] h2,section[aria-label="Preguntas frec
 @media(max-width:820px){.ps-strip{grid-template-columns:1fr}.ps-row{grid-template-columns:1fr}.ps-arrow{transform:rotate(90deg);padding:6px 0}.ps-sec{padding:60px 0 8px}}
 @media(prefers-reduced-motion:reduce){.ps-rev{opacity:1;transform:none;transition:none}}
 </style>
+
+<!-- home-librerias-2026: rediseño premium Jorge 2026-12-30, mismo estilo paquetes — GSAP+ScrollTrigger, patrones Aceternity/Magic UI, iconos Lucide, Google Fonts Poppins/Inter/Montserrat/Playfair. Scroll nativo, sin Lenis. Solo capa de diseño: contenido/precios/menú/footer/cursor/idiomas intactos. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
+<style id="home-librerias-css">
+html{scroll-behavior:auto!important}
+body{font-family:'Inter',system-ui,sans-serif!important}
+h1,h2,h3,.pk-price,.price,.pack .amount,.stat b,.badge-247 b,summary{font-family:'Poppins','Montserrat',sans-serif!important}
+.kicker,.pill,.tag,.pk-badge,.ps-tag,.step b,.marquee-track span,.checks-row{font-family:'Montserrat',sans-serif!important}
+.hero h1 em,.sec-head h2 em,.contact h2 em{font-family:'Playfair Display',serif!important;font-style:italic;font-weight:700}
+/* Hero: aurora + beams Aceternity sobre el navy existente */
+.hero-grid::before{content:"";position:absolute;left:50%;top:-320px;width:900px;height:560px;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(56,189,248,.20) 40deg,transparent 85deg,rgba(192,38,211,.18) 135deg,transparent 180deg);filter:blur(30px);pointer-events:none;animation:homeBeam 12s ease-in-out infinite alternate}
+@keyframes homeBeam{from{transform:translateX(-54%) rotate(-4deg)}to{transform:translateX(-46%) rotate(4deg)}}
+.hero .pill{backdrop-filter:blur(10px);border-color:rgba(125,211,252,.45)!important;box-shadow:0 10px 30px rgba(2,6,23,.35)}
+.check-pills span{backdrop-filter:blur(8px)}
+.chip,.float-card,.badge-247{border-color:rgba(125,211,252,.45)!important}
+.arch{border-color:rgba(125,211,252,.55)!important;box-shadow:0 34px 80px rgba(2,6,23,.5)}
+/* Bandas claras: aurora azul/blanco tipo paquetes */
+.band-light{background:radial-gradient(900px 520px at 88% -6%,rgba(147,197,253,.40),transparent 62%),radial-gradient(760px 460px at 4% 4%,rgba(191,219,254,.50),transparent 60%),linear-gradient(180deg,#f8fbff,#eef4ff 80%)!important}
+.ps-sec{background:radial-gradient(820px 460px at 92% 0%,rgba(191,219,254,.55),transparent 60%),linear-gradient(180deg,#fff,#f4f8ff)!important}
+.kicker{background:rgba(255,255,255,.8)!important;border:1px solid rgba(37,99,235,.32);color:#1d4ed8!important;backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(37,99,235,.10)}
+.band-dark .kicker{background:rgba(255,255,255,.07)!important;color:#EDE9FE!important}
+/* Tarjetas glass + spotlight Magic UI (JS pone --mx/--my) */
+.card,.stat,.step,.ps-card,.ps-mini,.ps-close,details{background:linear-gradient(180deg,#fff,#f8fbff)!important;border:1px solid rgba(37,99,235,.22)!important;border-radius:26px!important;box-shadow:0 18px 46px rgba(15,23,42,.08)!important}
+.card,.stat,.pk-card{position:relative}
+.card::after,.stat::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,.14),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::after,.stat:hover::after{opacity:1}
+.card:hover,.stat:hover,.step:hover{border-color:rgba(37,99,235,.55)!important;box-shadow:0 30px 70px rgba(37,99,235,.18)!important}
+.band-dark .card{background:rgba(255,255,255,.05)!important;border-color:rgba(125,211,252,.30)!important;box-shadow:none!important}
+.card.featured-service{background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#7c3aed)!important;border:0!important;color:#fff!important}
+.card.featured-service h3,.card.featured-service p,.card.featured-service li{color:#fff!important}
+.card.featured-service .price,.card.featured-service .price small{color:#fff!important}
+.ps-card,.ps-mini,.ps-close{box-shadow:0 18px 46px rgba(15,23,42,.08)!important}
+.ps-tag{border-color:rgba(37,99,235,.4)!important;color:#1d4ed8!important;background:#eff6ff!important}
+.ps-card.solution .ps-tag{background:linear-gradient(90deg,#2563eb,#0ea5e9)!important;color:#fff!important;border-color:transparent!important}
+/* Iconos Lucide: checks circulares */
+.card li::before,.pack li::before{content:""!important;width:19px;height:19px;top:4px;border:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.card.featured-service li::before{filter:brightness(0) invert(1)}
+.pack li.no::before{content:"—"!important;background:none!important;border:2px solid #c4b5fd!important;color:#a78bfa!important}
+.checks-row span i,.check-pills i{display:inline-block;width:17px;height:17px;vertical-align:-3px;font-size:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.arch-bar b{color:#fff!important}.arch-bar span{color:#dbeafe!important}
+/* Paquetes inicio: border-beam en recomendado + shimmer */
+.pk-card{border-radius:26px!important}
+.pk-card.hot::after{content:"";position:absolute;inset:0;border-radius:26px;padding:2px;background:linear-gradient(120deg,transparent 20%,#38bdf8 45%,#ec4899 55%,transparent 80%);background-size:220% 220%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:homeBorderBeam 3.6s linear infinite;pointer-events:none}
+@keyframes homeBorderBeam{to{background-position:220% 0}}
+.pk-badge{background:linear-gradient(90deg,#2563eb,#0ea5e9)!important;box-shadow:0 10px 24px rgba(37,99,235,.35)}
+.pk-btn,.btn-primary{position:relative;overflow:hidden;font-family:'Poppins',sans-serif!important}
+.pk-btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:homeShimmer 3.8s ease-in-out infinite}
+@keyframes homeShimmer{0%,55%{left:-60%}85%,100%{left:130%}}
+/* FAQ + contacto + marquee */
+details:hover,details[open]{border-color:rgba(37,99,235,.55)!important;box-shadow:0 22px 52px rgba(37,99,235,.14)!important}
+summary::after{background:#eff6ff!important;color:#2563eb!important}
+details[open] summary::after{background:linear-gradient(135deg,#2563eb,#0ea5e9)!important;color:#fff!important}
+.marquee{background:linear-gradient(92deg,#1d4ed8,#2563eb 45%,#7c3aed 80%,#c026d3)!important;box-shadow:0 16px 36px rgba(37,99,235,.35)!important}
+.contact{border:1px solid rgba(125,211,252,.4);box-shadow:0 34px 80px rgba(15,23,42,.35)}
+@media (prefers-reduced-motion:reduce){.hero-grid::before,.pk-card.hot::after,.pk-btn::after{animation:none}}
+</style>
 </head>
 <body>
 <div id="scrollProgress"></div>
@@ -1140,5 +1196,25 @@ mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function
 })();
 </script>
 <script src="/assets/xero-lang.js?v=3" defer></script>
-<script src="/assets/xero-anim.js?v=4" defer></script></body>
+<script src="/assets/xero-anim.js?v=4" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script id="home-librerias-js">
+window.addEventListener('load',function(){
+  /* Spotlight Magic UI en tarjetas */
+  document.querySelectorAll('.card,.stat').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+  });
+  /* GSAP+ScrollTrigger: parallax suave, scroll nativo (sin Lenis) */
+  if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.hero-visual',{y:36,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
+    gsap.utils.toArray('.chip,.float-card,.badge-247').forEach(function(el,i){
+      gsap.to(el,{y:i%2?-14:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+    });
+    gsap.fromTo('.marquee-track',{x:0},{x:-60,ease:'none',scrollTrigger:{trigger:'.marquee-band',start:'top bottom',end:'bottom top',scrub:.6}});
+  }
+});
+</script>
+</body>
 </html>
