@@ -206,7 +206,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <button id="colgar" class="btn" style="display:none;background:#dc2626;margin:14px auto 0" type="button">Terminar llamada</button>
 <div id="transcript" class="transcript" aria-live="polite"></div>
 <form id="fila" class="fila"><input id="texto" maxlength="500" placeholder="O escribe tu pregunta aquí…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>
-<p class="nota" id="notaVoz">Voz premium ElevenLabs conectada. Llamada continua: no tienes que tocar nada entre turnos; puedes interrumpirla hablando.</p>
+<p class="nota" id="notaVoz">Gemini Live en tiempo real: habla con naturalidad, Valeria escucha y responde como en una llamada. Puedes interrumpirla hablando.</p>
 </section>
 <div class="badges"><span class="badge">7 días gratis</span><span class="badge">Instalación gratis</span><span class="badge">CRM incluido con app móvil</span><span class="badge">WhatsApp +1 781 650 7411</span></div>
 </main>
@@ -275,8 +275,10 @@ footer a{color:#e2e8f0!important}
 <script src="/assets/xero-cursor.js?v=4" defer></script>
 <script>
 const WEBHOOK='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/probar-voz-ia';
+const TOKEN_WEBHOOK='https://n8n-obdp.srv1774131.hstgr.cloud/webhook/probar-voz-ia-token';
 const esfera=document.getElementById('esfera'),estado=document.getElementById('estado'),box=document.getElementById('transcript'),colgar=document.getElementById('colgar'),timerEl=document.getElementById('timer');
 let historial=[],turnos=0,enLlamada=false,ocupado=false,hablando=false,rec=null,recActivo=false,audioActual=null,segundos=0,timerInt=null,streamMic=null,analyser=null,vadInt=null,silencioDesde=0,ultimoFinal='',procesandoFinal=false;
+let wsLive=null,liveActivo=false,liveListo=false,ctxAudio=null,nodoMic=null,fuenteMic=null,proximoAudio=0,fuentesAudio=[],divYo=null,divValeria=null;
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.from('.hero > *',{y:26,opacity:0,duration:.8,stagger:.09,ease:'power3.out'});}
 function add(t,rol){const d=document.createElement('div');d.className='msg '+rol;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;}
 function setEstado(t){estado.textContent=t;}
@@ -346,19 +348,91 @@ function escuchar(){
     if(enLlamada&&!ocupado&&!hablando&&!procesandoFinal)setTimeout(escuchar,350);};
   try{rec.start();}catch(e){recActivo=false;setTimeout(escuchar,600);}
 }
+
+function b64DeBytes(bytes){let bin='';const paso=8192;for(let i=0;i<bytes.length;i+=paso){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+paso));}return btoa(bin);}
+function pararAudioLive(){fuentesAudio.forEach(f=>{try{f.stop();}catch(e){}});fuentesAudio=[];if(ctxAudio)proximoAudio=ctxAudio.currentTime;hablando=false;esfera.classList.remove('hablando');}
+function reproducirPCM(b64){
+  if(!ctxAudio)return;
+  const bin=atob(b64);const n=Math.floor(bin.length/2);if(!n)return;
+  const buf=ctxAudio.createBuffer(1,n,24000);const canal=buf.getChannelData(0);
+  for(let i=0;i<n;i++){let v=bin.charCodeAt(i*2)|(bin.charCodeAt(i*2+1)<<8);if(v>32767)v-=65536;canal[i]=v/32768;}
+  const fuente=ctxAudio.createBufferSource();fuente.buffer=buf;fuente.connect(ctxAudio.destination);
+  const cuando=Math.max(ctxAudio.currentTime+0.03,proximoAudio);fuente.start(cuando);proximoAudio=cuando+buf.duration;
+  fuentesAudio.push(fuente);hablando=true;esfera.classList.add('hablando');setEstado('Valeria está hablando… puedes interrumpirla');
+  fuente.onended=()=>{fuentesAudio=fuentesAudio.filter(f=>f!==fuente);if(!fuentesAudio.length&&enLlamada){hablando=false;esfera.classList.remove('hablando');setEstado('Te escucho… habla con naturalidad');}};
+}
+function divEnVivo(rol){const d=document.createElement('div');d.className='msg '+rol;d.textContent='';box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+async function iniciarLive(){
+  const r=await fetch(TOKEN_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const j=await r.json();const token=j.data&&j.data.token;if(!token)throw new Error('sin token');
+  ctxAudio=new (window.AudioContext||window.webkitAudioContext)();
+  await ctxAudio.resume();proximoAudio=ctxAudio.currentTime;
+  wsLive=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(token));
+  await new Promise((resolve,reject)=>{
+    const limite=setTimeout(()=>reject(new Error('timeout live')),12000);
+    wsLive.onopen=()=>{
+      wsLive.send(JSON.stringify({setup:{model:'models/gemini-3.8-live',generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Zephyr'}}}},inputAudioTranscription:{},outputAudioTranscription:{},sessionResumption:{}}}));
+    };
+    wsLive.onmessage=async e=>{
+      const texto=typeof e.data==='string'?e.data:await e.data.text();
+      let m;try{m=JSON.parse(texto);}catch(err){return;}
+      if(m.setupComplete){
+        liveActivo=true;liveListo=true;clearTimeout(limite);resolve();
+        setEstado('Conectada. Valeria te saluda…');esfera.classList.add('escuchando');
+        wsLive.send(JSON.stringify({realtimeInput:{text:'El cliente acaba de iniciar la llamada. Salúdalo como Valeria de Xero Studio Solutions en su idioma probable, di en una frase qué puedes hacer por su negocio y haz una sola pregunta sobre su negocio o su problema.'}}));
+        return;
+      }
+      const sc=m.serverContent||{};
+      if(sc.interrupted){pararAudioLive();setEstado('Te escucho…');}
+      if(sc.inputTranscription&&sc.inputTranscription.text){if(!divYo)divYo=divEnVivo('yo');divYo.textContent+=sc.inputTranscription.text;box.scrollTop=box.scrollHeight;}
+      if(sc.outputTranscription&&sc.outputTranscription.text){if(!divValeria)divValeria=divEnVivo('camila');divValeria.textContent+=sc.outputTranscription.text;box.scrollTop=box.scrollHeight;}
+      const partes=(sc.modelTurn&&sc.modelTurn.parts)||[];
+      partes.forEach(parte=>{if(parte.inlineData&&parte.inlineData.data)reproducirPCM(parte.inlineData.data);});
+      if(sc.turnComplete){divYo=null;divValeria=null;if(enLlamada&&!hablando)setEstado('Te escucho… habla con naturalidad');}
+    };
+    wsLive.onerror=()=>{if(!liveListo){clearTimeout(limite);reject(new Error('error live'));}};
+    wsLive.onclose=()=>{
+      const estabaListo=liveListo;liveActivo=false;liveListo=false;
+      if(enLlamada&&estabaListo){pararAudioLive();setEstado('La conexión en vivo se cerró. Toca Terminar llamada y vuelve a llamar.');}
+    };
+  });
+  // Micrófono continuo -> PCM 16 kHz -> Gemini Live (barge-in nativo del servidor)
+  fuenteMic=ctxAudio.createMediaStreamSource(streamMic);
+  nodoMic=ctxAudio.createScriptProcessor(4096,1,1);
+  const ratio=ctxAudio.sampleRate/16000;
+  nodoMic.onaudioprocess=e=>{
+    if(!liveActivo||!wsLive||wsLive.readyState!==1)return;
+    const entrada=e.inputBuffer.getChannelData(0);
+    const salida=new Int16Array(Math.floor(entrada.length/ratio));
+    for(let i=0;i<salida.length;i++){const v=Math.max(-1,Math.min(1,entrada[Math.floor(i*ratio)]));salida[i]=v*32767;}
+    const bytes=new Uint8Array(salida.buffer);
+    wsLive.send(JSON.stringify({realtimeInput:{audio:{data:b64DeBytes(bytes),mimeType:'audio/pcm;rate=16000'}}}));
+  };
+  fuenteMic.connect(nodoMic);nodoMic.connect(ctxAudio.destination);
+}
+
 async function iniciarLlamada(){
   if(enLlamada)return;
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){setEstado('Tu navegador no permite micrófono aquí. Escribe tu pregunta abajo.');document.getElementById('texto').focus();return;}
-  try{streamMic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}
+  try{streamMic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
   catch(e){setEstado('Necesito permiso del micrófono para la llamada. Actívalo y toca la esfera otra vez.');return;}
   enLlamada=true;segundos=0;timerEl.textContent='00:00';colgar.classList.add('on');colgar.style.display='block';
   timerInt=setInterval(()=>{segundos++;timerEl.textContent=fmt(segundos);if(segundos>=600)terminar('Llamada terminada (10 minutos). Escríbenos por WhatsApp +1 781 650 7411');},1000);
-  iniciarVAD();setEstado('Conectando con Valeria…');
-  preguntar('__inicio__',true);
+  setEstado('Conectando con Valeria en tiempo real…');
+  try{await iniciarLive();}
+  catch(e){
+    liveActivo=false;liveListo=false;
+    if(wsLive){try{wsLive.close();}catch(err){}wsLive=null;}
+    setEstado('Modo en vivo no disponible; usando voz alternativa…');
+    iniciarVAD();preguntar('__inicio__',true);
+  }
 }
 function terminar(msg){
-  enLlamada=false;ocupado=false;pararAudio();
+  enLlamada=false;ocupado=false;pararAudio();pararAudioLive();
+  liveActivo=false;liveListo=false;divYo=null;divValeria=null;
+  if(wsLive){try{wsLive.close(1000);}catch(e){}wsLive=null;}
+  if(nodoMic){try{nodoMic.disconnect();}catch(e){}nodoMic=null;}
+  if(fuenteMic){try{fuenteMic.disconnect();}catch(e){}fuenteMic=null;}
+  if(ctxAudio){try{ctxAudio.close();}catch(e){}ctxAudio=null;}
   if(rec){try{rec.onend=null;rec.stop();}catch(e){}rec=null;}recActivo=false;
   if(timerInt)clearInterval(timerInt);if(vadInt)clearInterval(vadInt);vadInt=null;
   if(streamMic){streamMic.getTracks().forEach(t=>t.stop());streamMic=null;}
@@ -369,6 +443,7 @@ function terminar(msg){
 esfera.addEventListener('click',()=>{if(!enLlamada)iniciarLlamada();});
 colgar.addEventListener('click',()=>terminar());
 document.getElementById('fila').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('texto');const v=i.value;i.value='';
+  if(liveActivo&&wsLive&&wsLive.readyState===1){add(v,'yo');wsLive.send(JSON.stringify({realtimeInput:{text:v}}));return;}
   if(!enLlamada){enLlamada=true;colgar.classList.add('on');colgar.style.display='block';}
   preguntar(v,false);});
 add('Hola, soy Valeria de Xero Studio Solutions. Toca la esfera una vez y hablamos como en una llamada.','camila');
