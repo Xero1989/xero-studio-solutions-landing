@@ -45,6 +45,7 @@ PAGINAS = {
     "herramienta-posters/index.html": None,
     "posters-desde-tu-web/index.html": None,
     "voz-gratis/index.html": None,
+    "probar-voz-ia/index.html": None,
 }
 # Footer compartido solo donde ya estaba marcado (no imponerlo en crear-*)
 SIN_FOOTER_COMPARTIDO = {
