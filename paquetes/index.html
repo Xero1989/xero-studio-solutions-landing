@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:auto}
   body{
     margin:0;
     font-family:'Inter',system-ui,-apple-system,sans-serif;
@@ -866,7 +866,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){setOpen(fal
 <script src="/assets/xero-lang.js?v=5" defer></script>
 <script src="/assets/xero-anim.js?v=4" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script id="pk-premium-js">
 (function(){
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -885,18 +884,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){setOpen(fal
   });
   if (reduce || !window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis) {
-    var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(function(time){ lenis.raf(time*1000); });
-    gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('.pk-index a[href^="#"]').forEach(function(a){
-      a.addEventListener("click", function(e){
-        var target = document.querySelector(a.getAttribute("href"));
-        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -96 }); }
-      });
-    });
-  }
+  /* Scroll nativo rápido (sin Lenis, pedido de Jorge 2026-12-30) */
   gsap.from(".hero .pill, .hero h1, .hero p", { y: 44, opacity: 0, duration: 1, stagger: 0.14, ease: "power3.out", clearProps: "all" });
   gsap.from(".pk-index a", { y: 24, opacity: 0, duration: 0.7, stagger: 0.07, delay: 0.35, ease: "power3.out", clearProps: "all" });
   document.querySelectorAll("section.pk-cat").forEach(function(sec){
