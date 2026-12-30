@@ -74,7 +74,7 @@
     if (!t || !t.closest) return;
     var a = t.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
     if (a) { send("whatsapp"); return; }
-    if (t.closest('#camila, .camila, [data-camila], [data-widget-id="6af54b155cfb44d5cd6f6003"]')) { send("voz"); return; }
+    if (t.closest('#camila, .camila, [data-camila], [data-widget-id="6af54b155cfb44d5cd6f6003"], [data-widget-id="6b347f45555108f259c470e3"]')) { send("voz"); return; }
     if (t.closest("#chatsend, .chat-send, [data-chat-send]")) { send("chat"); return; }
   }, true);
   document.addEventListener("submit", function (e) {

@@ -151,7 +151,7 @@
 /* Medición de actividad en demos (Jorge, 2026-12-28): solo en páginas demo
    (widget Camila presente); carga el script compartido de actividad. */
 (function(){try{
-  if(document.querySelector('[data-widget-id="6af54b155cfb44d5cd6f6003"]') && !window.__xeroActividad){
+  if(document.querySelector('[data-widget-id="6af54b155cfb44d5cd6f6003"],[data-widget-id="6b347f45555108f259c470e3"]') && !window.__xeroActividad){
     window.__xeroActividad=1;
     var s=document.createElement('script');s.src='/assets/xero-demo-actividad.js?v=2';s.defer=true;document.body.appendChild(s);
   }
