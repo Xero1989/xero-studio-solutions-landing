@@ -234,6 +234,31 @@ footer{padding:70px 0 40px;text-align:center;color:#8494b8;font-size:14px;line-h
  .createhero{margin-top:72px}
 }
 @media(prefers-reduced-motion:reduce){.callcard .callbtn:after{animation:none}}
+
+/* creacion-hibrida-plantilla-2026 */
+#createStage{max-width:980px}
+.tpl-badge{display:inline-flex;align-items:center;gap:8px;background:#e3eeff;border:1px solid var(--line);color:#1d4ed8;border-radius:999px;padding:7px 14px;font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tpl-badge svg.lucide{width:15px;height:15px}
+.hybrid-note{color:#4b5f87;line-height:1.6;font-size:15px;margin:14px 0 4px}
+.hybrid-note b{color:#0b1b3a}
+.bizform{display:none;margin-top:22px;text-align:left}
+.bizform.on{display:block;animation:clIn .5s cubic-bezier(.22,1,.36,1)}
+.bizgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bizfield{display:grid;gap:7px}
+.bizfield.full{grid-column:1/-1}
+.bizfield label{font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:14px;color:#0b1b3a;display:flex;gap:7px;align-items:center}
+.bizfield label svg.lucide{width:16px;height:16px;color:#2563eb}
+.bizfield .req{color:#dc2626}
+.bizfield .found{margin-left:auto;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#047857;background:rgba(16,185,129,.13);padding:3px 9px;border-radius:999px}
+.bizfield input,.bizfield textarea{width:100%;border:1.5px solid var(--line);border-radius:16px;background:#fbfdff;padding:13px 15px;font:inherit;font-size:15.5px;color:#0b1b3a;outline:0;transition:.2s;resize:vertical}
+.bizfield textarea{min-height:74px;line-height:1.5}
+.bizfield input:focus,.bizfield textarea:focus{border-color:#2f7bff;box-shadow:0 0 0 4px rgba(47,123,255,.14)}
+.bizfield.invalid input,.bizfield.invalid textarea{border-color:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.13)}
+.biz-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.biz-actions .btn{flex:1;min-width:220px}
+.biz-actions .btn.ghost{flex:0 1 auto;min-width:150px}
+@media(max-width:720px){.bizgrid{grid-template-columns:1fr}}
+
 /* validacion-url-correo-2026 */
 .field.invalid{border-color:#dc2626!important;box-shadow:0 0 0 4px rgba(220,38,38,.14)!important}
 .field.invalid svg.lucide{color:#dc2626}
@@ -667,7 +692,8 @@ footer{padding:70px 0 40px;text-align:center;color:#8494b8;font-size:14px;line-h
   <rect width="7" height="5" x="14" y="3" rx="1" />
   <rect width="7" height="9" x="14" y="12" rx="1" />
   <rect width="7" height="5" x="3" y="16" rx="1" />
-</svg>Panel incluido</span></div></div><div id="createStage"><div id="createFormWrap"><form class="create2" novalidate onsubmit="createAgent(event)"><label class="field"><svg class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><input id="url" type="url" required placeholder="https://tunegocio.com o enlace de Google Maps" autocomplete="url"></label><label class="field"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><input id="email" type="email" required placeholder="tu@email.com" autocomplete="email"></label><p class="form-error" id="createError" role="alert"></p><button class="btn" type="submit">Crear mi recepcionista</button></form><p class="micro">50 minutos de prueba gratis · Sin compromiso: si no te gusta, no pagas nada. Una prueba por negocio.</p></div>
+</svg>Panel incluido</span></div></div><div id="createStage"><div id="createFormWrap"><form class="create2" id="createForm" novalidate onsubmit="hybridNext(event)"><span class="tpl-badge"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg> Plantilla: Recepcionista universal</span><p class="hybrid-note"><b>Paso 1:</b> pega el enlace de tu negocio. Lo leemos y <b>prellenamos el formulario</b> con lo que encontremos; tú revisas y completas lo que falte.</p><label class="field"><svg class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><input id="url" type="url" required placeholder="https://tunegocio.com o enlace de Google Maps" autocomplete="url"></label><label class="field"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><input id="email" type="email" required placeholder="tu@email.com" autocomplete="email"></label><p class="form-error" id="createError" role="alert"></p><button class="btn" type="submit" id="hybridBtn">Siguiente: revisar mi negocio</button>
+<div class="bizform" id="bizForm"><p class="hybrid-note" id="bizNote"><b>Paso 2:</b> revisa los datos de tu negocio. Los marcados <b>«del enlace»</b> salieron de tu página; completa los demás para que tu recepcionista conteste exactamente como tú quieres. Los campos con <span class="req">*</span> son esenciales.</p><div class="bizgrid" id="bizGrid"></div><p class="form-error" id="bizError" role="alert" style="margin-top:16px"></p><div class="biz-actions"><button class="btn ghost" type="button" onclick="hybridBack()">Volver</button><button class="btn" type="button" id="bizCreateBtn" onclick="createAgent(event)">Crear mi recepcionista</button></div></div></form><p class="micro">50 minutos de prueba gratis · 7 días gratis · Sin compromiso: si no te gusta, no pagas nada. Una prueba por negocio.</p></div>
 <div class="create-loader" id="createLoader" aria-live="polite"><div class="cl-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg></div><h3>Creando tu recepcionista…</h3><p class="cl-sub">Un momento, estamos preparando todo para ti.</p><div class="cl-steps" id="clSteps"></div><div class="cl-bar"><i id="clBar"></i></div></div>
 <div class="create-done" id="createDone" aria-live="polite"></div>
 </div></section>
@@ -690,7 +716,7 @@ footer{padding:70px 0 40px;text-align:center;color:#8494b8;font-size:14px;line-h
 </div></div>
 <div class="cf-steps">
 <article class="card current"><div class="ico"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.8.7A2 2 0 0 1 22 16.92z"/></svg></div><span class="stepnum">1 · Pruébala gratis</span><h3>Llama a la demo</h3><p>Marca <b>+1 754 242 6050</b>, cuéntale qué negocio tienes y escucha cómo contestaría tu recepcionista.</p></article>
-<article class="card"><div class="ico"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><span class="stepnum">2 · Créala</span><h3>Deja tu web y tu email</h3><p>Aprende tus servicios desde tu página web o Google Maps y recibes tu número y tu panel.</p></article>
+<article class="card"><div class="ico"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><span class="stepnum">2 · Créala</span><h3>Deja tu enlace y completa tus datos</h3><p>Leemos tu página web o Google Maps, prellenamos el formulario de tu negocio y tú completas lo que falte. Recibes tu número y tu panel.</p></article>
 <article class="card"><div class="ico"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><span class="stepnum">3 · Actívala</span><h3>Desvía tus llamadas</h3><p>Cuando no puedas contestar, tus llamadas pasan a tu recepcionista. Tú revisas citas, llamadas y notas desde tu panel.</p></article>
 </div></div></section>
 <section id="panel-incluido"><h2>Tu panel, todo en un sitio</h2><p class="sub">Resumen, contactos, calendario de citas, llamadas, notas y transferencia a tu número: todo lo de tu negocio, ordenado en un solo panel privado.</p><div class="panel-features">
@@ -843,8 +869,61 @@ const CL_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function clRender(cur){$('#clSteps').innerHTML=CL_STEPS.map((t,i)=>'<div class="cl-step '+(i<cur?'done':i===cur?'active':'')+'"><span class="dot">'+(i<cur?CL_CHECK:i===cur?CL_SPIN:(i+1))+'</span>'+t+'</div>').join('');$('#clBar').style.width=Math.min(96,8+cur*24)+'%'}
 function showCreateError(form,field,msg){const err=$('#createError');form.querySelectorAll('.field').forEach(f=>f.classList.remove('invalid'));const input=field==='email'?form.querySelector('input[type=email]'):form.querySelector('input[type=url]');if(input){input.closest('.field')?.classList.add('invalid');input.focus()}if(err&&form.querySelector('input[type=email]')){err.textContent=msg;err.classList.add('on')}else{$('#created').textContent=msg}}
 function validateCreate(u,m){const email=String(m||'').trim().toLowerCase();if(!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(email)||email.includes('..'))return{field:'email',msg:'Ese correo no parece válido. Revísalo y escribe un correo verdadero, por ejemplo tunombre@tunegocio.com.'};let s=String(u||'').trim();if(!s||/\s/.test(s))return{field:'url',msg:'Pon un enlace verdadero: la página web de tu negocio (https://tunegocio.com) o el enlace de Google Maps de tu negocio.'};if(!/^https?:\/\//i.test(s))s='https://'+s;let x;try{x=new URL(s)}catch{return{field:'url',msg:'Ese enlace no parece válido. Pega la página web de tu negocio (https://tunegocio.com) o el enlace de Google Maps de tu negocio.'}}const labels=x.hostname.split('.');if(!/^https?:$/.test(x.protocol)||labels.length<2||!/^[a-z]{2,}$/i.test(labels[labels.length-1]))return{field:'url',msg:'Ese enlace no parece válido. Pega la página web de tu negocio (https://tunegocio.com) o el enlace de Google Maps de tu negocio.'};return{url:x.href,email}}
-async function createAgent(e){e.preventDefault();const form=e.target;const rawU=form.querySelector('input[type=url]').value;const rawM=form.querySelector('input[type=email]')?.value||'';const box=$('#created');box.textContent='';const errBox=$('#createError');if(errBox){errBox.textContent='';errBox.classList.remove('on')}form.querySelectorAll('.field').forEach(f=>f.classList.remove('invalid'));
-const v=validateCreate(rawU,rawM);if(v.msg){showCreateError(form,v.field,v.msg);return}const u=v.url,m=v.email;
+
+/* creacion-hibrida-plantilla-2026 */
+const BIZ_FIELDS=[
+ ['business_name','Nombre del negocio','store',1,0,'Ej.: Taller Hermanos Ruiz'],
+ ['business_type','Tipo de negocio','briefcase',1,0,'Ej.: taller mecánico, restaurante, barbería…'],
+ ['description','Descripción breve','align-left',0,1,'Qué es tu negocio y qué lo hace diferente, en 2 o 3 frases.'],
+ ['services','Servicios o productos que ofrece','list-checks',1,1,'Uno por línea o separados por comas. Ej.: cambio de aceite, frenos, diagnóstico…'],
+ ['prices','Precios (si quieres darlos por teléfono)','tag',0,1,'Ej.: cambio de aceite $49, corte $25. Si un precio varía, dilo: «desde $…».'],
+ ['hours','Horario de atención','clock',1,0,'Ej.: lunes a viernes 8am–6pm, sábado 9am–2pm'],
+ ['address','Dirección','map-pin',0,0,'Calle, número, ciudad y código postal'],
+ ['area','Ciudad y zona que atiende','map',0,0,'Ej.: Hollywood y todo Broward'],
+ ['phone','Teléfono del negocio','phone',0,0,'+1 305 555 0123'],
+ ['whatsapp','WhatsApp del negocio','message-circle',0,0,'+1 305 555 0123'],
+ ['business_email','Correo del negocio','mail',0,0,'info@tunegocio.com'],
+ ['booking','Cómo se agendan citas o pedidos','calendar-check',0,1,'Ej.: citas con un día de anticipación; pedidos para recoger en 20 minutos.'],
+ ['delivery','Domicilio, envíos o recogida','truck',0,1,'Ej.: domicilio en 5 millas, mínimo $20; recogida en el local.'],
+ ['payment_methods','Formas de pago que acepta','credit-card',0,0,'Efectivo, tarjeta, Zelle…'],
+ ['languages','Idiomas en que atiende','languages',0,0,'Español, English'],
+ ['owner_name','Nombre del dueño o encargado','user',0,0,'Para que sepa a quién pasar recados urgentes'],
+ ['greeting','Saludo que quieres que diga','megaphone',0,1,'Ej.: «Gracias por llamar a…, ¿en qué te ayudo hoy?»'],
+ ['policies','Políticas importantes','shield-check',0,1,'Cancelaciones, garantías, requisitos, edad mínima, etc.'],
+ ['faqs','Preguntas frecuentes y respuestas','circle-help',0,1,'Ej.: ¿Tienen parqueo? Sí, detrás del local. ¿Aceptan walk-ins? Sí…'],
+ ['extra_notes','Algo más que debe saber','sparkles',0,1,'Promociones, especialidades, qué NO ofrece, instrucciones especiales…']];
+
+const BIZ_ICONS={store:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',briefcase:'<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>','align-left':'<path d="M15 12H3"/><path d="M17 18H3"/><path d="M21 6H3"/>','list-checks':'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',tag:'<path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r="1"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>','map-pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',map:'<path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v13.4a.5.5 0 0 0 .7.4L9 18l6 3 5.3-2.3a1 1 0 0 0 .7-1V4.3a.5.5 0 0 0-.7-.4Z"/><path d="M9 3v15"/><path d="M15 6v15"/>',phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.8.7A2 2 0 0 1 22 16.92z"/>','message-circle':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>','calendar-check':'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>','credit-card':'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',languages:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>','shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>','circle-help':'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',sparkles:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>'};
+function bizIcon(n){return '<svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(BIZ_ICONS[n]||BIZ_ICONS.sparkles)+'</svg>';}
+let hybridState=null;
+function bizFieldHtml(f,val){const[k,label,icon,req,full,ph]=f;const found=val?' <span class="found">del enlace</span>':'';const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+ const input=full?'<textarea id="bf-'+k+'" placeholder="'+esc(ph)+'">'+esc(val)+'</textarea>':'<input id="bf-'+k+'" value="'+esc(val)+'" placeholder="'+esc(ph)+'">';
+ return '<div class="bizfield'+(full?' full':'')+'" data-k="'+k+'"><label for="bf-'+k+'"><i data-lucide="'+icon+'"></i>'+label+(req?' <span class="req">*</span>':'')+found+'</label>'+input+'</div>';}
+async function hybridNext(e){e.preventDefault();const form=$('#createForm');const errBox=$('#createError');errBox.textContent='';errBox.classList.remove('on');form.querySelectorAll('.field').forEach(f=>f.classList.remove('invalid'));
+ const v=validateCreate($('#url').value,$('#email').value);if(v.msg){showCreateError(form,v.field,v.msg);return}
+ const btn=$('#hybridBtn');btn.disabled=true;btn.textContent='Leyendo tu enlace…';
+ try{const r=await fetch('https://panel.xerostudiosolutions.com/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:v.url,email:v.email})});
+  const d=await r.json().catch(()=>({}));if(!r.ok){const er=new Error(d.error||'error');er.field=d.field||'';throw er}
+  hybridState={url:v.url,email:v.email,profile:d.profile||{}};
+  $('#bizGrid').innerHTML=BIZ_FIELDS.map(f=>bizFieldHtml(f,hybridState.profile[f[0]]||'')).join('');
+  if(d.message)$('#bizNote').innerHTML='<b>Paso 2:</b> '+d.message+' Los campos con <span class="req">*</span> son esenciales.';
+  $('#bizForm').classList.add('on');btn.style.display='none';
+  $('#bizForm').scrollIntoView({behavior:'smooth',block:'start'});
+  const firstEmpty=BIZ_FIELDS.find(f=>f[3]&&!hybridState.profile[f[0]]);const focusEl=document.getElementById('bf-'+(firstEmpty?firstEmpty[0]:'business_name'));if(focusEl)setTimeout(()=>focusEl.focus({preventScroll:true}),450);
+ }catch(err){if(err&&err.field)showCreateError(form,err.field,err.message);else{errBox.textContent='No pudimos leer ese enlace ahora mismo. Revisa que sea tu página web o tu enlace de Google Maps e inténtalo de nuevo.';errBox.classList.add('on')}}
+ finally{btn.disabled=false;btn.textContent='Siguiente: revisar mi negocio'}}
+function hybridBack(){$('#bizForm').classList.remove('on');$('#hybridBtn').style.display='';$('#url').focus()}
+function collectProfile(){const p={};let missing=[];
+ for(const f of BIZ_FIELDS){const el=document.getElementById('bf-'+f[0]);const val=el?el.value.trim():'';if(val)p[f[0]]=val;
+  const wrap=el?el.closest('.bizfield'):null;if(wrap)wrap.classList.toggle('invalid',!!(f[3]&&!val));if(f[3]&&!val)missing.push(f);}
+ return{profile:p,missing};}
+
+async function createAgent(e){e.preventDefault();const form=$('#createForm');const box=$('#created');box.textContent='';const errBox=$('#createError');if(errBox){errBox.textContent='';errBox.classList.remove('on')}
+if(!hybridState){hybridNext(e);return}
+const{profile,missing}=collectProfile();const bizErr=$('#bizError');
+if(missing.length){bizErr.textContent='Completa los campos esenciales marcados en rojo: '+missing.map(f=>f[1].toLowerCase()).join(', ')+'. Así tu recepcionista queda bien personalizada.';bizErr.classList.add('on');document.getElementById('bf-'+missing[0][0])?.focus();return}
+bizErr.textContent='';bizErr.classList.remove('on');
+const u=hybridState.url,m=hybridState.email;
 const wrap=$('#createFormWrap'),loader=$('#createLoader'),done=$('#createDone');
 if(!wrap||!m){box.textContent='Creando…';}
 wrap&&wrap.classList.add('fadeout');
@@ -853,14 +932,14 @@ if(wrap)wrap.style.visibility='hidden';
 done.classList.remove('on');loader.classList.add('on');
 let cur=0;clRender(cur);
 const tick=setInterval(()=>{if(cur<CL_STEPS.length-1){cur++;clRender(cur)}},1100);
-try{const r=await fetch('https://panel.xerostudiosolutions.com/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,email:m})});const d=await r.json().catch(()=>({}));if(!r.ok){const er=new Error(d.error||'error');er.field=d.field||'';throw er}
+try{const r=await fetch('https://panel.xerostudiosolutions.com/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,email:m,profile})});const d=await r.json().catch(()=>({}));if(!r.ok){const er=new Error(d.error||'error');er.field=d.field||'';throw er}
 clearInterval(tick);cur=CL_STEPS.length;clRender(cur);$('#clBar').style.width='100%';
 await new Promise(r=>setTimeout(r,650));
 loader.classList.remove('on');
 const phone=d.phone||'+1 754 242 6050';const tel=phone.replace(/[^+\d]/g,'');
 done.innerHTML='<div class="cl-check">'+CL_CHECK+'</div><h3>¡Tu recepcionista ya está creada!</h3><p>Aprendió de tu negocio y ya puede contestar. Llámala ahora para escucharla:</p><a class="cl-phone" href="tel:'+tel+'">'+phone+'</a><p>Te enviamos por email tu <b>usuario y contraseña</b>. Entra a tu panel para ver llamadas, citas y notas.</p><div class="cl-actions"><a class="btn" href="https://xerostudiosolutions.com/ai-voice-agent-panel/" target="_blank" rel="noopener">Entrar a mi panel</a><a class="btn ghost" href="tel:'+tel+'">Llamarla ahora</a></div>';
 done.classList.add('on');
-}catch(err){clearInterval(tick);loader.classList.remove('on');if(wrap){wrap.style.visibility='visible';requestAnimationFrame(()=>wrap.classList.remove('fadeout'))}if(err&&err.field){showCreateError(form,err.field,err.message)}else{box.innerHTML='No se pudo crear ahora mismo. Escríbenos por WhatsApp <b>+1 781 650 7411</b> y te la activamos.'}}}
+}catch(err){clearInterval(tick);loader.classList.remove('on');if(wrap){wrap.style.visibility='visible';requestAnimationFrame(()=>wrap.classList.remove('fadeout'))}if(err&&err.field==='profile'){const be=$('#bizError');be.textContent=err.message;be.classList.add('on')}else if(err&&err.field){showCreateError(form,err.field,err.message)}else{box.innerHTML='No se pudo crear ahora mismo. Escríbenos por WhatsApp <b>+1 781 650 7411</b> y te la activamos.'}}}
 document.querySelectorAll('.card,.step').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
 gsap.from('.hero > *',{y:36,opacity:0,duration:.9,stagger:.1,ease:'power3.out'});
@@ -873,4 +952,4 @@ gsap.fromTo('.cf-fill',{width:'0%'},{width:'100%',duration:1.6,ease:'power2.out'
 </script><script src="/assets/xero-cursor.js?v=5" defer></script><script src="/assets/xero-anim.js?v=5" defer></script><!-- xero-cursor-premium-ai-voice-agent-2026 --><script>/* faq-premium-2026: una respuesta abierta a la vez */
 document.querySelectorAll('#faq .faq-item').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('#faq .faq-item[open]').forEach(function(o){if(o!==d)o.open=false;});}});});
 </script>
-<!-- prueba-50-antiabuso-2026 --></body></html>
+<!-- prueba-50-antiabuso-2026 --><!-- creacion-hibrida-plantilla-2026 --></body></html>
