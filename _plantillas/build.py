@@ -47,12 +47,13 @@ PAGINAS = {
     "voz-gratis/index.html": None,
     "probar-voz-ia/index.html": None,
     "ai-voice-agent/index.html": "ACTIVO_INICIO",
+    "food-truck/index.html": None,
 }
 # Footer compartido solo donde ya estaba marcado (no imponerlo en crear-*)
 SIN_FOOTER_COMPARTIDO = {
     "crear-tienda/index.html", "crear-posters/index.html",
     "crear-agente-voz-gratis/index.html", "herramienta-posters/index.html",
-    "ai-voice-agent/index.html",
+    "ai-voice-agent/index.html", "food-truck/index.html",
 }
 SERVICIOS = {
     "ACTIVO_AGENTE_DE_VOZ", "ACTIVO_AGENTE_DE_CHAT", "ACTIVO_TIENDA_ONLINE",
