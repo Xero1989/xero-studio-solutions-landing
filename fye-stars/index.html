@@ -4,12 +4,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314100c'/%3E%3Cpath d='M50 12l10 24 26 3-19 18 5 26-22-13-22 13 5-26L14 39l26-3z' fill='%23f5b301'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}:root{--ink:#17120c;--cream:#fff8ec;--gold:#f5b301;--red:#c93a22;--mut:#6f6252}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}:root{--ink:#17120c;--cream:#fff8ec;--gold:#f5b301;--red:#c93a22;--mut:#6f6252}
 body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
 h1,h2,h3{font-family:Fraunces,serif}img{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px;text-align:center}
 nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px);background:rgba(20,16,12,.72);color:#fff}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;text-align:left}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px;text-align:left;flex-wrap:wrap}
+.nav-links{display:flex;align-items:center;gap:6px;margin-left:auto}
+.nav-links a{color:#fff8ec;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 14px;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap}
+.nav-links a:hover{background:rgba(245,179,1,.18);color:var(--gold)}
+section,header.hero{scroll-margin-top:84px}
 .logo{font-family:Fraunces,serif;font-weight:900;font-size:24px}.logo b{color:var(--gold)}
 .btn{display:inline-block;background:var(--gold);color:#17120c;font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(245,179,1,.35);transition:transform .25s}
 .btn:hover{transform:translateY(-2px) scale(1.02)}.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);box-shadow:none}
@@ -42,10 +46,11 @@ h2{font-size:clamp(36px,6vw,58px);font-weight:900;margin:12px 0 16px}.lead{color
 footer{background:#100c08;color:#a99a83;padding:44px 0;text-align:center;font-size:14px;line-height:1.8}
 footer .logo{color:#fff}
 .reveal{opacity:0;transform:translateY(36px)}
-@media(max-width:640px){section{padding:70px 0}nav .btn{display:none}}
+@media(max-width:860px){.nav-links{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links{gap:2px}.nav-links a{padding:8px 9px;font-size:13.5px}section,header.hero{scroll-margin-top:124px}}
+@media(max-width:640px){section{padding:70px 0}nav .wrap{gap:10px}.logo{font-size:20px}nav .btn.small{padding:9px 14px;font-size:13px}}
 </style></head><body>
-<nav><div class="wrap"><div class="logo">★ Fye <b>Stars</b></div><a class="btn small" href="https://r-qutjrhlccjvgcyru0f5c.app.clientclub.net/menu">Ordenar online</a></div></nav>
-<header class="hero"><img class="bg" src="__IMG0__" alt="Fye Stars food truck platter">
+<nav><div class="wrap"><div class="logo">★ Fye <b>Stars</b></div><div class="nav-links"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#nosotros">Nosotros</a><a href="#ubicacion">Ubicación</a><a href="#recompensas">Recompensas</a></div><a class="btn small" href="https://r-qutjrhlccjvgcyru0f5c.app.clientclub.net/menu">Ordenar online</a></div></nav>
+<header class="hero" id="inicio"><img class="bg" src="__IMG0__" alt="Fye Stars food truck platter">
 <div class="wrap"><span class="pill hero-anim">Food Truck · Hollywood, Florida</span>
 <h1 class="hero-anim">Sabor que<br>brilla como <span>estrella</span></h1>
 <p class="sub hero-anim">Mofongo, picadera, chimi burger y fritura criolla hecha al momento. Ordena desde tu teléfono y recoge sin hacer fila.</p>
@@ -57,19 +62,19 @@ footer .logo{color:#fff}
 <div class="grid"><article class="card reveal"><img src="__IMG1__" alt="Picadera / Fritura" loading="lazy"><div class="card-b"><div class="row"><h3>Picadera / Fritura</h3><span class="price">$22</span></div><p>El surtido de la casa para compartir: fritura criolla, tostones y queso frito.</p></div></article><article class="card reveal"><img src="__IMG1__" alt="Mofongo" loading="lazy"><div class="card-b"><div class="row"><h3>Mofongo</h3><span class="price">$22</span></div><p>Plátano majado al pilón con ajo, a tu estilo. Sabor boricua de verdad.</p></div></article><article class="card reveal"><img src="__IMG2__" alt="Chimi Burger con Papas" loading="lazy"><div class="card-b"><div class="row"><h3>Chimi Burger con Papas</h3><span class="price">$17</span></div><p>El chimi dominicano clásico, jugoso y con papas fritas.</p></div></article><article class="card reveal"><img src="__IMG3__" alt="Quesadilla" loading="lazy"><div class="card-b"><div class="row"><h3>Quesadilla</h3><span class="price">$17</span></div><p>Queso derretido a la plancha, dorada y bien rellena.</p></div></article><article class="card reveal"><img src="__IMG3__" alt="Hibachi Fye Rice" loading="lazy"><div class="card-b"><div class="row"><h3>Hibachi Fye Rice</h3><span class="price">$20</span></div><p>Arroz estilo hibachi con el toque Fye de la casa.</p></div></article><article class="card reveal"><img src="__IMG2__" alt="Breaded Wings con Papas" loading="lazy"><div class="card-b"><div class="row"><h3>Breaded Wings con Papas</h3><span class="price">$16</span></div><p>Alitas empanadas crujientes con papas fritas.</p></div></article><article class="card reveal"><img src="__IMG1__" alt="Tostones Rellenos" loading="lazy"><div class="card-b"><div class="row"><h3>Tostones Rellenos</h3><span class="price">$20</span></div><p>Tostones rellenos, crujientes por fuera, suaves por dentro.</p></div></article><article class="card reveal"><img src="__IMG3__" alt="Loaded Fries" loading="lazy"><div class="card-b"><div class="row"><h3>Loaded Fries</h3><span class="price">$19</span></div><p>Papas cargadas con queso y todo lo bueno encima.</p></div></article></div>
 <div style="margin-top:44px" class="reveal"><a class="btn" href="https://r-qutjrhlccjvgcyru0f5c.app.clientclub.net/menu">Ordenar online →</a></div></div></section>
 
-<section class="dark"><div class="wrap"><div class="kicker reveal">About us · Nuestra historia</div>
+<section class="dark" id="nosotros"><div class="wrap"><div class="kicker reveal">About us · Nuestra historia</div>
 <h2 class="reveal">Un food truck, una familia,<br>un sabor inolvidable</h2>
 <p class="lead reveal">Fye Stars nació en las noches de Hollywood, Florida, sirviendo la comida que nos crió: el mofongo al pilón, la picadera para compartir y el chimi de esquina. Cada plato sale caliente, generoso y con sazón de verdad — por eso nuestros clientes nos dan 5 estrellas.</p>
 <img class="about-img reveal" src="__IMG2__" alt="Chimi burger y wings de Fye Stars" loading="lazy"></div></section>
 
-<section><div class="wrap"><div class="kicker reveal">Visítanos</div><h2 class="reveal">Dónde y cuándo</h2>
+<section id="ubicacion"><div class="wrap"><div class="kicker reveal">Visítanos</div><h2 class="reveal">Dónde y cuándo</h2>
 <div class="info">
 <div class="box reveal"><h3>📍 Ubicación</h3><p>4631 Hollywood Blvd<br>Hollywood, FL 33021</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&query=Fye+Stars+food+truck+4631+Hollywood+Blvd+Hollywood+FL+33021">Cómo llegar →</a></p></div>
 <div class="box reveal"><h3>🕐 Horario</h3><ul><li><span>Lunes</span><b>Cerrado</b></li><li><span>Martes y Miércoles</span><b>5:00–11:00 PM</b></li><li><span>Viernes y Sábado</span><b>5:00 PM–12:00 AM</b></li><li><span>Domingo</span><b>5:00–11:00 PM</b></li></ul></div>
 <div class="box reveal"><h3>📞 Contacto</h3><p><a href="tel:+13058577571">(305) 857-7571</a></p><p style="margin-top:10px">Catering y eventos: llámanos y llevamos el sabor Fye a tu fiesta.</p></div>
 </div></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="loyal reveal"><div class="kicker">Fye Stars Rewards</div>
+<section id="recompensas" style="padding-top:0"><div class="wrap"><div class="loyal reveal"><div class="kicker">Fye Stars Rewards</div>
 <h2>Gana puntos en cada visita</h2><p class="lead">Únete gratis al programa de recompensas, guarda tu pase en Apple o Google Wallet y acumula puntos cada vez que ordenas.</p>
 <div style="margin-top:30px"><a class="btn" href="https://qutjrhlccjvgcyru0f5c.app.clientclub.net/loyalty/signup/29D3BUCE">Unirme gratis →</a></div></div></div></section>
 
@@ -84,5 +89,5 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.fromTo('.hero-anim',{y:44,opacity:0},{y:0,opacity:1,duration:1.05,stagger:.14,ease:'power3.out',delay:.15});
 gsap.to('.hero .bg',{scale:1.12,yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 document.querySelectorAll('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-70})}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:window.innerWidth<=860?-124:-84})}));
 </script><script src="/assets/xero-cursor.js?v=4" defer></script><!-- xero-cursor-uniforme-2026 --></body></html>
