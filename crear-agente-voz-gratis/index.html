@@ -563,7 +563,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <label>Servicios que ofreces<textarea id="servicios" name="servicios" rows="3" placeholder="Cortes, barba, color…"></textarea></label>
     <label>Plan que quieres probar *
-     <select id="plan" name="plan"><option>Servicio Esencial $197</option><option selected>Servicio Crecimiento $297</option><option>Servicio Completo $497</option></select></label>
+     <select id="plan" name="plan"><option>Servicio Esencial $197</option><option selected>Servicio Crecimiento $297</option><option>Servicio Completo $397</option></select></label>
     <input type="text" id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="light" style="margin:14px 0 4px"></div>
     <button type="submit" class="btn" id="btnCrear">Crear mi agente gratis — 7 días gratis</button>
@@ -608,7 +608,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <h2>Preguntas frecuentes</h2>
  <div class="faq-grid">
   <div class="faq-item"><h3>¿Qué pasa después de enviar el formulario?</h3><p>Configuramos tu agente con los datos de tu negocio y te enviamos a tu correo tu número de prueba y tus datos de acceso para que lo llames y lo pruebes.</p></div>
-  <div class="faq-item"><h3>¿Cuánto cuesta?</h3><p>La prueba es <b>7 días completamente gratis</b>, con instalación gratis y CRM incluido con app móvil. Después: Esencial $197/mes, Crecimiento $297/mes o Completo $497/mes. Si no te gusta en la prueba, no pagas nada y se apaga.</p></div>
+  <div class="faq-item"><h3>¿Cuánto cuesta?</h3><p>La prueba es <b>7 días completamente gratis</b>, con instalación gratis y CRM incluido con app móvil. Después: Esencial $197/mes, Crecimiento $297/mes o Completo $397/mes. Si no te gusta en la prueba, no pagas nada y se apaga.</p></div>
   <div class="faq-item"><h3>¿En qué idiomas contesta?</h3><p>Detecta el idioma del cliente y responde en ese idioma, automático.</p></div>
   <div class="faq-item"><h3>¿Puedo probarlo más de una vez?</h3><p>Un correo = una prueba gratis. Si ya la usaste, escríbenos por WhatsApp al <a href="https://wa.me/17816507411">+1 781 650 7411</a> y te ayudamos.</p></div>
  </div>
@@ -670,7 +670,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .then(function(r){return r.json();}).then(function(j){
    var d=(j&&j.data)||{};
    if(d.error||d.duplicado){out.innerHTML='<h3>'+(d.mensaje||d.error)+'</h3><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+encodeURIComponent(msg)+'">Escríbenos por WhatsApp</a>';}
-   else{var p=v('plan'),mins=d.minutosPrueba||(p.indexOf('497')>-1?210:(p.indexOf('297')>-1?140:70));
+   else{var p=v('plan'),mins=d.minutosPrueba||(p.indexOf('397')>-1?210:(p.indexOf('297')>-1?140:70));
     out.innerHTML='<h3>Recibimos tu solicitud ✅</h3><p>'+(d.mensaje||'Tu agente se está configurando.')+'</p><p>Plan: <strong>'+(d.plan||p)+'</strong> · '+mins+' minutos gratis en tu prueba de 7 días.</p><p><b>Revisa tu correo:</b> te enviamos los datos de tu agente ya configurado — tu número de prueba y tu acceso — para que lo pruebes.</p>';
     if(window.gtag)gtag('event','generate_lead',{form:'crear-agente-voz-gratis'});}
    btn.disabled=false;btn.textContent='Crear mi agente gratis — 7 días gratis';out.scrollIntoView({behavior:'smooth',block:'center'});

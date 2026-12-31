@@ -770,9 +770,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <ul><li>Agente de voz que atiende y agenda citas</li><li>600 minutos incluidos · minuto extra $0.30</li><li>CRM incluido con app de celular</li><li>7 días gratis · instalación gratis</li><li>Soporte prioritario incluido</li></ul>
 <button onclick="elegir('Servicio Crecimiento $297/mes')">Crear con Crecimiento</button></div>
 
-<div class="plan"><h3>Servicio Completo</h3><div class="price">$497<small>/mes</small></div><div class="mins">1,000 minutos incluidos</div>
+<div class="plan"><h3>Servicio Completo</h3><div class="price">$397<small>/mes</small></div><div class="mins">1,000 minutos incluidos</div>
 <ul><li>Agente de voz que atiende y agenda citas</li><li>1,000 minutos incluidos · minuto extra $0.20</li><li>CRM incluido con app de celular</li><li>7 días gratis · instalación gratis</li><li>Soporte prioritario incluido</li></ul>
-<button onclick="elegir('Servicio Completo $497/mes')">Crear con Completo</button></div>
+<button onclick="elegir('Servicio Completo $397/mes')">Crear con Completo</button></div>
 </div>
 <p class="note">La prueba de 7 días incluye minutos de prueba limitados. Si no te gusta, no pagas nada y se apaga. El cobro se hace por WhatsApp con factura, sin pagos escondidos.</p>
 </section>
@@ -794,7 +794,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><label for="web">URL de tu página web o de tu perfil de Google Maps *</label><input id="web" type="url" required placeholder="https://…"></div>
 <div class="grid2">
 <div><label for="email">Email *</label><input id="email" type="email" required placeholder="tunegocio@email.com"></div>
-<div><label for="plan">Plan elegido *</label><select id="plan" required><option>Servicio Esencial $197/mes</option><option selected>Servicio Crecimiento $297/mes</option><option>Servicio Completo $497/mes</option></select></div>
+<div><label for="plan">Plan elegido *</label><select id="plan" required><option>Servicio Esencial $197/mes</option><option selected>Servicio Crecimiento $297/mes</option><option>Servicio Completo $397/mes</option></select></div>
 </div>
 <input id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAG-YdjWhmTBJ4Hjz" data-theme="dark" style="margin:18px 0 4px"></div>
@@ -891,7 +891,7 @@ document.getElementById('formCrear').addEventListener('submit',function(e){
  .then(r=>r.json()).then(j=>{
   const d=(j&&j.data)||{};
   if(d.error||d.duplicado){out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">'+(d.mensaje||d.error)+'</h3><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Escríbenos por WhatsApp</a></div>';}
-  else{const planSel=v('plan'),planMostrar=d.plan||planSel,minutosMostrar=d.minutosPrueba||(planSel.includes('497')?210:(planSel.includes('297')?140:70));out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:26px">Recibimos tu solicitud ✅</h3><p>'+(d.mensaje||'Te vamos a contactar pronto cuando tu agente esté listo para darte tus credenciales.')+'</p><p>Plan: <strong>'+planMostrar+'</strong> · '+minutosMostrar+' minutos gratis en tu prueba de 7 días.</p><p class="note">Revisa tu correo: te contactamos pronto con tu número de prueba y tus credenciales cuando tu agente esté listo.</p></div>';}
+  else{const planSel=v('plan'),planMostrar=d.plan||planSel,minutosMostrar=d.minutosPrueba||(planSel.includes('397')?210:(planSel.includes('297')?140:70));out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:26px">Recibimos tu solicitud ✅</h3><p>'+(d.mensaje||'Te vamos a contactar pronto cuando tu agente esté listo para darte tus credenciales.')+'</p><p>Plan: <strong>'+planMostrar+'</strong> · '+minutosMostrar+' minutos gratis en tu prueba de 7 días.</p><p class="note">Revisa tu correo: te contactamos pronto con tu número de prueba y tus credenciales cuando tu agente esté listo.</p></div>';}
   btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';out.scrollIntoView({behavior:'smooth',block:'center'});
  }).catch(()=>{out.innerHTML='<div style="text-align:center"><h3 style="color:#fff;font-size:24px">No pudimos crear tu agente ahora</h3><p>Envíanos tus datos por WhatsApp con un toque y te activamos la prueba.</p><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/17816507411?text='+msg+'">Enviar por WhatsApp y activar mi prueba</a></div>';btn.disabled=false;btn.textContent='Crear mi agente · 7 días gratis';});
 });
