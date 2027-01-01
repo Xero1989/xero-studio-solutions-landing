@@ -443,6 +443,22 @@ html body #siteHeader .mobile-menu .mm-sub a:active{background:#eff6ff!important
 #siteHeader .header-actions .lang-btn:hover,#siteHeader .header-actions .lang-btn.open{background:#dbeafe!important;color:#10101c!important}
 @media(max-width:1240px){#siteHeader .menu-group{display:none}#siteHeader .header-actions{margin-left:auto}}
 @media(max-width:560px){#siteHeader .header-actions{gap:8px}#siteHeader .header-actions .lang-btn{padding:8px 10px}}
+
+/* submenu-fix-v3-2026: Jorge 2026-12-31 — sin animación de entrada que recorte títulos,
+   panel con aire bajo la barra, encabezado/píldora completos, legibilidad forzada */
+#siteHeader .topbar{overflow:visible!important}
+html body #siteHeader .drop-panel{top:calc(100% + 24px)!important;z-index:96!important;width:min(720px,94vw)!important;max-height:calc(100svh - 124px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:16px!important;gap:8px!important;grid-auto-rows:auto!important}
+#siteHeader .dropdown::after{height:30px!important}
+#siteHeader .drop-head{padding:10px 10px 14px!important;margin-bottom:2px!important;min-height:44px;box-sizing:border-box}
+#siteHeader .drop-head b{line-height:1.5!important;opacity:1!important;visibility:visible!important}
+#siteHeader .drop-head span{line-height:1.45!important;opacity:1!important;visibility:visible!important;flex:none}
+html body #siteHeader .drop-panel a{animation:none!important;opacity:1!important;visibility:visible!important;min-height:74px;box-sizing:border-box}
+html body #siteHeader .drop-panel a>span:nth-child(2){min-width:0;flex:1 1 auto}
+html body #siteHeader .drop-panel a b{display:block!important;opacity:1!important;visibility:visible!important;line-height:1.35!important;color:#0f172a!important}
+html body #siteHeader .drop-panel a>span:nth-child(2)>span{display:block!important;opacity:1!important;visibility:visible!important}
+html body #siteHeader .drop-panel a.active b{color:#fff!important}
+html body #siteHeader .drop-panel a.active>span:nth-child(2)>span{color:#dbeafe!important}
+html body #siteHeader .mobile-menu .mm-sub a b,html body #siteHeader .mobile-menu .mm-sub a small{opacity:1!important;visibility:visible!important}
 </style>
 <header id="siteHeader">
   <div class="wrap">
