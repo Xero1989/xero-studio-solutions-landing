@@ -876,7 +876,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <a class="callbtn" href="tel:+17542426050"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.8.7A2 2 0 0 1 22 16.92z"/></svg> Llamar gratis al +1 754 242 6050</a>
 <p class="micro">10 minutos de prueba gratis por número · Sin formulario ni registro</p></div>
 </div></div>
-<section class="createhero" id="creala"><div class="create-intro"><span class="stepnum">Paso 2 · Créala</span><h2>Crea tu propia recepcionista</h2><p>Deja la página web de tu negocio o el enlace de Google Maps de tu negocio, y tu email. Con eso aprende tus servicios y recibes tu acceso al panel con calendario, llamadas y notas.</p><div class="feats"><span class="feat"><svg
+<!-- formulario-viejo-oculto-2027: Jorge 2027-01-01, solo se ve el de 5 pasos; codigo conservado por si hay que volver -->
+<section class="createhero" id="creala" style="display:none" aria-hidden="true"><div class="create-intro"><span class="stepnum">Paso 2 · Créala</span><h2>Crea tu propia recepcionista</h2><p>Deja la página web de tu negocio o el enlace de Google Maps de tu negocio, y tu email. Con eso aprende tus servicios y recibes tu acceso al panel con calendario, llamadas y notas.</p><div class="feats"><span class="feat"><svg
   class="lucide lucide-gift"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -1032,7 +1033,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <span class="vc-kicker"><i data-lucide="wand-sparkles"></i>Configuración desde el escaneo de tu página</span>
 <h2>Configura tu recepcionista<br>en 5 pasos</h2>
 <p class="sub">Tu enlace, tu negocio, saludo y comportamiento, notificaciones y prueba. Paso a paso, sin complicaciones.</p>
-<span class="vc-note">Formulario nuevo en prueba: todavía no crea tu recepcionista. Para crearla hoy usa el formulario de arriba.</span>
+<span class="vc-note">50 minutos de prueba gratis · 7 días gratis · Sin compromiso: si no te gusta, no pagas nada. Una prueba por negocio.</span>
 </div>
 <div class="vc-steps" id="vcSteps" role="tablist" aria-label="Progreso de configuración"></div>
 <div class="vc-card">
@@ -1132,8 +1133,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="vc-help" style="margin-top:16px">Te guiamos para activar el desvío con tu compañía telefónica. Conservas tu número de siempre, sin portabilidad.</p>
 <div class="vc-row" style="margin-top:8px">
 <a class="vc-preview" href="tel:+17542426050" style="padding:15px 26px;text-decoration:none"><i data-lucide="phone-call"></i>Llamar a la demo +1 754 242 6050</a>
-<a class="vc-preview" href="#creala" style="padding:15px 26px;text-decoration:none"><i data-lucide="sparkles"></i>Crear la mía con el formulario de arriba</a>
+<button type="button" class="vc-preview" id="vcCreateBtn" style="padding:15px 26px"><i data-lucide="sparkles"></i>Crear mi recepcionista</button>
 </div>
+<div class="vc-done" id="vcDone" aria-live="polite" style="display:none;margin-top:18px"></div>
 </div>
 <p class="vc-err" id="vcErr" role="alert"></p>
 </div>
@@ -1184,13 +1186,13 @@ function show(n){
   document.getElementById('vcStepSmall').textContent='Paso '+n;
   document.getElementById('vcTitle').textContent=titles[n-1];
   document.getElementById('vcBack').hidden=n===1;
-  document.getElementById('vcNext').textContent=n===5?'Volver a empezar':'Siguiente →';
+  document.getElementById('vcNext').textContent=n===5?'Crear mi recepcionista':'Siguiente →';
   document.getElementById('vcErr').classList.remove('on');
   if(n===5)summary();
 }
 function err(msg){var e=document.getElementById('vcErr');e.textContent=msg;e.classList.add('on');}
 function next(){
-  if(step===5){show(1);return;}
+  if(step===5){createVc();return;}
   if(step===1){var u=document.getElementById('vcScanUrl');if(u.value.trim()){document.getElementById('vcScanBtn').click();}else{show(2);}return;}
   if(step===3&&!document.getElementById('vcGreeting').value.trim()){err('Escribe el mensaje de bienvenida que escuchará quien llame.');return;}
   if(step===2){
@@ -1201,7 +1203,7 @@ function next(){
   }
   if(step===4){
     var em=document.getElementById('vcEmail').value.trim(),ph=document.getElementById('vcPhone').value.trim();
-    if(!em&&!ph){err('Deja un correo o un teléfono para recibir tus clientes potenciales.');return;}
+    if(!em){err('Deja tu correo: ahí recibes tu usuario y contraseña del panel.');document.getElementById('vcEmail').focus();return;}
     if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err('Revisa el correo: no parece válido.');return;}
     var trf=document.getElementById('vcTransfer'),trd=trf.value.replace(/\D/g,'');
     trf.classList.toggle('vc-invalid',!!trf.value.trim()&&trd.length<10);
@@ -1282,6 +1284,57 @@ btn.addEventListener('click',function(){
   .finally(function(){btn.disabled=false;btn.innerHTML='<i data-lucide="scan-search"></i>Leer mi web';if(window.lucide)lucide.createIcons();});
 });
 })();
+
+/* configura-5-pasos-crea-2027: el formulario de 5 pasos crea de verdad via /api/register */
+var vcCreating=false;
+function vcVal(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function createVc(){
+  if(vcCreating)return;
+  var email=vcVal('vcEmail');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err('Deja un correo válido en el paso 4: ahí recibes tu acceso al panel.');show(4);return;}
+  var name=vcVal('vcBizName'),type=vcVal('vcBizType'),hours=vcVal('vcBizHours'),svc=vcVal('vcBizServices');
+  if(!name||!type||!hours||!svc){err('Completa en el paso 2: nombre, tipo de negocio, horario y servicios. Así tu recepcionista queda bien personalizada.');show(2);return;}
+  var url=vcVal('vcScanUrl');if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
+  var collect=chips('collect').filter(function(c){return appt||c!=='Día y hora preferidos';});
+  var offered=chips('services').filter(function(c){return appt||c!=='Agendar citas';});
+  var forward=(document.querySelector('input[name="vcForward"]:checked')||{}).value||'todas';
+  var profile={
+    business_name:name,business_type:type,hours:hours,services:svc,
+    greeting:vcVal('vcGreeting'),
+    phone:vcVal('vcPhone'),business_email:email,
+    booking:appt?('Agenda citas de '+document.getElementById('vcApptDuration').value+(vcVal('vcApptHours')?', horario para citas: '+vcVal('vcApptHours'):'')+'. Recoger nombre, telefono, servicio y dia/hora preferida; recapitular y esperar el si antes de confirmar.'):'No agenda citas: solo toma el recado completo y lo pasa al negocio.',
+    collect_data:collect.join(', '),
+    offered_actions:offered.join(', '),
+    rules:chips('rules').join(', '),
+    forward_mode:forward==='perdidas'?'Desviar solo las llamadas perdidas':'Desviar todas las llamadas',
+    timezone:vcTzAuto,
+    extra_notes:'Datos que debe recoger en cada llamada, uno a la vez y sin volver a pedir los ya dados: '+collect.join(', ')+'. Acciones que ofrece: '+offered.join(', ')+'. Reglas del dueno: '+(chips('rules').join(', ')||'ninguna extra')+'.'
+  };
+  var payload={url:url,email:email,profile:profile,transfer_phone:vcVal('vcTransfer'),transfer_when:'todos'};
+  vcCreating=true;
+  var btns=[document.getElementById('vcNext'),document.getElementById('vcCreateBtn')];
+  btns.forEach(function(b){if(b){b.disabled=true;b.textContent='Creando tu recepcionista…';}});
+  var done=document.getElementById('vcDone');done.style.display='block';
+  done.innerHTML='<p class="vc-help" style="font-size:16px"><span class="vc-spin"></span>Creando tu recepcionista y asignando su número de prueba…</p>';
+  fetch('https://panel.xerostudiosolutions.com/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(d.error||'No pudimos crearla ahora mismo.');return d;});})
+  .then(function(d){
+    var phone=d.phone||'';
+    done.innerHTML='<h3 style="margin:6px 0">¡Tu recepcionista ya está creada!</h3>'
+      +(phone?'<p class="vc-help" style="font-size:16px">Su número de prueba es <a href="tel:'+phone.replace(/[^+\d]/g,'')+'" style="font-weight:800;font-size:22px">'+phone+'</a>. Llámala para escucharla.</p>':'<p class="vc-help" style="font-size:16px">Estamos asignando su número de prueba y te avisamos por correo en cuanto esté listo.</p>')
+      +'<p class="vc-help" style="font-size:16px">Te enviamos tu usuario y contraseña a <b>'+email+'</b>. Entra a tu panel, registra tu tarjeta sin costo para activar tus 50 minutos de prueba y revisa llamadas, citas y notas.</p>'
+      +'<div class="vc-row" style="margin-top:8px"><a class="vc-preview" href="https://xerostudiosolutions.com/ai-voice-agent-panel/" style="padding:15px 26px;text-decoration:none">Entrar a mi panel</a></div>';
+    btns.forEach(function(b){if(b)b.style.display='none';});
+    done.scrollIntoView({behavior:'smooth',block:'center'});
+  })
+  .catch(function(e){
+    done.style.display='none';
+    err((e&&e.message?e.message:'No pudimos crearla ahora mismo.')+' Si sigue fallando, escríbenos por WhatsApp al +1 781 650 7411.');
+    btns.forEach(function(b){if(b){b.disabled=false;b.textContent='Crear mi recepcionista';}});
+  })
+  .finally(function(){vcCreating=false;});
+}
+document.getElementById('vcCreateBtn').addEventListener('click',createVc);
 show(1);
 })();
 </script>
@@ -1308,14 +1361,14 @@ show(1);
 </div><div class="panel-cta"><div><b>¿Ya creaste tu recepcionista?</b><span>Entra a tu panel y revisa tus llamadas, contactos y citas.</span></div><a href="https://xerostudiosolutions.com/ai-voice-agent-panel/">Entrar a mi panel <svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></section>
 <section id="planes"><h2>Planes claros, sin sorpresas</h2><p class="sub">Empieza con Entrada o elige un plan profesional con agenda de citas, CRM incluido con app móvil, 7 días gratis e instalación gratis.</p>
 <div class="plan-group"><span>Para empezar</span></div>
-<article class="plan-entrada"><div><h3>Entrada</h3><div class="price">$47<small>/mes</small></div><p class="tagline">Tu recepcionista sin complicaciones</p></div><ul class="plan-feats"><li>100 minutos al mes</li><li>Multilenguaje 24/7</li><li>Contesta y toma tus mensajes</li><li>Desvía tus llamadas cuando no puedas contestar</li></ul><a class="btn ghost" href="#creala">Crear la mía</a></article>
+<article class="plan-entrada"><div><h3>Entrada</h3><div class="price">$47<small>/mes</small></div><p class="tagline">Tu recepcionista sin complicaciones</p></div><ul class="plan-feats"><li>100 minutos al mes</li><li>Multilenguaje 24/7</li><li>Contesta y toma tus mensajes</li><li>Desvía tus llamadas cuando no puedas contestar</li></ul><a class="btn ghost" href="#configura-5-pasos">Crear la mía</a></article>
 <div class="plan-group"><span>Planes profesionales</span></div>
 <div class="plans-pro">
-<article class="plan-card"><h3>Esencial</h3><div class="price">$197<small>/mes</small></div><span class="plan-min">300 minutos al mes · extra $0.40/min</span><ul><li>Contesta y agenda citas</li><li>Personalización de tu recepcionista</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>Soporte en 24 h laborables</li><li>7 días gratis · instalación gratis</li></ul><a class="btn ghost" href="#creala">Crear la mía</a></article>
-<article class="plan-card hot"><span class="tag">Recomendado</span><h3>Crecimiento</h3><div class="price">$297<small>/mes</small></div><span class="plan-min">600 minutos al mes · extra $0.30/min</span><ul><li>Contesta y agenda citas</li><li>Personalización de tu recepcionista</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>Soporte prioritario</li><li>7 días gratis · instalación gratis</li></ul><a class="btn" href="#creala">Crear la mía</a></article>
-<article class="plan-card"><h3>Completo</h3><div class="price">$397<small>/mes</small></div><span class="plan-min">1,000 minutos al mes · extra $0.20/min</span><ul><li>Contesta y agenda citas</li><li>Personalización de tu recepcionista</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>Soporte prioritario</li><li>7 días gratis · instalación gratis</li></ul><a class="btn ghost" href="#creala">Crear la mía</a></article>
+<article class="plan-card"><h3>Esencial</h3><div class="price">$197<small>/mes</small></div><span class="plan-min">300 minutos al mes · extra $0.40/min</span><ul><li>Contesta y agenda citas</li><li>Personalización de tu recepcionista</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>Soporte en 24 h laborables</li><li>7 días gratis · instalación gratis</li></ul><a class="btn ghost" href="#configura-5-pasos">Crear la mía</a></article>
+<article class="plan-card hot"><span class="tag">Recomendado</span><h3>Crecimiento</h3><div class="price">$297<small>/mes</small></div><span class="plan-min">600 minutos al mes · extra $0.30/min</span><ul><li>Contesta y agenda citas</li><li>Personalización de tu recepcionista</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>Soporte prioritario</li><li>7 días gratis · instalación gratis</li></ul><a class="btn" href="#configura-5-pasos">Crear la mía</a></article>
+<article class="plan-card"><h3>Completo</h3><div class="price">$397<small>/mes</small></div><span class="plan-min">1,000 minutos al mes · extra $0.20/min</span><ul><li>Contesta y agenda citas</li><li>Personalización de tu recepcionista</li><li>Multilenguaje 24/7</li><li>CRM incluido con app móvil</li><li>Soporte prioritario</li><li>7 días gratis · instalación gratis</li></ul><a class="btn ghost" href="#configura-5-pasos">Crear la mía</a></article>
 </div><p class="plan-note">Sin permanencia: si no te gusta en la prueba de los planes profesionales, no pagas nada y se apaga.</p></section>
-<section id="garantia"><div class="garantia-banner"><div class="g-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h2>7 días gratis, sin compromiso</h2><p>En los planes profesionales pruebas tu recepcionista con calma: si no te gusta en la prueba, no pagas nada y se apaga.</p><div class="g-chips"><span>✓ Instalación gratis</span><span>✓ CRM incluido con app móvil</span><span>✓ Sin permanencia</span></div><a class="btn" href="#creala">Crear mi recepcionista</a></div></section>
+<section id="garantia"><div class="garantia-banner"><div class="g-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h2>7 días gratis, sin compromiso</h2><p>En los planes profesionales pruebas tu recepcionista con calma: si no te gusta en la prueba, no pagas nada y se apaga.</p><div class="g-chips"><span>✓ Instalación gratis</span><span>✓ CRM incluido con app móvil</span><span>✓ Sin permanencia</span></div><a class="btn" href="#configura-5-pasos">Crear mi recepcionista</a></div></section>
 <section id="faq" class="faq-premium"><div class="faq-layout"><div class="faq-intro"><span class="stepnum"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Preguntas frecuentes</span><h2>Preguntas<br>frecuentes</h2><p class="faq-sub">Lo que más nos preguntan antes de crear su recepcionista.</p><div class="faq-help"><h3>¿Te queda otra duda?</h3><p>Escríbenos y te respondemos directamente, sin vueltas.</p><a class="faq-wa" href="https://wa.me/17816507411" target="_blank" rel="noopener"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp +1 781 650 7411</a></div></div><div class="faq-list">
 <details class="faq-item" open><summary><span class="faq-ico"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="faq-q"><small>01</small>¿La llamada de prueba es gratis?</span><span class="faq-plus"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary><div class="faq-a"><p>Sí. Llama al +1 754 242 6050, dile qué negocio tienes y escucha cómo contestaría tu recepcionista. Sin formulario ni registro.</p></div></details>
 <details class="faq-item"><summary><span class="faq-ico"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><span class="faq-q"><small>02</small>¿Tengo que cambiar mi número de teléfono?</span><span class="faq-plus"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary><div class="faq-a"><p>No. Mantienes tu número de siempre y desvías las llamadas a tu recepcionista cuando no puedas contestar.</p></div></details>
@@ -1326,7 +1379,7 @@ show(1);
 </div></div></section>
 <section><div class="finalcta"><h2>Escúchala ahora mismo</h2><p>Un minuto de llamada vale más que mil explicaciones. Cuéntale tu negocio y oye a tu futura recepcionista.</p><a class="callbtn" href="tel:+17542426050">Llamar gratis al +1 754 242 6050</a></div></section>
 </div>
-<footer><b>Xero Studio Solutions</b> · Tu recepcionista IA<br><a href="#pruebala">Pruébala gratis</a> · <a href="#creala">Créala</a> · <a href="#planes">Planes</a> · <a href="#faq">Preguntas frecuentes</a><br>WhatsApp +1 781 650 7411 · agency@xerostudiosolutions.com</footer>
+<footer><b>Xero Studio Solutions</b> · Tu recepcionista IA<br><a href="#pruebala">Pruébala gratis</a> · <a href="#configura-5-pasos">Créala</a> · <a href="#planes">Planes</a> · <a href="#faq">Preguntas frecuentes</a><br>WhatsApp +1 781 650 7411 · agency@xerostudiosolutions.com</footer>
 </main>
 
 <main id="panel" class="wrap">
