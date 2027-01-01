@@ -1034,7 +1034,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <label class="vc-label" for="vcBizHours" style="font-size:15px">Horario</label>
 <input class="vc-input" id="vcBizHours" placeholder="Ej.: martes a domingo, 5:00 PM – 11:00 PM">
-<label class="vc-label" for="vcBizServices" style="font-size:15px">Servicios o menú con precios *</label>
+<label class="vc-label" for="vcBizServices" style="font-size:15px">Servicios o menú con precios <span style="font-weight:500;color:#7a8aa5">(opcional)</span></label>
 <textarea class="vc-textarea" id="vcBizServices" placeholder="Ej.: hamburguesa clásica $12.99, tacos de pollo (3) $11.99, papas fritas $4.99"></textarea>
 <label class="vc-label">¿Qué debe recoger en cada llamada?</label>
 <p class="vc-help">Elige los datos que tu recepcionista debe capturar siempre. El número de quien llama se recoge automáticamente. Deja al menos uno.</p>
@@ -1164,10 +1164,9 @@ function next(){
   if(step===5){show(1);return;}
   if(step===1&&!document.getElementById('vcGreeting').value.trim()){err('Escribe el mensaje de bienvenida que escuchará quien llame.');return;}
   if(step===2){
-    var bn=document.getElementById('vcBizName'),bs=document.getElementById('vcBizServices');
-    bn.classList.toggle('vc-invalid',!bn.value.trim());bs.classList.toggle('vc-invalid',!bs.value.trim());
+    var bn=document.getElementById('vcBizName');
+    bn.classList.toggle('vc-invalid',!bn.value.trim());
     if(!bn.value.trim()){err('Escribe el nombre de tu negocio.');bn.focus();return;}
-    if(!bs.value.trim()){err('Escribe tus servicios o tu menú con precios.');bs.focus();return;}
     if(chips('collect').length<2){err('Deja al menos un dato para recoger, además del número de quien llama.');return;}
   }
   if(step===4){
