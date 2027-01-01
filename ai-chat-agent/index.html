@@ -874,6 +874,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="mut" id="demoMsg" role="status"></p>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div><span>7 días gratis</span><span>Instalación gratis</span><span>Multilenguaje 24/7</span><span>200 mensajes de prueba</span><span>Recoge datos de cada cliente</span><span>Solicitudes de cita</span><span>Panel con conversaciones</span><span>Ajustes ilimitados</span><span>Web, Facebook, Instagram y WhatsApp</span><span>Sin compromiso: si no te gusta, no pagas</span><span>7 días gratis</span><span>Instalación gratis</span><span>Multilenguaje 24/7</span><span>200 mensajes de prueba</span><span>Recoge datos de cada cliente</span><span>Solicitudes de cita</span><span>Panel con conversaciones</span><span>Ajustes ilimitados</span><span>Web, Facebook, Instagram y WhatsApp</span><span>Sin compromiso: si no te gusta, no pagas</span></div></div>
+
+<section class="wrap" id="como-funciona">
+  <h2>Así de simple funciona</h2>
+  <p class="sub">Tres pasos y tu negocio empieza a responder por chat.</p>
+  <div class="bento" style="grid-template-columns:repeat(3,1fr)">
+    <article class="card"><span class="stepnum">1 · Pruébalo</span><h3>Habla con la demo</h3><p class="mut">Escríbele arriba como lo haría un cliente tuyo y mira cómo responde, sin registro.</p></article>
+    <article class="card"><span class="stepnum">2 · Créalo</span><h3>Pega la URL de tu negocio</h3><p class="mut">Leemos tu web, prellenamos tus servicios, precios y horario, y tú revisas en 5 pasos.</p></article>
+    <article class="card"><span class="stepnum">3 · Actívalo</span><h3>7 días gratis en tu panel</h3><p class="mut">Registras tu tarjeta sin costo, pegas una línea de código en tu web y tu agente atiende 24/7.</p></article>
+  </div>
+</section>
 
 <section class="wrap" id="creala">
   <h2>Configura tu agente de chat en 5 pasos</h2>
@@ -936,6 +947,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 </section>
 
+<section class="wrap" id="panel">
+  <h2>Tu panel, todo en un sitio</h2>
+  <p class="sub">El mismo panel de tu recepcionista de voz: ves cada conversación y ajustas lo que responde tu agente cuando quieras.</p>
+  <div class="bento" style="grid-template-columns:repeat(3,1fr)">
+    <article class="card"><h3>Conversaciones</h3><p class="mut">Cada chat con tus clientes, con su nombre, teléfono y motivo.</p></article>
+    <article class="card"><h3>Contactos y oportunidades</h3><p class="mut">Cada cliente que escribe queda guardado para que le des seguimiento.</p></article>
+    <article class="card"><h3>Solicitudes de cita</h3><p class="mut">Nombre, teléfono, servicio y fecha preferida, listos para confirmar.</p></article>
+    <article class="card"><h3>Probar y configurar</h3><p class="mut">Chatea con tu agente en el panel y aplica ajustes ilimitados al momento.</p></article>
+    <article class="card"><h3>Código para tu web</h3><p class="mut">Una línea de código y la burbuja de chat aparece en tu página.</p></article>
+    <article class="card"><h3>Acceso privado</h3><p class="mut">Tu usuario y contraseña llegan por correo al crear tu agente.</p></article>
+  </div>
+</section>
+
 <section class="wrap" id="canales">
   <h2>¿Dónde atiende tu agente?</h2>
   <p class="sub">Empieza hoy en tu web y conecta tus redes con nuestra guía, sin entregar tu contraseña a nadie.</p>
@@ -983,6 +1007,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <footer><b>Xero Studio Solutions</b> · Tu agente de chat IA<br><a href="#pruebala">Pruébalo gratis</a> · <a href="#creala">Créalo</a> · <a href="#canales">Canales</a> · <a href="#planes">Precio</a><br>WhatsApp +1 781 650 7411 · agency@xerostudiosolutions.com</footer>
 </main>
 <style>
+/* revision-2027-01-01: la capa decorativa de .card tapaba los clics de demo y formulario (campos como deshabilitados) */
+.card:before{pointer-events:none!important}
+.chatdemo input,.chatdemo button,.wizard input,.wizard textarea,.wizard button,.pricecard a{position:relative;z-index:2}
 .chatdemo{max-width:760px;margin:44px auto 0;text-align:left}
 .chat-log{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:380px;overflow-y:auto;padding:8px 2px}
 .chat-log .m{max-width:82%;padding:12px 16px;border-radius:18px;line-height:1.55;white-space:pre-wrap}
@@ -1017,7 +1044,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .price{font-family:Poppins,Inter,sans-serif;font-size:64px;font-weight:800;color:#0b1b3a;margin:14px 0}
 .price span{font-size:20px;color:#4b5f87}
 .feat{text-align:left;line-height:2;color:#334155;font-weight:600}
-@media(max-width:560px){.chat-row{flex-direction:column}.toggle button{padding:13px 16px}}
+@media(max-width:900px){#como-funciona .bento,#panel .bento{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){.chat-row{flex-direction:column}.toggle button{padding:13px 16px}#como-funciona .bento,#panel .bento{grid-template-columns:1fr!important}}
 </style>
 <script>
 (function(){
@@ -1098,7 +1126,7 @@ renderSteps();
 if(window.lucide)lucide.createIcons();
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
  gsap.from('.hero > *',{y:36,opacity:0,duration:.9,stagger:.1,ease:'power3.out'});
- document.querySelectorAll('section .card, section h2').forEach(function(el){gsap.from(el,{y:34,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})})}
+ document.querySelectorAll('section .card:not(.wizard):not(.chatdemo), section h2').forEach(function(el){gsap.from(el,{y:34,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})})}
 document.querySelectorAll('#faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#faq details[open]').forEach(function(o){if(o!==d)o.open=false})})});
 })();
 </script>
