@@ -1020,12 +1020,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="vc-cardhead"><div class="vc-badge" id="vcBadge">1</div><div><small id="vcStepSmall">Paso 1</small><h3 id="vcTitle">Mensaje de bienvenida</h3></div></div>
 <div class="vc-body">
 <div class="vc-panel on" data-vc-panel="1">
-<div class="vc-langrow"><label class="vc-label" for="vcGreeting" style="margin-bottom:0">Mensaje de bienvenida</label>
-<div class="vc-lang" id="vcLang"><button type="button" data-lang="en">English</button><button type="button" data-lang="es" class="on">Español</button></div></div>
+<label class="vc-label" for="vcGreeting">Mensaje de bienvenida</label>
 <div class="vc-hear"><small>Lo que escuchará quien llame</small>
 <textarea class="vc-textarea" id="vcGreeting">¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?</textarea></div>
-<div class="vc-row" style="margin-top:14px"><button type="button" class="vc-preview" id="vcPreview" style="padding:14px 26px"><i data-lucide="play"></i>Escuchar el saludo</button></div>
-<p class="vc-help" style="margin-top:14px">Si quien llama responde en el otro idioma, tu recepcionista cambia a ese idioma al instante. Según tu estado, puede que debas avisar que la llamada se graba.</p>
+<p class="vc-help" style="margin-top:14px">Tu recepcionista detecta el idioma sola y responde en el idioma de quien llama, sin que tengas que seleccionar nada. Según tu estado, puede que debas avisar que la llamada se graba.</p>
 </div>
 <div class="vc-panel" data-vc-panel="2">
 <label class="vc-label">Datos de tu negocio</label>
@@ -1120,9 +1118,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 var titles=['Mensaje de bienvenida','Tu negocio y datos que recoge','Comportamiento','Notificaciones','Prueba tu recepcionista'];
 var labels=['Saludo','Negocio','Reglas','Avisos','Prueba'];
-var step=1,lang='es',appt=true;
+var step=1,appt=true;
 var vcTzAuto='';try{vcTzAuto=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-var greetings={es:'¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?',en:'Hi, thanks for calling! How can I help you today?'};
 var stepsEl=document.getElementById('vcSteps');if(!stepsEl)return;
 labels.forEach(function(l,i){
   if(i>0){var line=document.createElement('div');line.className='vc-line';line.innerHTML='<i></i>';stepsEl.appendChild(line);}
@@ -1197,17 +1194,6 @@ document.querySelectorAll('[data-vc-add]').forEach(function(btn){
     if(window.lucide)lucide.createIcons();
     input.value='';
   });
-});
-document.querySelectorAll('#vcLang button').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('#vcLang button').forEach(function(x){x.classList.toggle('on',x===b);});
-    lang=b.dataset.lang;
-    document.getElementById('vcGreeting').value=greetings[lang];
-  });
-});
-document.getElementById('vcPreview').addEventListener('click',function(){
-  var text=document.getElementById('vcGreeting').value.trim();if(!text)return;
-  try{var u=new SpeechSynthesisUtterance(text);u.lang=lang==='es'?'es-US':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
 });
 document.querySelectorAll('.vc-radio input').forEach(function(r){
   r.addEventListener('change',function(){document.querySelectorAll('.vc-radio').forEach(function(x){x.classList.toggle('on',x.contains(r));});});
