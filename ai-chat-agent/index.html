@@ -893,7 +893,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="wiz-steps" id="wizSteps"></div>
     <div class="wiz-pane" data-pane="1">
       <h3>Pega la URL de tu negocio</h3>
-      <p class="mut">Tu página web o tu enlace de Google Maps. Nada más: nosotros leemos tus servicios, precios y horario.</p>
+      <p class="mut">Tu página web o tu enlace de Google Maps. Al pegarla la leemos automáticamente: nosotros leemos tus servicios, precios y horario.</p>
       <input id="fUrl" class="wiz-url" type="url" placeholder="https://tunegocio.com" autocomplete="url">
       <p class="err" id="urlErr"></p>
       <button class="btn wiz-big" id="btnLeer" type="button">Leer mi web</button>
@@ -930,11 +930,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p class="err" id="emailErr"></p>
     </div>
     <div class="wiz-pane" data-pane="6" hidden>
-      <h3>Pruébalo ahora: así atiende tu negocio</h3>
-      <p class="mut" id="pvIntro">Ya está montado con tus datos. Escríbele como si fueras un cliente.</p>
+      <h3>Casi listo: tu correo</h3>
+      <button class="pv-toggle" id="pvToggle" type="button" aria-expanded="false" aria-controls="pvBody"><span>💬 Probar cómo atiende<small>Opcional: ábrelo solo si quieres ver cómo respondería tu agente antes de crearlo.</small></span><span class="pv-chev">⌄</span></button>
+      <div class="pv-body" id="pvBody" hidden>
+      <p class="mut" id="pvIntro" style="margin-top:16px">Ya está montado con tus datos. Escríbele como si fueras un cliente.</p>
       <div class="chat-log" id="pvLog" aria-live="polite"></div>
       <div class="pv-suggest" id="pvSuggest"></div>
       <div class="pv-row"><input id="pvInput" placeholder="Escribe como un cliente… ej.: ¿cuánto cuesta?" autocomplete="off"><button class="btn" id="pvSend" type="button">Enviar</button></div>
+      </div>
       <div id="hoursMissingWrap" hidden><label>Tu horario (tu web no lo publica)<input id="fHoursMissing" placeholder="Lunes a sábado 9am-6pm"></label>
       <p class="mut">Solo esto no lo supo tu web. Si lo dejas vacío, tomará nota y tú confirmas.</p></div>
       <label>Tu correo para el panel *<input id="fEmail2" type="email" placeholder="tunegocio@gmail.com" autocomplete="email"></label>
@@ -1038,6 +1041,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .wizard input:focus,.wizard textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.16)}
 .wiz-url{font-size:20px!important;padding:20px!important;border-radius:18px!important;text-align:center}
 .wiz-big{display:block;width:100%;text-align:center;padding:17px 26px;font-size:17px;margin-top:20px;text-decoration:none;box-sizing:border-box}
+.pv-toggle{display:flex;align-items:center;gap:12px;width:100%;padding:16px 19px;border-radius:18px;border:1.5px dashed rgba(37,99,235,.55);background:#eaf2ff;color:#1e3a8a;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:left;transition:.25s}
+.pv-toggle:hover{background:#dbeafe}
+.pv-toggle small{display:block;font-weight:650;color:#64748b;font-size:13px;margin-top:2px}
+.pv-toggle .pv-chev{margin-left:auto;transition:transform .35s}
+.pv-toggle[aria-expanded="true"] .pv-chev{transform:rotate(180deg)}
+.pv-body{display:none}.pv-body.on{display:block}
 .pv-suggest{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.pv-suggest button{border:1.5px solid rgba(47,123,255,.35);background:#fff;color:#1d4ed8;font:inherit;font-weight:700;font-size:14px;padding:9px 15px;border-radius:999px;cursor:pointer}.pv-row{display:flex;gap:10px}.pv-row input{flex:1}@media(max-width:640px){.pv-row{flex-direction:column}}
 .wiz-manual{background:none;border:0;color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline;margin-top:16px;font:inherit}
 .wiz-nav{display:flex;justify-content:space-between;margin-top:28px}
@@ -1074,7 +1083,7 @@ $('demoForm').addEventListener('submit',function(e){e.preventDefault();var t=$('
  .then(function(r){if(r.ok){wait.textContent=r.j.respuesta;hist.push({quien:'cliente',texto:t},{quien:'agente',texto:r.j.respuesta})}else wait.textContent=r.j.error||'No pude responder ahora.'})
  .catch(function(){wait.textContent='No pude responder ahora. Inténtalo otra vez.'})});
 /* Wizard 5 pasos: paso 1 SOLO la URL */
-var step=1,labels=['Tu enlace','Tu negocio','Cómo atiende','Avisos','Creado','Pruébalo'],profile={},collect=['nombre','telefono','motivo'],appointments=true,mode='web';
+var step=1,labels=['Tu enlace','Tu negocio','Cómo atiende','Avisos','Creado','Correo'],profile={},collect=['nombre','telefono','motivo'],appointments=true,mode='web';
 function seq(){return mode==='manual'?[1,2,6,5]:[1,6,5]}
 function renderSteps(){var idx=seq().indexOf(step);$('wizSteps').innerHTML=seq().map(function(panel,i){return '<span class="'+(i===idx?'on':i<idx?'done':'')+'">'+(i+1)+'. '+labels[panel-1]+'</span>'}).join('');
  document.querySelectorAll('.wiz-pane').forEach(function(p){p.hidden=Number(p.dataset.pane)!==step});
@@ -1088,6 +1097,12 @@ $('btnNext').onclick=function(){
  if(step===4&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fEmail').value.trim())){$('emailErr').textContent='Pon un correo válido: ahí va tu panel.';return}
  var q=seq();go(q[q.indexOf(step)+1])};
 $('btnManual').onclick=function(){mode='manual';go(2)};
+/* plantilla-desaparece-2027: lectura automática al pegar URL válida */
+var autoTimer=null,lastAutoUrl='';
+function validAutoUrl(v){v=v.trim();if(!v||/\s/.test(v))return false;return /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v)&&!/\.$/.test(v)}
+function scheduleAuto(delay){clearTimeout(autoTimer);autoTimer=setTimeout(function(){var v=$('fUrl').value.trim();if(!v){lastAutoUrl='';return}if($('btnLeer').disabled||step!==1||!validAutoUrl(v)||v===lastAutoUrl)return;lastAutoUrl=v;$('btnLeer').click()},delay)}
+$('fUrl').addEventListener('paste',function(){scheduleAuto(350)});
+$('fUrl').addEventListener('input',function(){scheduleAuto(1400)});
 $('btnLeer').onclick=function(){
  var url=$('fUrl').value.trim();$('urlErr').textContent='';
  if(!url){$('urlErr').textContent='Pega la URL de tu negocio o tu enlace de Google Maps.';return}
@@ -1125,6 +1140,8 @@ function renderSummary(){$('summary').innerHTML='<b>'+($('fName').value||'Tu neg
  +'<br>Correo: '+($('fEmail').value||'—')+'<br>Prueba: 7 días gratis, 200 mensajes, tarjeta sin costo en tu panel.'}
 
 /* un-clic-2027: vista previa personalizada antes de pedir el correo */
+/* chat de prueba colapsado por defecto (Jorge) */
+$('pvToggle').addEventListener('click',function(){var bd=$('pvBody'),open=bd.hidden;bd.hidden=!open;bd.classList.toggle('on',open);this.setAttribute('aria-expanded',open?'true':'false');if(open&&matchMedia('(hover:hover)').matches)setTimeout(function(){$('pvInput').focus({preventScroll:true})},120)});
 function renderPreview(){
  var name=$('fName').value.trim()||'Tu negocio';
  if(!$('fGreeting').value)$('fGreeting').value='Hola, gracias por escribir a '+name+'. ¿En qué te puedo ayudar?';
