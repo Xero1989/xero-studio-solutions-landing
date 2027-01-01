@@ -1008,7 +1008,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .vc-toggle{display:inline-flex;border:1.5px solid rgba(47,123,255,.28);border-radius:14px;overflow:hidden;background:#fff}.vc-toggle button{border:0;background:#fff;padding:13px 34px;font:inherit;font-weight:800;color:#64748b;cursor:pointer;transition:.25s}.vc-toggle button.on{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff}.vc-invalid{border-color:#dc2626!important;box-shadow:0 0 0 4px rgba(220,38,38,.13)!important}.vc-appt{margin-top:6px}.vc-appt[hidden]{display:none}
 .vc-scan{padding:22px;border-radius:20px;border:1.5px solid rgba(47,123,255,.3);background:linear-gradient(150deg,#eaf2ff,#fff);margin-bottom:28px}
 .vc-scan .vc-label{margin-top:0}
-.vc-scanrow{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:stretch}
+.vc-scanrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch}
+.vc-scan{padding:34px 30px;text-align:center}
+.vc-scan .vc-label{font-size:26px}
+.vc-scan .vc-help{font-size:17px;max-width:640px;margin:0 auto 22px}
+.vc-scan #vcScanUrl{font-size:19px;padding:20px 22px;border-radius:18px;border:2px solid rgba(47,123,255,.55);box-shadow:0 14px 34px rgba(37,99,235,.18)}
+.vc-scanbtn{font-size:18px;padding:0 34px;border-radius:18px}
+.vc-manual{margin-top:18px;background:none;border:0;font:inherit;font-weight:700;color:#2563eb;cursor:pointer;text-decoration:underline}
 .vc-scanbtn{border:0;border-radius:16px;padding:0 26px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#38bdf8);box-shadow:0 14px 30px rgba(37,99,235,.35);cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:9px;justify-content:center}
 .vc-scanbtn svg{width:19px;height:19px}
 .vc-scanbtn:disabled{opacity:.65;cursor:wait}
@@ -1025,28 +1031,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="vc-head">
 <span class="vc-kicker"><i data-lucide="wand-sparkles"></i>Configuración desde el escaneo de tu página</span>
 <h2>Configura tu recepcionista<br>en 5 pasos</h2>
-<p class="sub">Saludo, tu negocio, comportamiento, notificaciones y prueba. Paso a paso, sin complicaciones.</p>
+<p class="sub">Tu enlace, tu negocio, saludo y comportamiento, notificaciones y prueba. Paso a paso, sin complicaciones.</p>
 <span class="vc-note">Formulario nuevo en prueba: todavía no crea tu recepcionista. Para crearla hoy usa el formulario de arriba.</span>
 </div>
 <div class="vc-steps" id="vcSteps" role="tablist" aria-label="Progreso de configuración"></div>
 <div class="vc-card">
-<div class="vc-cardhead"><div class="vc-badge" id="vcBadge">1</div><div><small id="vcStepSmall">Paso 1</small><h3 id="vcTitle">Mensaje de bienvenida</h3></div></div>
+<div class="vc-cardhead"><div class="vc-badge" id="vcBadge">1</div><div><small id="vcStepSmall">Paso 1</small><h3 id="vcTitle">Tu enlace</h3></div></div>
 <div class="vc-body">
 <div class="vc-panel on" data-vc-panel="1">
 <div class="vc-scan">
-<label class="vc-label" for="vcScanUrl">Empieza con tu enlace</label>
-<p class="vc-help">Pega la URL de tu negocio o tu enlace de Google Maps y leemos tu información para prellenar los 5 pasos. Tú revisas y corriges lo que haga falta.</p>
+<label class="vc-label" for="vcScanUrl">Pega la URL de tu negocio</label>
+<p class="vc-help">Tu página web o tu enlace de Google Maps. Leemos tu información y te llenamos el siguiente paso: nombre, tipo de negocio, horario y servicios con precios. Tú solo revisas y corriges.</p>
 <div class="vc-scanrow">
 <input class="vc-input" id="vcScanUrl" type="url" placeholder="https://tunegocio.com o enlace de Google Maps" autocomplete="url">
-<input class="vc-input" id="vcScanEmail" type="email" placeholder="tu@email.com" autocomplete="email">
 <button type="button" class="vc-scanbtn" id="vcScanBtn"><i data-lucide="scan-search"></i>Leer mi web</button>
 </div>
 <p class="vc-scanstatus" id="vcScanStatus" role="status"></p>
+<button type="button" class="vc-manual" id="vcManual">No tengo web: completar a mano</button>
 </div>
-<label class="vc-label" for="vcGreeting">Mensaje de bienvenida</label>
-<div class="vc-hear"><small>Lo que escuchará quien llame</small>
-<textarea class="vc-textarea" id="vcGreeting">¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?</textarea></div>
-<p class="vc-help" style="margin-top:14px">Tu recepcionista detecta el idioma sola y responde en el idioma de quien llama, sin que tengas que seleccionar nada. Según tu estado, puede que debas avisar que la llamada se graba.</p>
 </div>
 <div class="vc-panel" data-vc-panel="2">
 <label class="vc-label">Datos de tu negocio</label>
@@ -1075,6 +1077,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="vc-add"><input class="vc-input" data-vc-custom="collect" placeholder="Ej.: marca y modelo del vehículo"><button type="button" class="vc-addbtn" data-vc-add="collect">+ Añadir</button></div>
 </div>
 <div class="vc-panel" data-vc-panel="3">
+<label class="vc-label" for="vcGreeting">Mensaje de bienvenida</label>
+<div class="vc-hear"><small>Lo que escuchará quien llame · ya viene listo, edítalo si quieres</small>
+<textarea class="vc-textarea" id="vcGreeting">¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?</textarea></div>
+<p class="vc-help" style="margin-top:14px">Tu recepcionista detecta el idioma sola y responde en el idioma de quien llama, sin que tengas que seleccionar nada. Según tu estado, puede que debas avisar que la llamada se graba.</p>
 <label class="vc-label">¿Agenda citas?</label>
 <p class="vc-help">Si agendas citas, tu recepcionista recoge día y hora y confirma la cita. Si no, solo toma el recado y te lo pasa.</p>
 <div class="vc-toggle" id="vcApptToggle" role="group" aria-label="¿Agenda citas?"><button type="button" data-appt="si" class="on">Sí</button><button type="button" data-appt="no">No</button></div>
@@ -1139,8 +1145,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <script>
 (function(){
-var titles=['Mensaje de bienvenida','Tu negocio y datos que recoge','Comportamiento','Notificaciones','Prueba tu recepcionista'];
-var labels=['Saludo','Negocio','Reglas','Avisos','Prueba'];
+var titles=['Tu enlace','Tu negocio y datos que recoge','Saludo y comportamiento','Notificaciones','Prueba tu recepcionista'];
+var labels=['Enlace','Negocio','Reglas','Avisos','Prueba'];
 var step=1,appt=true;
 var vcTzAuto='';try{vcTzAuto=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 var stepsEl=document.getElementById('vcSteps');if(!stepsEl)return;
@@ -1185,7 +1191,8 @@ function show(n){
 function err(msg){var e=document.getElementById('vcErr');e.textContent=msg;e.classList.add('on');}
 function next(){
   if(step===5){show(1);return;}
-  if(step===1&&!document.getElementById('vcGreeting').value.trim()){err('Escribe el mensaje de bienvenida que escuchará quien llame.');return;}
+  if(step===1){var u=document.getElementById('vcScanUrl');if(u.value.trim()){document.getElementById('vcScanBtn').click();}else{show(2);}return;}
+  if(step===3&&!document.getElementById('vcGreeting').value.trim()){err('Escribe el mensaje de bienvenida que escuchará quien llame.');return;}
   if(step===2){
     var bn=document.getElementById('vcBizName');
     bn.classList.toggle('vc-invalid',!bn.value.trim());
@@ -1245,17 +1252,16 @@ var btn=document.getElementById('vcScanBtn'),status=document.getElementById('vcS
 if(!btn)return;
 function setStatus(html,cls){status.innerHTML=html;status.className='vc-scanstatus on'+(cls?' '+cls:'');}
 function fill(id,val){var el=document.getElementById(id);if(el&&val&&String(val).trim()){el.value=String(val).trim();el.dispatchEvent(new Event('input',{bubbles:true}));return 1;}return 0;}
+document.getElementById('vcManual').addEventListener('click',function(){show(2);});
+document.getElementById('vcScanUrl').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();btn.click();}});
 btn.addEventListener('click',function(){
   var url=document.getElementById('vcScanUrl').value.trim();
-  var email=document.getElementById('vcScanEmail').value.trim()||document.getElementById('vcEmail').value.trim();
   document.getElementById('vcScanUrl').classList.toggle('vc-invalid',!url);
-  document.getElementById('vcScanEmail').classList.toggle('vc-invalid',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
   if(!url){setStatus('Pega primero la URL de tu negocio o tu enlace de Google Maps.','bad');return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setStatus('Escribe tu correo para poder leer tu enlace.','bad');return;}
   if(!/^https?:\/\//i.test(url))url='https://'+url;
   btn.disabled=true;btn.textContent='Leyendo tu web…';
   setStatus('<span class="vc-spin"></span>Estamos leyendo tu negocio. Puede tardar de 10 a 60 segundos, no cierres esta pantalla.');
-  fetch('https://panel.xerostudiosolutions.com/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url,email:email})})
+  fetch('https://panel.xerostudiosolutions.com/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url})})
   .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(d.error||'No pudimos leer ese enlace.');return d;});})
   .then(function(d){
     var p=d.profile||{},n=0;
@@ -1265,12 +1271,12 @@ btn.addEventListener('click',function(){
     var svc=[p.services,p.prices].filter(function(x){return x&&String(x).trim();}).join('\n');
     n+=fill('vcBizServices',svc);
     n+=fill('vcPhone',p.phone||p.whatsapp);
-    n+=fill('vcEmail',email);
+    n+=fill('vcEmail',p.business_email);
     var g=document.getElementById('vcGreeting');
     if(p.greeting){n+=fill('vcGreeting',p.greeting);}
     else if(p.business_name&&g.value.indexOf('Gracias por llamar.')>-1){g.value='¡Hola! Gracias por llamar a '+String(p.business_name).trim()+'. ¿En qué puedo ayudarte hoy?';n++;}
-    if(n>0)setStatus('¡Listo! Leímos tu enlace y prellenamos '+n+' datos. Avanza por los 5 pasos y revisa que todo esté correcto.','ok');
-    else setStatus('Leímos el enlace pero casi no traía datos. No pasa nada: completa los pasos a mano, son cortos.','bad');
+    if(n>0){setStatus('¡Listo! Leímos tu enlace y prellenamos '+n+' datos. Revisa el paso siguiente y corrige lo que haga falta.','ok');setTimeout(function(){show(2);},700);}
+    else{setStatus('Leímos el enlace pero casi no traía datos. No pasa nada: completa los pasos a mano, son cortos.','bad');setTimeout(function(){show(2);},1200);}
   })
   .catch(function(e){setStatus((e&&e.message?e.message:'No pudimos leer ese enlace ahora mismo.')+' Puedes seguir completando los pasos a mano, sin bloquearte.','bad');})
   .finally(function(){btn.disabled=false;btn.innerHTML='<i data-lucide="scan-search"></i>Leer mi web';if(window.lucide)lucide.createIcons();});
