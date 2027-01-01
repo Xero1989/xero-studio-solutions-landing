@@ -888,15 +888,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section class="wrap" id="creala">
   <h2>Configura tu agente de chat desde tu web</h2>
-  <p class="sub">Pega solo la URL de tu negocio, pruébalo atendiendo como tu negocio y, si te gusta, deja tu correo y queda creado. 7 días gratis · instalación gratis · panel incluido.</p>
   <div class="card wizard" id="wizard">
     <div class="wiz-steps" id="wizSteps"></div>
     <div class="wiz-pane" data-pane="1">
       <h3>Pega la URL de tu negocio</h3>
-      <p class="mut">Tu página web o tu enlace de Google Maps. Al pegarla la leemos automáticamente: nosotros leemos tus servicios, precios y horario.</p>
       <input id="fUrl" class="wiz-url" type="url" placeholder="https://tunegocio.com" autocomplete="url">
       <p class="err" id="urlErr"></p>
-      <button class="btn wiz-big" id="btnLeer" type="button">Leer mi web</button>
+      <button class="btn wiz-big" id="btnLeer" type="button">Capturar datos</button>
       <p class="mut" id="leerMsg" role="status"></p>
       <button class="wiz-manual" id="btnManual" type="button">No tengo web: llenarlo a mano</button>
     </div>
@@ -931,7 +929,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="wiz-pane" data-pane="6" hidden>
       <h3>Casi listo: tu correo</h3>
-      <button class="pv-toggle" id="pvToggle" type="button" aria-expanded="false" aria-controls="pvBody"><span>💬 Probar cómo atiende<small>Opcional: ábrelo solo si quieres ver cómo respondería tu agente antes de crearlo.</small></span><span class="pv-chev">⌄</span></button>
+      <button class="pv-toggle" id="pvToggle" type="button" aria-expanded="false" aria-controls="pvBody"><span>💬 Probar cómo atiende</span><span class="pv-chev">⌄</span></button>
       <div class="pv-body" id="pvBody" hidden>
       <p class="mut" id="pvIntro" style="margin-top:16px">Ya está montado con tus datos. Escríbele como si fueras un cliente.</p>
       <div class="chat-log" id="pvLog" aria-live="polite"></div>
@@ -941,7 +939,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div id="hoursMissingWrap" hidden><label>Tu horario (tu web no lo publica)<input id="fHoursMissing" placeholder="Lunes a sábado 9am-6pm"></label>
       <p class="mut">Solo esto no lo supo tu web. Si lo dejas vacío, tomará nota y tú confirmas.</p></div>
       <label>Tu correo para el panel *<input id="fEmail2" type="email" placeholder="tunegocio@gmail.com" autocomplete="email"></label>
-      <p class="mut">Ahí te enviamos tu panel y el código para tu web. En el panel registras tu tarjeta <b>sin costo</b> para activar tu prueba de 7 días con 200 mensajes. Todo lo demás —saludo, datos que recoge y citas— ya viene configurado y se ajusta después en el panel, ilimitado.</p>
+      <p class="mut">Ahí recibes tu acceso al panel. Tarjeta sin costo para activar la prueba.</p>
       <p class="err" id="emailErr2"></p>
       <button class="btn wiz-big" id="btnCrear" type="button">Crear mi agente de chat</button>
       <p class="mut" id="crearMsg" role="status"></p>
@@ -1110,7 +1108,7 @@ $('btnLeer').onclick=function(){
  $('leerMsg').textContent='Estamos leyendo tu web: puede tardar de 10 a 60 segundos.';
  fetch(API+'/api/preview/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url})}).then(function(r){if(r.status===404||r.status===405)return fetch(API+'/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url})});return r})
  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
- .then(function(r){btn.disabled=false;btn.textContent='Leer mi web';
+ .then(function(r){btn.disabled=false;btn.textContent='Capturar datos';
   if(!r.ok){$('urlErr').textContent=r.j.error||'No pudimos leer ese enlace.';mode='manual';$('leerMsg').textContent='Puedes seguir llenándolo a mano.';go(2);return}
   profile=r.j.profile||{};
   $('fName').value=profile.business_name||'';$('fType').value=profile.business_type||'';
@@ -1123,7 +1121,7 @@ $('btnLeer').onclick=function(){
   if(!$('fHours').value)$('fHours').value='Horario no publicado en su web: no lo inventes; toma nota y el negocio confirma.';
   $('leerMsg').textContent='¡Listo! Capturamos tu negocio'+(profile.business_name?': '+profile.business_name:'')+(r.j.knowledge_chars?' · '+Number(r.j.knowledge_chars).toLocaleString('es')+' caracteres de tu web como base de conocimientos':'')+'. Ya no tienes que rellenar los datos de tu negocio.';
   renderPreview();go(6)})
- .catch(function(){btn.disabled=false;btn.textContent='Leer mi web';mode='manual';$('leerMsg').textContent='No pudimos leer ahora. Sigue a mano, no pasa nada.';go(2)})};
+ .catch(function(){btn.disabled=false;btn.textContent='Capturar datos';mode='manual';$('leerMsg').textContent='No pudimos leer ahora. Sigue a mano, no pasa nada.';go(2)})};
 /* Recoge + citas */
 var baseCollect=['nombre','telefono','motivo','correo','servicio que busca'];
 function renderChips(){$('collectChips').innerHTML=baseCollect.concat(collect.filter(function(c){return baseCollect.indexOf(c)<0})).map(function(c){

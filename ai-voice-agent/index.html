@@ -1061,7 +1061,7 @@ cards.forEach(function(card){
     window.vcTemplate=card.dataset.template;window.vcTemplateLabel=card.dataset.label;
     var t=document.getElementById('vcBizType');if(t)t.value=card.dataset.label;
     var banner=document.getElementById('vcChosen');
-    if(banner){banner.innerHTML='Recepcionista elegida: <b>'+card.dataset.label+'</b> · ya viene configurada para tu tipo de negocio. Pega la URL de tu web y la leemos sola.<button type="button" class="pick-change" id="vcChangeType">Cambiar tipo</button>';banner.classList.add('on');
+    if(banner){banner.innerHTML='Recepcionista elegida: <b>'+card.dataset.label+'</b><button type="button" class="pick-change" id="vcChangeType">Cambiar tipo</button>';banner.classList.add('on');
       document.getElementById('vcChangeType').addEventListener('click',showPick);}
     revealForm(true,false);
   });
@@ -1200,10 +1200,7 @@ if(window.lucide)lucide.createIcons();
 </style>
 <section class="vc-sec" id="configura-5-pasos" aria-label="Configura tu recepcionista">
 <div class="vc-head">
-<span class="vc-kicker"><i data-lucide="wand-sparkles"></i>Configuración desde el escaneo de tu página</span>
 <h2>Configura tu recepcionista<br>desde tu página web</h2>
-<p class="sub">Elige tu tipo de negocio arriba, pega el enlace de tu web y pruébala atendiendo como tu negocio. Si te gusta, dejas tu correo y queda creada: todo lo demás viene ya configurado.</p>
-<span class="vc-note">50 minutos de prueba gratis · 7 días gratis · Sin compromiso: si no te gusta, no pagas nada. Una prueba por negocio.</span>
 </div>
 <p class="pick-chosen" id="vcChosen" role="status"></p>
 <div class="vc-steps" id="vcSteps" role="tablist" aria-label="Progreso de configuración"></div>
@@ -1213,10 +1210,9 @@ if(window.lucide)lucide.createIcons();
 <div class="vc-panel on" data-vc-panel="1">
 <div class="vc-scan">
 <label class="vc-label" for="vcScanUrl">Pega la URL de tu negocio</label>
-<p class="vc-help">Tu página web o tu enlace de Google Maps. Leemos tu información completa —nombre, tipo de negocio, horario, servicios y precios— y tu recepcionista se construye con eso. Al pegarla la leemos automáticamente. No tienes que revisar ni rellenar los datos de tu negocio.</p>
 <div class="vc-scanrow">
 <input class="vc-input" id="vcScanUrl" type="url" placeholder="https://tunegocio.com o enlace de Google Maps" autocomplete="url">
-<button type="button" class="vc-scanbtn" id="vcScanBtn"><i data-lucide="scan-search"></i>Leer mi web</button>
+<button type="button" class="vc-scanbtn" id="vcScanBtn"><i data-lucide="scan-search"></i>Capturar datos</button>
 </div>
 <p class="vc-scanstatus" id="vcScanStatus" role="status"></p>
 <button type="button" class="vc-manual" id="vcManual">No tengo web: completar a mano</button>
@@ -1296,7 +1292,7 @@ if(window.lucide)lucide.createIcons();
 <p class="vc-help" style="margin-top:12px">Si tu recepcionista no puede resolver algo o quien llama pide hablar con una persona, te pasa la llamada a este número, sin revelarlo. Déjalo vacío si no quieres transferencias.</p>
 </div>
 <div class="vc-panel" data-vc-panel="6">
-<button type="button" class="vc-pv-toggle" id="vcPvToggle" aria-expanded="false" aria-controls="vcPvBody"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Probar cómo atiende<small>Opcional: ábrelo solo si quieres escucharla atender como tu negocio antes de crearla.</small></span><svg class="vc-pv-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<button type="button" class="vc-pv-toggle" id="vcPvToggle" aria-expanded="false" aria-controls="vcPvBody"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Probar cómo atiende</span><svg class="vc-pv-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <div class="vc-pv-body" id="vcPvBody" hidden>
 <label class="vc-label" style="margin-top:22px">Así atiende tu recepcionista</label>
 <p class="vc-help" id="vcPvIntro">Ya está montada con tu negocio. Escríbele como si fueras un cliente: pregúntale por tus servicios, precios u horario.</p>
@@ -1313,11 +1309,7 @@ if(window.lucide)lucide.createIcons();
 <p class="vc-help" style="margin-top:10px">Solo esto no lo supo tu web. Si lo dejas vacío, tomará nota y tú confirmas.</p></div>
 <label class="vc-label" for="vcEmail2">Tu correo para el panel</label>
 <input class="vc-input" id="vcEmail2" type="email" placeholder="tu@email.com" autocomplete="email">
-<p class="vc-help" style="margin-top:10px">Ahí recibes tu usuario y contraseña. En el panel registras tu tarjeta <b>sin costo</b> para activar tus 50 minutos de prueba de 7 días: no se cobra nada hasta que decidas activarla.</p>
-<label class="vc-label" for="vcTransfer2">Tu número personal para transferir <span style="font-weight:500;color:#7a8aa5">(opcional)</span></label>
-<input class="vc-input" id="vcTransfer2" type="tel" placeholder="+1 305 555 0123" autocomplete="tel">
-<p class="vc-help" style="margin-top:10px">Si piden hablar con una persona, te pasa la llamada sin revelar tu número. Todo lo demás —saludo, datos que recoge, citas y reglas— ya viene configurado por tu plantilla y se ajusta después en el panel, ilimitado.</p>
-<div class="vc-row" style="margin-top:18px"><button type="button" class="vc-preview" id="vcCreateBtn" style="padding:17px 30px;font-size:17px"><i data-lucide="sparkles"></i>Crear mi recepcionista</button></div>
+<p class="vc-help" style="margin-top:10px">Ahí recibes tu acceso al panel. Tarjeta sin costo para activar la prueba.</p>
 </div>
 <div class="vc-panel" data-vc-panel="5">
 <div class="vc-done" id="vcDone" aria-live="polite"></div>
@@ -1398,6 +1390,7 @@ function show(n){
   document.getElementById('vcTitle').textContent=titles[n-1];
   document.getElementById('vcBack').hidden=n===1;
   document.getElementById('vcNext').textContent=n===6?'Crear mi recepcionista':'Siguiente →';
+  document.getElementById('vcNext').style.display=n===1?'none':'';
   document.querySelector('.vc-foot').style.display=n===5?'none':'';
   document.getElementById('vcErr').classList.remove('on');
   if(n===5)summary();
@@ -1513,7 +1506,7 @@ btn.addEventListener('click',function(){
     else{setStatus('Leímos el enlace pero traía pocos datos. Creamos tu recepcionista con lo capturado y completas lo que falte en tu panel, con ajustes ilimitados.','ok');setTimeout(function(){renderPreview(d);show(6);},900);}
   })
   .catch(function(e){vcMode='manual';renderSteps();setStatus((e&&e.message?e.message:'No pudimos leer ese enlace ahora mismo.')+' Puedes seguir completando los pasos a mano, sin bloquearte.','bad');setTimeout(function(){show(2);},1200);})
-  .finally(function(){btn.disabled=false;btn.innerHTML='<i data-lucide="scan-search"></i>Leer mi web';if(window.lucide)lucide.createIcons();});
+  .finally(function(){btn.disabled=false;btn.innerHTML='<i data-lucide="scan-search"></i>Capturar datos';if(window.lucide)lucide.createIcons();});
 });
 })();
 
@@ -1625,9 +1618,9 @@ function createVc(){
     timezone:vcTzAuto,
     extra_notes:'Datos que debe recoger en cada llamada, uno a la vez y sin volver a pedir los ya dados: '+collect.join(', ')+'. Acciones que ofrece: '+offered.join(', ')+'. Reglas del dueno: '+(chips('rules').join(', ')||'ninguna extra')+'.'
   };
-  var payload={url:url,email:email,profile:profile,template:window.vcTemplate||'',transfer_phone:vcVal('vcTransfer2')||vcVal('vcTransfer'),transfer_when:'todos'};
+  var payload={url:url,email:email,profile:profile,template:window.vcTemplate||'',transfer_phone:vcVal('vcTransfer'),transfer_when:'todos'};
   vcCreating=true;
-  var btns=[document.getElementById('vcNext'),document.getElementById('vcCreateBtn')];
+  var btns=[document.getElementById('vcNext')];
   btns.forEach(function(b){if(b){b.disabled=true;b.textContent='Creando tu recepcionista…';}});
   var done=document.getElementById('vcDone');done.style.display='block';
   done.innerHTML='<p class="vc-help" style="font-size:16px"><span class="vc-spin"></span>Creando tu recepcionista y asignando su número de prueba…</p>';
@@ -1652,7 +1645,6 @@ function createVc(){
   })
   .finally(function(){vcCreating=false;});
 }
-document.getElementById('vcCreateBtn').addEventListener('click',createVc);
 show(1);
 })();
 </script>
