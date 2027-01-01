@@ -608,6 +608,17 @@ html body #siteHeader .mobile-menu .mm-sub a.active small,html body #siteHeader 
 html body #siteHeader .mobile-menu .mm-sub a.active .drop-ic{background:#fff!important;border-color:#fff!important}
 html body #siteHeader .mobile-menu .mm-sub a.active .drop-ic svg{stroke:#2563eb!important;color:#2563eb!important}
 @media(prefers-reduced-motion:reduce){html body #siteHeader .drop-panel a,html body #siteHeader .drop-panel .drop-arrow{transition:none!important}html body #siteHeader .drop-panel a:hover{transform:none!important}}
+/* submenu-hover-icono-v7-2026: Jorge 2026-12-31 — en hover el icono desaparecía.
+   Causa: capas CSS viejas (v1-v6) compitiendo por el svg + chip que se oscurecía
+   y escalaba en hover. Arreglo de raíz: chip idéntico en reposo y hover (sin
+   oscurecer, sin escalar, sin transición), icono blanco grueso siempre. */
+html body #siteHeader .drop-panel a .drop-ic,html body #siteHeader .drop-panel a:hover .drop-ic,html body #siteHeader .drop-panel a:focus-visible .drop-ic{background:linear-gradient(145deg,#2f7cf6,#0ea5e9)!important;border:1px solid rgba(30,64,175,.45)!important;box-shadow:0 10px 22px -10px rgba(37,99,235,.7),inset 0 1px 0 rgba(255,255,255,.55)!important;color:#fff!important;transform:none!important;transition:none!important;filter:none!important;opacity:1!important}
+html body #siteHeader .drop-panel a .drop-ic svg,html body #siteHeader .drop-panel a:hover .drop-ic svg,html body #siteHeader .drop-panel a:focus-visible .drop-ic svg{width:22px!important;height:22px!important;stroke:#fff!important;color:#fff!important;fill:none!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important}
+html body #siteHeader .drop-panel a .drop-ic svg *,html body #siteHeader .drop-panel a:hover .drop-ic svg *{stroke:#fff!important;fill:none!important;opacity:1!important}
+html body #siteHeader .drop-panel a.active .drop-ic,html body #siteHeader .drop-panel a.active:hover .drop-ic{background:#fff!important;border-color:#fff!important}
+html body #siteHeader .drop-panel a.active .drop-ic svg,html body #siteHeader .drop-panel a.active:hover .drop-ic svg,html body #siteHeader .drop-panel a.active .drop-ic svg *,html body #siteHeader .drop-panel a.active:hover .drop-ic svg *{stroke:#1d4ed8!important;color:#1d4ed8!important;fill:none!important}
+html body #siteHeader .mobile-menu .mm-sub a .drop-ic svg,html body #siteHeader .mobile-menu .mm-sub a .drop-ic svg *{stroke:#fff!important;color:#fff!important;fill:none!important;stroke-width:2.4!important;opacity:1!important}
+html body #siteHeader .mobile-menu .mm-sub a.active .drop-ic svg,html body #siteHeader .mobile-menu .mm-sub a.active .drop-ic svg *{stroke:#1d4ed8!important;color:#1d4ed8!important}
 
 </style>
 <header id="siteHeader">
