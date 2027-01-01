@@ -931,6 +931,266 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <div class="wrap">
+<!-- setup-5-pasos-2027: formulario nuevo en prueba, estilo referencia, diseño Xero; no crea recepcionistas todavía -->
+<style>
+.vc-sec{padding:74px 0 10px}
+.vc-head{text-align:center;max-width:760px;margin:0 auto 8px}
+.vc-kicker{display:inline-flex;align-items:center;gap:8px;font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#1d4ed8}
+.vc-kicker svg{width:16px;height:16px}
+.vc-head h2{margin-top:12px}
+.vc-note{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:#fff7e6;border:1px solid #f5d48a;color:#8a5a00;font-weight:700;font-size:13.5px}
+.vc-steps{display:flex;align-items:flex-start;max-width:820px;margin:38px auto 30px;padding:0 8px}
+.vc-step{flex:0 0 auto;text-align:center;width:74px;background:none;border:0;cursor:pointer;font:inherit}
+.vc-dot{width:52px;height:52px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:19px;color:#64748b;background:#fff;border:2px solid rgba(47,123,255,.25);transition:.35s cubic-bezier(.22,1,.36,1)}
+.vc-step span{display:block;margin-top:9px;font-weight:700;font-size:13.5px;color:#94a3b8;transition:.3s}
+.vc-line{flex:1;height:3px;border-radius:99px;background:rgba(47,123,255,.18);margin-top:25px;position:relative;overflow:hidden}
+.vc-line i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:99px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+.vc-step.active .vc-dot{background:linear-gradient(135deg,#2563eb,#38bdf8);border-color:#2563eb;color:#fff;transform:scale(1.14);box-shadow:0 16px 34px rgba(37,99,235,.42)}
+.vc-step.active span{color:#0b1b3a}
+.vc-step.done .vc-dot{background:#e3eeff;border-color:#2563eb;color:#1d4ed8}
+.vc-step.done span{color:#1d4ed8}
+.vc-card{max-width:980px;margin:0 auto;background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(232,244,255,.82));backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 80px rgba(29,78,216,.16);overflow:hidden;text-align:left}
+.vc-cardhead{display:flex;align-items:center;gap:18px;padding:30px 38px 24px;border-bottom:1px solid var(--line)}
+.vc-badge{flex:0 0 auto;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:24px;color:#fff;background:linear-gradient(135deg,#2563eb,#38bdf8);box-shadow:0 16px 34px rgba(37,99,235,.38)}
+.vc-cardhead small{display:block;font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#2563eb}
+.vc-cardhead h3{font-family:Poppins,Inter,sans-serif;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;color:#0b1b3a;margin-top:3px}
+.vc-body{padding:32px 38px 8px}
+.vc-panel{display:none}
+.vc-panel.on{display:block;animation:clIn .5s cubic-bezier(.22,1,.36,1)}
+.vc-label{display:block;font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:17px;color:#0b1b3a;margin:26px 0 12px}
+.vc-label:first-child{margin-top:0}
+.vc-help{color:#64748b;font-size:15px;line-height:1.6;margin:-4px 0 14px}
+.vc-row{display:flex;gap:14px;flex-wrap:wrap}
+.vc-row .vc-input{flex:1;min-width:240px}
+.vc-input,.vc-select,.vc-textarea{width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(47,123,255,.28);background:#fff;font:inherit;font-size:16.5px;color:#0b1b3a;outline:none;transition:.25s}
+.vc-input:focus,.vc-select:focus,.vc-textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.vc-textarea{min-height:104px;resize:vertical;line-height:1.55}
+.vc-preview{display:inline-flex;align-items:center;gap:9px;padding:0 26px;border-radius:16px;border:1.5px solid #2563eb;background:#eaf2ff;color:#1d4ed8;font-weight:800;font-size:16px;cursor:pointer;transition:.25s}
+.vc-preview:hover{background:#2563eb;color:#fff;transform:translateY(-2px)}
+.vc-preview svg{width:18px;height:18px}
+.vc-langrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.vc-lang{display:inline-flex;border:1.5px solid rgba(47,123,255,.28);border-radius:14px;overflow:hidden;background:#fff}
+.vc-lang button{border:0;background:#fff;padding:11px 20px;font:inherit;font-weight:800;color:#64748b;cursor:pointer;transition:.25s}
+.vc-lang button.on{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff}
+.vc-hear{margin-top:14px}
+.vc-hear small{display:block;font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;color:#94a3b8;margin-bottom:8px}
+.vc-chips{display:flex;flex-wrap:wrap;gap:11px}
+.vc-chip{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1.5px solid rgba(47,123,255,.30);background:#fff;font:inherit;font-weight:700;font-size:15px;color:#334155;cursor:pointer;transition:.25s}
+.vc-chip svg{width:16px;height:16px;opacity:0;transform:scale(.5);transition:.25s}
+.vc-chip:hover{transform:translateY(-2px);border-color:#2563eb}
+.vc-chip.on{background:linear-gradient(135deg,#2563eb,#38bdf8);border-color:#2563eb;color:#fff;box-shadow:0 12px 28px rgba(37,99,235,.32)}
+.vc-chip.on svg{opacity:1;transform:scale(1)}
+.vc-chip.locked{cursor:default;background:#e3eeff;border-color:#2563eb;color:#1d4ed8}
+.vc-add{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.vc-add .vc-input{flex:1;min-width:220px;padding:13px 16px}
+.vc-addbtn{padding:0 22px;border-radius:14px;border:1.5px dashed #2563eb;background:#fff;color:#1d4ed8;font-weight:800;cursor:pointer;transition:.25s}
+.vc-addbtn:hover{background:#eaf2ff}
+.vc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vc-err{display:none;margin-top:18px;padding:14px 18px;border-radius:16px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:650;font-size:15px}
+.vc-err.on{display:block;animation:clIn .35s cubic-bezier(.22,1,.36,1)}
+.vc-foot{display:flex;justify-content:space-between;gap:16px;padding:30px 38px 36px;flex-wrap:wrap}
+.vc-back{padding:16px 30px;border-radius:16px;border:1.5px solid rgba(47,123,255,.35);background:#fff;color:#1d4ed8;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:.25s}
+.vc-back:hover{background:#eaf2ff}
+.vc-back[hidden]{visibility:hidden}
+.vc-next{margin-left:auto;padding:16px 38px;border-radius:16px;border:0;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;box-shadow:0 18px 40px rgba(37,99,235,.38);transition:.25s}
+.vc-next:hover{transform:translateY(-2px);box-shadow:0 24px 52px rgba(37,99,235,.48)}
+.vc-summary{display:grid;gap:12px;margin-top:6px}
+.vc-sum{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.vc-sum svg{flex:0 0 auto;width:22px;height:22px;color:#2563eb;margin-top:2px}
+.vc-sum b{display:block;font-family:Poppins,Inter,sans-serif;color:#0b1b3a}
+.vc-sum p{color:#64748b;line-height:1.55;margin-top:2px}
+.vc-radio{display:flex;gap:14px;align-items:flex-start;padding:17px 19px;border-radius:18px;border:1.5px solid rgba(47,123,255,.28);background:#fff;cursor:pointer;transition:.25s;margin-top:12px}
+.vc-radio.on{border-color:#2563eb;background:#eaf2ff;box-shadow:0 14px 32px rgba(37,99,235,.16)}
+.vc-radio input{margin-top:4px;accent-color:#2563eb;width:19px;height:19px}
+.vc-radio b{font-family:Poppins,Inter,sans-serif;color:#0b1b3a}
+.vc-radio p{color:#64748b;line-height:1.55;margin-top:2px}
+@media(max-width:760px){.vc-step{width:52px}.vc-dot{width:42px;height:42px;font-size:16px}.vc-step span{font-size:11px}.vc-line{margin-top:20px}.vc-cardhead,.vc-body,.vc-foot{padding-left:22px;padding-right:22px}.vc-grid2{grid-template-columns:1fr}.vc-preview{width:100%;justify-content:center;padding:15px}.vc-foot{flex-direction:column-reverse}.vc-next,.vc-back{width:100%}}
+@media(prefers-reduced-motion:reduce){.vc-panel.on,.vc-err.on{animation:none}.vc-dot,.vc-line i,.vc-chip,.vc-next,.vc-preview{transition:none}}
+</style>
+<section class="vc-sec" id="configura-5-pasos" aria-label="Configura tu recepcionista en 5 pasos">
+<div class="vc-head">
+<span class="vc-kicker"><i data-lucide="wand-sparkles"></i>Configuración desde el escaneo de tu página</span>
+<h2>Configura tu recepcionista<br>en 5 pasos</h2>
+<p class="sub">Voz, datos que recoge, comportamiento, notificaciones y prueba. Paso a paso, sin complicaciones.</p>
+<span class="vc-note">Formulario nuevo en prueba: todavía no crea tu recepcionista. Para crearla hoy usa el formulario de arriba.</span>
+</div>
+<div class="vc-steps" id="vcSteps" role="tablist" aria-label="Progreso de configuración"></div>
+<div class="vc-card">
+<div class="vc-cardhead"><div class="vc-badge" id="vcBadge">1</div><div><small id="vcStepSmall">Paso 1</small><h3 id="vcTitle">Voz y mensaje de bienvenida</h3></div></div>
+<div class="vc-body">
+<div class="vc-panel on" data-vc-panel="1">
+<label class="vc-label" for="vcVoice">Voz</label>
+<div class="vc-row">
+<select class="vc-select" id="vcVoice" style="flex:1;min-width:240px">
+<option value="Zephyr — cálida, profesional y cercana">Zephyr — cálida, profesional y cercana</option>
+<option value="Voz femenina — alegre y natural">Voz femenina — alegre y natural</option>
+<option value="Voz masculina — clara y confiable">Voz masculina — clara y confiable</option>
+<option value="Voz neutra — serena y profesional">Voz neutra — serena y profesional</option>
+</select>
+<button type="button" class="vc-preview" id="vcPreview"><i data-lucide="play"></i>Escuchar</button>
+</div>
+<div class="vc-langrow"><label class="vc-label" for="vcGreeting" style="margin-bottom:0">Mensaje de bienvenida</label>
+<div class="vc-lang" id="vcLang"><button type="button" data-lang="en">English</button><button type="button" data-lang="es" class="on">Español</button></div></div>
+<div class="vc-hear"><small>Lo que escuchará quien llame</small>
+<textarea class="vc-textarea" id="vcGreeting">¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?</textarea></div>
+<p class="vc-help" style="margin-top:14px">Si quien llama responde en el otro idioma, tu recepcionista cambia a ese idioma al instante. Según tu estado, puede que debas avisar que la llamada se graba.</p>
+</div>
+<div class="vc-panel" data-vc-panel="2">
+<label class="vc-label">¿Qué debe recoger en cada llamada?</label>
+<p class="vc-help">Elige los datos que tu recepcionista debe capturar siempre. El número de quien llama se recoge automáticamente. Deja al menos uno.</p>
+<div class="vc-chips" data-vc-chips="collect">
+<button type="button" class="vc-chip locked on" data-locked="1"><i data-lucide="check"></i>Número de quien llama</button>
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Nombre</button>
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Servicio que necesita</button>
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Día y hora preferidos</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Dirección</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Correo electrónico</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Notas del trabajo</button>
+</div>
+<p class="vc-help" style="margin-top:16px">El día y la hora sirven para agendar citas en tu calendario. Si quien llama oculta su número, tu recepcionista también se lo pide.</p>
+<label class="vc-label">Añadir otro dato</label>
+<div class="vc-add"><input class="vc-input" data-vc-custom="collect" placeholder="Ej.: marca y modelo del vehículo"><button type="button" class="vc-addbtn" data-vc-add="collect">+ Añadir</button></div>
+</div>
+<div class="vc-panel" data-vc-panel="3">
+<label class="vc-label">Servicios que ofreces</label>
+<p class="vc-help">Tu recepcionista solo prometerá estos servicios, nada más.</p>
+<div class="vc-chips" data-vc-chips="services">
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Agendar citas</button>
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Tomar pedidos</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Reservaciones</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Precios y presupuestos</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Horarios y ubicación</button>
+</div>
+<div class="vc-add"><input class="vc-input" data-vc-custom="services" placeholder="Añade un servicio tuyo"><button type="button" class="vc-addbtn" data-vc-add="services">+ Añadir</button></div>
+<label class="vc-label">Reglas avanzadas</label>
+<p class="vc-help">Instrucciones extra que tu recepcionista debe seguir en cada llamada.</p>
+<div class="vc-chips" data-vc-chips="rules">
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Una pregunta a la vez</button>
+<button type="button" class="vc-chip on"><i data-lucide="check"></i>Confirmar antes de agendar</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>No dar precios exactos</button>
+<button type="button" class="vc-chip"><i data-lucide="check"></i>Transferir urgencias a mi número</button>
+</div>
+<div class="vc-add"><input class="vc-input" data-vc-custom="rules" placeholder="Añade una regla tuya"><button type="button" class="vc-addbtn" data-vc-add="rules">+ Añadir</button></div>
+</div>
+<div class="vc-panel" data-vc-panel="4">
+<label class="vc-label">¿A dónde llegan tus clientes potenciales?</label>
+<p class="vc-help">Añade un destino para no perder ningún cliente capturado. Te enviaremos los datos de cada llamada a los contactos que dejes aquí.</p>
+<div class="vc-grid2">
+<div><label class="vc-label" for="vcEmail" style="font-size:15px">Correo electrónico</label><input class="vc-input" id="vcEmail" type="email" placeholder="tu@email.com" autocomplete="email"></div>
+<div><label class="vc-label" for="vcPhone" style="font-size:15px">Teléfono para mensajes</label><input class="vc-input" id="vcPhone" type="tel" placeholder="+1 305 555 0123" autocomplete="tel"></div>
+</div>
+<p class="vc-help" style="margin-top:14px">Al dejar tu número aceptas recibir avisos de clientes potenciales y mensajes de tu cuenta por texto. Puedes responder STOP para dejar de recibirlos.</p>
+<label class="vc-label" for="vcTz">Zona horaria</label>
+<select class="vc-select" id="vcTz">
+<option>America/New_York (Miami)</option><option>America/Chicago</option><option>America/Denver</option><option>America/Los_Angeles</option><option>America/Puerto_Rico</option>
+</select>
+<p class="vc-help" style="margin-top:12px">Se usa para la hora de tus avisos y de tus citas.</p>
+</div>
+<div class="vc-panel" data-vc-panel="5">
+<label class="vc-label">Prueba tu recepcionista</label>
+<p class="vc-help">Así quedaría configurada con lo que elegiste. Cuando te guste, la activamos con su número propio.</p>
+<div class="vc-summary" id="vcSummary"></div>
+<label class="vc-label">¿Cómo quieres usar su número?</label>
+<label class="vc-radio on"><input type="radio" name="vcForward" value="todas" checked><span><b>Desviar todas las llamadas</b><p>Tu recepcionista contesta siempre, a cualquier hora.</p></span></label>
+<label class="vc-radio"><input type="radio" name="vcForward" value="perdidas"><span><b>Desviar solo las llamadas perdidas</b><p>Tú contestas primero; si no puedes, ella recoge la llamada.</p></span></label>
+<p class="vc-help" style="margin-top:16px">Te guiamos para activar el desvío con tu compañía telefónica. Conservas tu número de siempre, sin portabilidad.</p>
+<div class="vc-row" style="margin-top:8px">
+<a class="vc-preview" href="tel:+17542426050" style="padding:15px 26px;text-decoration:none"><i data-lucide="phone-call"></i>Llamar a la demo +1 754 242 6050</a>
+<a class="vc-preview" href="#creala" style="padding:15px 26px;text-decoration:none"><i data-lucide="sparkles"></i>Crear la mía con el formulario de arriba</a>
+</div>
+</div>
+<p class="vc-err" id="vcErr" role="alert"></p>
+</div>
+<div class="vc-foot">
+<button type="button" class="vc-back" id="vcBack" hidden>← Volver</button>
+<button type="button" class="vc-next" id="vcNext">Siguiente →</button>
+</div>
+</div>
+</section>
+<script>
+(function(){
+var titles=['Voz y mensaje de bienvenida','¿Qué debe recoger?','Comportamiento','Notificaciones','Prueba tu recepcionista'];
+var labels=['Voz','Datos','Reglas','Avisos','Prueba'];
+var step=1,lang='es';
+var greetings={es:'¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?',en:'Hi, thanks for calling! How can I help you today?'};
+var stepsEl=document.getElementById('vcSteps');if(!stepsEl)return;
+labels.forEach(function(l,i){
+  if(i>0){var line=document.createElement('div');line.className='vc-line';line.innerHTML='<i></i>';stepsEl.appendChild(line);}
+  var b=document.createElement('button');b.type='button';b.className='vc-step';b.dataset.vcGo=i+1;
+  b.innerHTML='<div class="vc-dot">'+(i+1)+'</div><span>'+l+'</span>';
+  b.addEventListener('click',function(){var t=+b.dataset.vcGo;if(t<step)show(t);else if(t===step+1)next();});
+  stepsEl.appendChild(b);
+});
+function chips(name){return Array.prototype.slice.call(document.querySelectorAll('[data-vc-chips="'+name+'"] .vc-chip.on')).map(function(c){return c.textContent.trim();});}
+function summary(){
+  var rows=[
+    ['audio-lines','Voz y saludo',document.getElementById('vcVoice').value+' · «'+document.getElementById('vcGreeting').value.trim()+'»'],
+    ['clipboard-list','Datos que recoge',chips('collect').join(', ')||'—'],
+    ['sliders-horizontal','Servicios y reglas',(chips('services').join(', ')||'—')+(chips('rules').length?' · Reglas: '+chips('rules').join(', '):'')],
+    ['bell-ring','Avisos',([document.getElementById('vcEmail').value.trim(),document.getElementById('vcPhone').value.trim()].filter(Boolean).join(' · ')||'Sin destino todavía')+' · '+document.getElementById('vcTz').value]
+  ];
+  document.getElementById('vcSummary').innerHTML=rows.map(function(r){return '<div class="vc-sum"><i data-lucide="'+r[0]+'"></i><div><b>'+r[1]+'</b><p></p></div></div>';}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#vcSummary .vc-sum p'),function(p,i){p.textContent=rows[i][2];});
+  if(window.lucide)lucide.createIcons();
+}
+function show(n){
+  step=n;
+  document.querySelectorAll('[data-vc-panel]').forEach(function(p){p.classList.toggle('on',+p.dataset.vcPanel===n);});
+  document.querySelectorAll('.vc-step').forEach(function(s,i){s.classList.toggle('active',i===n-1);s.classList.toggle('done',i<n-1);});
+  document.querySelectorAll('.vc-line i').forEach(function(f,i){f.style.width=i<n-1?'100%':'0';});
+  document.getElementById('vcBadge').textContent=n;
+  document.getElementById('vcStepSmall').textContent='Paso '+n;
+  document.getElementById('vcTitle').textContent=titles[n-1];
+  document.getElementById('vcBack').hidden=n===1;
+  document.getElementById('vcNext').textContent=n===5?'Volver a empezar':'Siguiente →';
+  document.getElementById('vcErr').classList.remove('on');
+  if(n===5)summary();
+}
+function err(msg){var e=document.getElementById('vcErr');e.textContent=msg;e.classList.add('on');}
+function next(){
+  if(step===5){show(1);return;}
+  if(step===1&&!document.getElementById('vcGreeting').value.trim()){err('Escribe el mensaje de bienvenida que escuchará quien llame.');return;}
+  if(step===2&&chips('collect').length<2){err('Deja al menos un dato para recoger, además del número de quien llama.');return;}
+  if(step===4){
+    var em=document.getElementById('vcEmail').value.trim(),ph=document.getElementById('vcPhone').value.trim();
+    if(!em&&!ph){err('Deja un correo o un teléfono para recibir tus clientes potenciales.');return;}
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err('Revisa el correo: no parece válido.');return;}
+  }
+  show(step+1);
+}
+document.getElementById('vcNext').addEventListener('click',next);
+document.getElementById('vcBack').addEventListener('click',function(){if(step>1)show(step-1);});
+document.querySelectorAll('.vc-chip').forEach(function(c){if(!c.dataset.locked)c.addEventListener('click',function(){c.classList.toggle('on');});});
+document.querySelectorAll('[data-vc-add]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var name=btn.dataset.vcAdd,input=document.querySelector('[data-vc-custom="'+name+'"]'),v=input.value.trim();
+    if(!v)return;
+    var c=document.createElement('button');c.type='button';c.className='vc-chip on';
+    c.innerHTML='<i data-lucide="check"></i>';c.appendChild(document.createTextNode(v));
+    c.addEventListener('click',function(){c.classList.toggle('on');});
+    document.querySelector('[data-vc-chips="'+name+'"]').appendChild(c);
+    if(window.lucide)lucide.createIcons();
+    input.value='';
+  });
+});
+document.querySelectorAll('#vcLang button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#vcLang button').forEach(function(x){x.classList.toggle('on',x===b);});
+    lang=b.dataset.lang;
+    document.getElementById('vcGreeting').value=greetings[lang];
+  });
+});
+document.getElementById('vcPreview').addEventListener('click',function(){
+  var text=document.getElementById('vcGreeting').value.trim();if(!text)return;
+  try{var u=new SpeechSynthesisUtterance(text);u.lang=lang==='es'?'es-US':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+});
+document.querySelectorAll('.vc-radio input').forEach(function(r){
+  r.addEventListener('change',function(){document.querySelectorAll('.vc-radio').forEach(function(x){x.classList.toggle('on',x.contains(r));});});
+});
+show(1);
+})();
+</script>
+
 <section id="beneficios"><h2>¿Cuántas llamadas pierdes<br>cuando no puedes contestar?</h2><p class="sub">Cada llamada sin respuesta puede ser un cliente que llama a tu competencia. Tu recepcionista contesta siempre.</p><div class="bento">
 <article class="card"><h3>Contesta 24/7</h3><p>De día, de noche, fines de semana y feriados. Al instante, sin esperas.</p></article>
 <article class="card"><h3>Multilenguaje</h3><p>Habla en el idioma de tu cliente y cambia al instante si él cambia.</p></article>
