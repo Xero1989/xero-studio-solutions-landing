@@ -1005,57 +1005,68 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .vc-radio b{font-family:Poppins,Inter,sans-serif;color:#0b1b3a}
 .vc-radio p{color:#64748b;line-height:1.55;margin-top:2px}
 @media(max-width:760px){.vc-step{width:52px}.vc-dot{width:42px;height:42px;font-size:16px}.vc-step span{font-size:11px}.vc-line{margin-top:20px}.vc-cardhead,.vc-body,.vc-foot{padding-left:22px;padding-right:22px}.vc-grid2{grid-template-columns:1fr}.vc-preview{width:100%;justify-content:center;padding:15px}.vc-foot{flex-direction:column-reverse}.vc-next,.vc-back{width:100%}}
+.vc-toggle{display:inline-flex;border:1.5px solid rgba(47,123,255,.28);border-radius:14px;overflow:hidden;background:#fff}.vc-toggle button{border:0;background:#fff;padding:13px 34px;font:inherit;font-weight:800;color:#64748b;cursor:pointer;transition:.25s}.vc-toggle button.on{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff}.vc-invalid{border-color:#dc2626!important;box-shadow:0 0 0 4px rgba(220,38,38,.13)!important}.vc-appt{margin-top:6px}.vc-appt[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.vc-panel.on,.vc-err.on{animation:none}.vc-dot,.vc-line i,.vc-chip,.vc-next,.vc-preview{transition:none}}
 </style>
 <section class="vc-sec" id="configura-5-pasos" aria-label="Configura tu recepcionista en 5 pasos">
 <div class="vc-head">
 <span class="vc-kicker"><i data-lucide="wand-sparkles"></i>Configuración desde el escaneo de tu página</span>
 <h2>Configura tu recepcionista<br>en 5 pasos</h2>
-<p class="sub">Voz, datos que recoge, comportamiento, notificaciones y prueba. Paso a paso, sin complicaciones.</p>
+<p class="sub">Saludo, tu negocio, comportamiento, notificaciones y prueba. Paso a paso, sin complicaciones.</p>
 <span class="vc-note">Formulario nuevo en prueba: todavía no crea tu recepcionista. Para crearla hoy usa el formulario de arriba.</span>
 </div>
 <div class="vc-steps" id="vcSteps" role="tablist" aria-label="Progreso de configuración"></div>
 <div class="vc-card">
-<div class="vc-cardhead"><div class="vc-badge" id="vcBadge">1</div><div><small id="vcStepSmall">Paso 1</small><h3 id="vcTitle">Voz y mensaje de bienvenida</h3></div></div>
+<div class="vc-cardhead"><div class="vc-badge" id="vcBadge">1</div><div><small id="vcStepSmall">Paso 1</small><h3 id="vcTitle">Mensaje de bienvenida</h3></div></div>
 <div class="vc-body">
 <div class="vc-panel on" data-vc-panel="1">
-<label class="vc-label" for="vcVoice">Voz</label>
-<div class="vc-row">
-<select class="vc-select" id="vcVoice" style="flex:1;min-width:240px">
-<option value="Zephyr — cálida, profesional y cercana">Zephyr — cálida, profesional y cercana</option>
-<option value="Voz femenina — alegre y natural">Voz femenina — alegre y natural</option>
-<option value="Voz masculina — clara y confiable">Voz masculina — clara y confiable</option>
-<option value="Voz neutra — serena y profesional">Voz neutra — serena y profesional</option>
-</select>
-<button type="button" class="vc-preview" id="vcPreview"><i data-lucide="play"></i>Escuchar</button>
-</div>
 <div class="vc-langrow"><label class="vc-label" for="vcGreeting" style="margin-bottom:0">Mensaje de bienvenida</label>
 <div class="vc-lang" id="vcLang"><button type="button" data-lang="en">English</button><button type="button" data-lang="es" class="on">Español</button></div></div>
 <div class="vc-hear"><small>Lo que escuchará quien llame</small>
 <textarea class="vc-textarea" id="vcGreeting">¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?</textarea></div>
+<div class="vc-row" style="margin-top:14px"><button type="button" class="vc-preview" id="vcPreview" style="padding:14px 26px"><i data-lucide="play"></i>Escuchar el saludo</button></div>
 <p class="vc-help" style="margin-top:14px">Si quien llama responde en el otro idioma, tu recepcionista cambia a ese idioma al instante. Según tu estado, puede que debas avisar que la llamada se graba.</p>
 </div>
 <div class="vc-panel" data-vc-panel="2">
+<label class="vc-label">Datos de tu negocio</label>
+<p class="vc-help">Con esto tu recepcionista sabe quién eres, qué ofreces y cuándo abres. Si tu página ya lo dice, solo revísalo.</p>
+<div class="vc-grid2">
+<div><label class="vc-label" for="vcBizName" style="font-size:15px">Nombre del negocio *</label><input class="vc-input" id="vcBizName" placeholder="Ej.: Fye Stars food truck" autocomplete="organization"></div>
+<div><label class="vc-label" for="vcBizType" style="font-size:15px">Tipo de negocio</label><input class="vc-input" id="vcBizType" placeholder="Ej.: restaurante, taller, salón de belleza"></div>
+</div>
+<label class="vc-label" for="vcBizHours" style="font-size:15px">Horario</label>
+<input class="vc-input" id="vcBizHours" placeholder="Ej.: martes a domingo, 5:00 PM – 11:00 PM">
+<label class="vc-label" for="vcBizServices" style="font-size:15px">Servicios o menú con precios *</label>
+<textarea class="vc-textarea" id="vcBizServices" placeholder="Ej.: hamburguesa clásica $12.99, tacos de pollo (3) $11.99, papas fritas $4.99"></textarea>
 <label class="vc-label">¿Qué debe recoger en cada llamada?</label>
 <p class="vc-help">Elige los datos que tu recepcionista debe capturar siempre. El número de quien llama se recoge automáticamente. Deja al menos uno.</p>
 <div class="vc-chips" data-vc-chips="collect">
 <button type="button" class="vc-chip locked on" data-locked="1"><i data-lucide="check"></i>Número de quien llama</button>
 <button type="button" class="vc-chip on"><i data-lucide="check"></i>Nombre</button>
 <button type="button" class="vc-chip on"><i data-lucide="check"></i>Servicio que necesita</button>
-<button type="button" class="vc-chip on"><i data-lucide="check"></i>Día y hora preferidos</button>
+<button type="button" class="vc-chip on" id="vcChipDayTime"><i data-lucide="check"></i>Día y hora preferidos</button>
 <button type="button" class="vc-chip"><i data-lucide="check"></i>Dirección</button>
 <button type="button" class="vc-chip"><i data-lucide="check"></i>Correo electrónico</button>
 <button type="button" class="vc-chip"><i data-lucide="check"></i>Notas del trabajo</button>
 </div>
-<p class="vc-help" style="margin-top:16px">El día y la hora sirven para agendar citas en tu calendario. Si quien llama oculta su número, tu recepcionista también se lo pide.</p>
+<p class="vc-help" style="margin-top:16px" id="vcDayTimeHelp">El día y la hora sirven para agendar citas en tu calendario. Si quien llama oculta su número, tu recepcionista también se lo pide.</p>
 <label class="vc-label">Añadir otro dato</label>
 <div class="vc-add"><input class="vc-input" data-vc-custom="collect" placeholder="Ej.: marca y modelo del vehículo"><button type="button" class="vc-addbtn" data-vc-add="collect">+ Añadir</button></div>
 </div>
 <div class="vc-panel" data-vc-panel="3">
+<label class="vc-label">¿Agenda citas?</label>
+<p class="vc-help">Si agendas citas, tu recepcionista recoge día y hora y confirma la cita. Si no, solo toma el recado y te lo pasa.</p>
+<div class="vc-toggle" id="vcApptToggle" role="group" aria-label="¿Agenda citas?"><button type="button" data-appt="si" class="on">Sí</button><button type="button" data-appt="no">No</button></div>
+<div class="vc-appt" id="vcApptFields">
+<div class="vc-grid2">
+<div><label class="vc-label" for="vcApptDuration" style="font-size:15px">Duración de cada cita</label><select class="vc-select" id="vcApptDuration"><option>30 minutos</option><option selected>1 hora</option><option>1 hora y media</option><option>2 horas</option></select></div>
+<div><label class="vc-label" for="vcApptHours" style="font-size:15px">Horario para citas</label><input class="vc-input" id="vcApptHours" placeholder="Ej.: lunes a viernes, 9 AM – 5 PM"></div>
+</div>
+</div>
 <label class="vc-label">Servicios que ofreces</label>
 <p class="vc-help">Tu recepcionista solo prometerá estos servicios, nada más.</p>
 <div class="vc-chips" data-vc-chips="services">
-<button type="button" class="vc-chip on"><i data-lucide="check"></i>Agendar citas</button>
+<button type="button" class="vc-chip on" id="vcChipBook"><i data-lucide="check"></i>Agendar citas</button>
 <button type="button" class="vc-chip on"><i data-lucide="check"></i>Tomar pedidos</button>
 <button type="button" class="vc-chip"><i data-lucide="check"></i>Reservaciones</button>
 <button type="button" class="vc-chip"><i data-lucide="check"></i>Precios y presupuestos</button>
@@ -1080,11 +1091,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><label class="vc-label" for="vcPhone" style="font-size:15px">Teléfono para mensajes</label><input class="vc-input" id="vcPhone" type="tel" placeholder="+1 305 555 0123" autocomplete="tel"></div>
 </div>
 <p class="vc-help" style="margin-top:14px">Al dejar tu número aceptas recibir avisos de clientes potenciales y mensajes de tu cuenta por texto. Puedes responder STOP para dejar de recibirlos.</p>
-<label class="vc-label" for="vcTz">Zona horaria</label>
-<select class="vc-select" id="vcTz">
-<option>America/New_York (Miami)</option><option>America/Chicago</option><option>America/Denver</option><option>America/Los_Angeles</option><option>America/Puerto_Rico</option>
-</select>
-<p class="vc-help" style="margin-top:12px">Se usa para la hora de tus avisos y de tus citas.</p>
+<label class="vc-label" for="vcTransfer">Tu número personal para transferir</label>
+<input class="vc-input" id="vcTransfer" type="tel" placeholder="+1 305 555 0123" autocomplete="tel">
+<p class="vc-help" style="margin-top:12px">Si tu recepcionista no puede resolver algo o quien llama pide hablar con una persona, te pasa la llamada a este número, sin revelarlo. Déjalo vacío si no quieres transferencias.</p>
 </div>
 <div class="vc-panel" data-vc-panel="5">
 <label class="vc-label">Prueba tu recepcionista</label>
@@ -1109,9 +1118,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <script>
 (function(){
-var titles=['Voz y mensaje de bienvenida','¿Qué debe recoger?','Comportamiento','Notificaciones','Prueba tu recepcionista'];
-var labels=['Voz','Datos','Reglas','Avisos','Prueba'];
-var step=1,lang='es';
+var titles=['Mensaje de bienvenida','Tu negocio y datos que recoge','Comportamiento','Notificaciones','Prueba tu recepcionista'];
+var labels=['Saludo','Negocio','Reglas','Avisos','Prueba'];
+var step=1,lang='es',appt=true;
+var vcTzAuto='';try{vcTzAuto=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 var greetings={es:'¡Hola! Gracias por llamar. ¿En qué puedo ayudarte hoy?',en:'Hi, thanks for calling! How can I help you today?'};
 var stepsEl=document.getElementById('vcSteps');if(!stepsEl)return;
 labels.forEach(function(l,i){
@@ -1123,11 +1133,17 @@ labels.forEach(function(l,i){
 });
 function chips(name){return Array.prototype.slice.call(document.querySelectorAll('[data-vc-chips="'+name+'"] .vc-chip.on')).map(function(c){return c.textContent.trim();});}
 function summary(){
+  var tr=document.getElementById('vcTransfer').value.replace(/\D/g,'');
+  var collect=chips('collect').filter(function(c){return appt||c!=='Día y hora preferidos';});
+  var services=chips('services').filter(function(c){return appt||c!=='Agendar citas';});
   var rows=[
-    ['audio-lines','Voz y saludo',document.getElementById('vcVoice').value+' · «'+document.getElementById('vcGreeting').value.trim()+'»'],
-    ['clipboard-list','Datos que recoge',chips('collect').join(', ')||'—'],
-    ['sliders-horizontal','Servicios y reglas',(chips('services').join(', ')||'—')+(chips('rules').length?' · Reglas: '+chips('rules').join(', '):'')],
-    ['bell-ring','Avisos',([document.getElementById('vcEmail').value.trim(),document.getElementById('vcPhone').value.trim()].filter(Boolean).join(' · ')||'Sin destino todavía')+' · '+document.getElementById('vcTz').value]
+    ['audio-lines','Saludo','«'+document.getElementById('vcGreeting').value.trim()+'»'],
+    ['store','Tu negocio',[document.getElementById('vcBizName').value.trim(),document.getElementById('vcBizType').value.trim(),document.getElementById('vcBizHours').value.trim()].filter(Boolean).join(' · ')||'—'],
+    ['clipboard-list','Datos que recoge',collect.join(', ')||'—'],
+    ['calendar-check','Citas',appt?('Sí agenda citas · '+document.getElementById('vcApptDuration').value+(document.getElementById('vcApptHours').value.trim()?' · '+document.getElementById('vcApptHours').value.trim():'')):'No agenda citas: solo toma el recado'],
+    ['sliders-horizontal','Servicios y reglas',(services.join(', ')||'—')+(chips('rules').length?' · Reglas: '+chips('rules').join(', '):'')],
+    ['bell-ring','Avisos',([document.getElementById('vcEmail').value.trim(),document.getElementById('vcPhone').value.trim()].filter(Boolean).join(' · ')||'Sin destino todavía')+(vcTzAuto?' · '+vcTzAuto:'')],
+    ['phone-forwarded','Transferencia',tr?('A tu número personal terminado en '+tr.slice(-4)):'Sin transferencia a tu número']
   ];
   document.getElementById('vcSummary').innerHTML=rows.map(function(r){return '<div class="vc-sum"><i data-lucide="'+r[0]+'"></i><div><b>'+r[1]+'</b><p></p></div></div>';}).join('');
   Array.prototype.forEach.call(document.querySelectorAll('#vcSummary .vc-sum p'),function(p,i){p.textContent=rows[i][2];});
@@ -1150,11 +1166,20 @@ function err(msg){var e=document.getElementById('vcErr');e.textContent=msg;e.cla
 function next(){
   if(step===5){show(1);return;}
   if(step===1&&!document.getElementById('vcGreeting').value.trim()){err('Escribe el mensaje de bienvenida que escuchará quien llame.');return;}
-  if(step===2&&chips('collect').length<2){err('Deja al menos un dato para recoger, además del número de quien llama.');return;}
+  if(step===2){
+    var bn=document.getElementById('vcBizName'),bs=document.getElementById('vcBizServices');
+    bn.classList.toggle('vc-invalid',!bn.value.trim());bs.classList.toggle('vc-invalid',!bs.value.trim());
+    if(!bn.value.trim()){err('Escribe el nombre de tu negocio.');bn.focus();return;}
+    if(!bs.value.trim()){err('Escribe tus servicios o tu menú con precios.');bs.focus();return;}
+    if(chips('collect').length<2){err('Deja al menos un dato para recoger, además del número de quien llama.');return;}
+  }
   if(step===4){
     var em=document.getElementById('vcEmail').value.trim(),ph=document.getElementById('vcPhone').value.trim();
     if(!em&&!ph){err('Deja un correo o un teléfono para recibir tus clientes potenciales.');return;}
     if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err('Revisa el correo: no parece válido.');return;}
+    var trf=document.getElementById('vcTransfer'),trd=trf.value.replace(/\D/g,'');
+    trf.classList.toggle('vc-invalid',!!trf.value.trim()&&trd.length<10);
+    if(trf.value.trim()&&trd.length<10){err('Revisa tu número personal para transferir: parece incompleto.');trf.focus();return;}
   }
   show(step+1);
 }
@@ -1187,6 +1212,25 @@ document.getElementById('vcPreview').addEventListener('click',function(){
 document.querySelectorAll('.vc-radio input').forEach(function(r){
   r.addEventListener('change',function(){document.querySelectorAll('.vc-radio').forEach(function(x){x.classList.toggle('on',x.contains(r));});});
 });
+document.querySelectorAll('#vcApptToggle button').forEach(function(b){
+  b.addEventListener('click',function(){
+    appt=b.dataset.appt==='si';
+    document.querySelectorAll('#vcApptToggle button').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.getElementById('vcApptFields').hidden=!appt;
+    var dt=document.getElementById('vcChipDayTime'),bk=document.getElementById('vcChipBook');
+    if(dt){dt.style.display=appt?'':'none';if(!appt)dt.classList.remove('on');else dt.classList.add('on');}
+    if(bk){bk.style.display=appt?'':'none';if(!appt)bk.classList.remove('on');else bk.classList.add('on');}
+    var h=document.getElementById('vcDayTimeHelp');
+    if(h)h.textContent=appt?'El día y la hora sirven para agendar citas en tu calendario. Si quien llama oculta su número, tu recepcionista también se lo pide.':'Sin citas, tu recepcionista no pide día ni hora: toma el recado y te lo pasa. Si quien llama oculta su número, también se lo pide.';
+  });
+});
+var vcPlaceholders=[[/food|restaurant|comida|caf[eé]|truck/i,'Ej.: hamburguesa clásica $12.99, tacos de pollo (3) $11.99, papas fritas $4.99'],[/taller|auto|mec[aá]nic/i,'Ej.: cambio de aceite $59, frenos desde $149, diagnóstico $89'],[/sal[oó]n|belleza|barber|u[ñn]as|peluquer/i,'Ej.: corte $30, tinte desde $65, manicura $35'],[/dental|cl[ií]nica|salud|m[eé]dic/i,'Ej.: limpieza dental $99, consulta $75, blanqueamiento $249'],[/limpieza|hogar|plomer|electric/i,'Ej.: limpieza profunda desde $149, visita de estimado gratis']];
+document.getElementById('vcBizType').addEventListener('input',function(){
+  var t=this.value,ph='Ej.: servicio principal $50, segundo servicio $35, estimado gratis';
+  vcPlaceholders.forEach(function(r){if(r[0].test(t))ph=r[1];});
+  document.getElementById('vcBizServices').placeholder=ph;
+});
+['vcBizName','vcBizServices','vcTransfer'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.classList.remove('vc-invalid');});});
 show(1);
 })();
 </script>
