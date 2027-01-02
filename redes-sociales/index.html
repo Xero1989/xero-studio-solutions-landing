@@ -813,6 +813,26 @@ section:first-of-type,.hero{position:relative}
 </style>
 </head>
 <body class="page-servicio">
+<!-- loading-premium-2027 (Jorge): pantalla de carga con marca, tope de seguridad -->
+<style id="xero-loading-css">
+#xeroLoading{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 520px at 15% -5%,rgba(87,215,255,.35),transparent 60%),radial-gradient(820px 520px at 90% 10%,rgba(47,123,255,.30),transparent 60%),linear-gradient(160deg,#0b1b3a,#123a8f 55%,#1d4ed8);transition:opacity .55s ease;opacity:1}
+#xeroLoading.xl-hide{opacity:0;pointer-events:none}
+.xl-box{text-align:center;color:#fff;padding:24px;animation:xlIn .7s cubic-bezier(.22,1,.36,1) both}
+.xl-mark{width:84px;height:84px;margin:0 auto 22px;border-radius:24px;display:grid;place-items:center;font-family:Poppins,Inter,system-ui,sans-serif;font-weight:800;font-size:44px;color:#fff;background:linear-gradient(135deg,#2563eb,#38bdf8);border:1px solid rgba(255,255,255,.45);box-shadow:0 24px 60px rgba(2,12,40,.45),inset 0 1px 0 rgba(255,255,255,.5);animation:xlPulse 1.6s ease-in-out infinite}
+.xl-name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(26px,5vw,38px);letter-spacing:-.02em;line-height:1.1}
+.xl-sub{margin-top:8px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#bfdbfe}
+.xl-bar{width:min(260px,70vw);height:6px;margin:30px auto 0;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+.xl-bar i{display:block;height:100%;width:42%;border-radius:999px;background:linear-gradient(90deg,#57d7ff,#fff);animation:xlSlide 1.15s ease-in-out infinite}
+.xl-txt{margin-top:16px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:600;color:#dbeafe}
+@keyframes xlIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes xlPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes xlSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#xeroLoading{transition:none}.xl-box,.xl-mark,.xl-bar i{animation:none}.xl-bar i{width:100%}}
+</style>
+<div id="xeroLoading" role="status" aria-label="Cargando Xero Studio Solutions"><div class="xl-box"><div class="xl-mark" aria-hidden="true">X</div><div class="xl-name">Xero Studio Solutions</div><div class="xl-sub">Agencia de IA y Automatización</div><div class="xl-bar" aria-hidden="true"><i></i></div><div class="xl-txt">Cargando…</div></div></div>
+<noscript><style>#xeroLoading{display:none!important}</style></noscript>
+<script>(function(){var el=document.getElementById('xeroLoading');if(!el)return;var done=false,start=Date.now();function hide(){if(done)return;done=true;var wait=Math.max(0,400-(Date.now()-start));setTimeout(function(){try{el.classList.add('xl-hide');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},650);}catch(e){el.style.display='none';}},wait);}try{if(document.readyState==='complete')hide();else window.addEventListener('load',hide);}catch(e){hide();}setTimeout(hide,4000);})();</script>
+
 
 <!-- PLANTILLA:MENU inicio -->
 <style>/* Menú único Xero: CSS compartido, no copiar en cada página. Editar _plantillas/menu.html y correr build.py */
